@@ -17,10 +17,17 @@ struct ReminderDraft: Sendable, Equatable {
     var warnings: [Warning]
     var alarmEnabled: Bool
     var recurrence: RecurrenceRule?
+    private var precisionOverride: TaskDatePrecision?
+    var datePrecision: TaskDatePrecision {
+        get { date == nil ? .none : (precisionOverride ?? .time) }
+        set { precisionOverride = newValue }
+    }
+    var calendarEnabled: Bool?
 
-    init(sourceText: String, title: String, date: Date?, warnings: [Warning], alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil) {
+    init(sourceText: String, title: String, date: Date?, warnings: [Warning], alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil, datePrecision: TaskDatePrecision? = nil, calendarEnabled: Bool? = nil) {
         self.sourceText = sourceText; self.title = title; self.date = date; self.warnings = warnings
-        self.alarmEnabled = alarmEnabled ?? (date != nil); self.recurrence = recurrence
+        self.alarmEnabled = alarmEnabled ?? (date != nil && datePrecision != .day); self.recurrence = recurrence
+        self.precisionOverride = datePrecision; self.calendarEnabled = calendarEnabled
     }
 
     enum Warning: String, Sendable {
@@ -35,6 +42,10 @@ struct ReminderDraft: Sendable, Equatable {
     func validated(now: Date, alarmEnabled: Bool? = nil) throws -> (title: String, date: Date?) {
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { throw ValidationError.title }
+        if datePrecision == .day {
+            try TaskDateRules.validate(date: date, precision: .day, alarmEnabled: alarmEnabled ?? self.alarmEnabled, now: now)
+            if recurrence?.isElapsedInterval == true { throw ValidationError.date }
+        }
         if alarmEnabled ?? self.alarmEnabled {
             guard let date, date.timeIntervalSince1970.isFinite, date > now else { throw ValidationError.date }
         } else if let date, !date.timeIntervalSince1970.isFinite { throw ValidationError.date }

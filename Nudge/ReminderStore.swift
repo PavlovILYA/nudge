@@ -26,18 +26,19 @@ final class ReminderStore {
     }
 
     /// True means the task was saved, even when its alarm failed.
-    func create(title: String, date: Date? = nil, sound: AlarmSound? = nil, calendarEnabled: Bool = false, calendarID: String? = nil, alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil, preserveTitleWhitespace: Bool = false) async -> Bool {
+    func create(title: String, date: Date? = nil, sound: AlarmSound? = nil, calendarEnabled: Bool = false, calendarID: String? = nil, alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil, preserveTitleWhitespace: Bool = false, datePrecision: TaskDatePrecision? = nil) async -> Bool {
         guard !isBusy else { return false }
         isBusy = true
         defer { isBusy = false }
         let reminder: Reminder
         lastCreatedID = nil
         do {
-            reminder = try Reminder(title: title, scheduledAt: date, alarmEnabled: alarmEnabled)
+            reminder = try Reminder(title: title, scheduledAt: date, alarmEnabled: alarmEnabled, datePrecision: datePrecision)
+            if reminder.datePrecision == .day, recurrence?.isElapsedInterval == true { throw Reminder.ValidationError.pastDate }
             try reminder.setRecurrence(recurrence, reset: true)
             reminder.soundModeID = (sound ?? AlarmSound.preferred()).rawValue
-            if preserveTitleWhitespace { reminder.applyEdit(title: title, date: date, sound: reminder.sound) }
-            reminder.calendarEnabled = calendarEnabled
+            if preserveTitleWhitespace { reminder.applyEdit(title: title, date: reminder.scheduledAt, sound: reminder.sound) }
+            reminder.calendarEnabled = calendarEnabled && date != nil
             reminder.calendarIdentifier = calendarID
             reminder.alarmNeedsUpdate = reminder.alarmDisabled != true
             reminder.alarmWriteStarted = false
@@ -86,6 +87,7 @@ final class ReminderStore {
         do {
             try Reminder.validateSnoozeDate(date)
             let initial = try incompleteReminder(id: id)
+            guard initial.datePrecision != .day else { throw Reminder.ValidationError.pastDate }
             let wasDisabled = initial.alarmDisabled == true
             let occurrence = initial.occurrenceID
             // Never remove the old registration before permission is granted.
@@ -141,7 +143,7 @@ final class ReminderStore {
     }
 
     /// Metadata changes preserve Snooze; an explicit deadline change resets it.
-    func edit(id: UUID, title: String, date: Date?, sound: AlarmSound, calendarEnabled: Bool, calendarID: String?, alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil) async -> Bool {
+    func edit(id: UUID, title: String, date: Date?, sound: AlarmSound, calendarEnabled: Bool, calendarID: String?, alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil, datePrecision: TaskDatePrecision? = nil) async -> Bool {
         guard !isBusy else { return false }
         isBusy = true
         errorMessage = nil
@@ -153,10 +155,22 @@ final class ReminderStore {
             guard !title.isEmpty else { throw Reminder.ValidationError.emptyTitle }
             let item = try reminder(id: id)
             let enabled = (alarmEnabled ?? (item.alarmDisabled != true)) && item.completedAt == nil
+            let precision = datePrecision ?? (date == nil ? .none : (item.datePrecision == .none ? .time : item.datePrecision))
+            let zone = item.dateTimeZoneID.flatMap(TimeZone.init(identifier:)) ?? .current
+            guard (date == nil) == (precision == .none), date?.timeIntervalSince1970.isFinite != false else { throw Reminder.ValidationError.pastDate }
+            let date = TaskDateRules.normalized(date, precision: precision, timeZone: zone)
             let wasDisabled = item.alarmDisabled == true
             let occurrence = item.occurrenceID
-            let moved = date != item.scheduledAt
+            let moved = date != item.scheduledAt || precision != item.datePrecision
+            guard !enabled || precision == .time else { throw Reminder.ValidationError.pastDate }
+            if precision == .day, recurrence?.isElapsedInterval == true { throw Reminder.ValidationError.pastDate }
             let repeatChanged = recurrence != item.recurrence
+            if moved || repeatChanged || (enabled && wasDisabled) {
+                // Legacy timed, alarm-free edits retain their original permissive deadline rule.
+                if datePrecision != nil || precision == .day || enabled {
+                    try TaskDateRules.validate(date: date, precision: precision, alarmEnabled: enabled, now: .now, timeZone: zone)
+                }
+            }
             if let recurrence {
                 guard let date else { throw Reminder.ValidationError.pastDate }
                 _ = try recurrence.first(anchor: date)
@@ -187,10 +201,12 @@ final class ReminderStore {
                 try Reminder.validateSnoozeDate(target)
             }
             current.applyEdit(title: title, date: date, sound: sound)
+            current.datePrecisionID = precision.rawValue
+            current.dateTimeZoneID = zone.identifier
             try current.setRecurrence(recurrence, reset: moved || repeatChanged)
-            current.calendarEnabled = calendarEnabled
+            current.calendarEnabled = calendarEnabled && date != nil
             if current.calendarEventID == nil && current.calendarEventDate == nil { current.calendarIdentifier = calendarID }
-            current.calendarNeedsSync = calendarEnabled
+            current.calendarNeedsSync = current.calendarEnabled
             if moved || repeatChanged { current.nextAlarmAt = nil; current.pendingSnoozeAt = nil }
             if !enabled {
                 current.alarmDisabled = true
@@ -256,6 +272,7 @@ final class ReminderStore {
         let alarmID = reminder.alarmID
         guard reminder.completedAt == nil else { throw SnoozeError.completed }
         guard reminder.alarmDisabled != true else { throw SnoozeError.disabled }
+        guard reminder.datePrecision != .day else { throw Reminder.ValidationError.pastDate }
         try Reminder.validateSnoozeDate(date)
         if cancelExisting { try alarms.cancel(alarmID) }
         registeredDates.removeValue(forKey: alarmID)
@@ -407,7 +424,8 @@ final class ReminderStore {
         CalendarRequest(id: reminder.id, title: reminder.title, date: date,
             calendarID: reminder.calendarIdentifier, eventID: reminder.calendarEventID,
             externalID: reminder.calendarExternalID, previousDate: reminder.calendarEventDate, allowCreate: allowCreate,
-            recurrence: reminder.recurrence, seriesCompletedAt: reminder.completedAt)
+            recurrence: reminder.recurrence, seriesCompletedAt: reminder.completedAt,
+            isAllDay: reminder.datePrecision == .day, timeZoneID: reminder.dateTimeZoneID ?? TimeZone.current.identifier)
     }
 
     @discardableResult

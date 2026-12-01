@@ -137,7 +137,11 @@ struct ContentView: View {
                     Text(reminder.title).font(.headline)
                     if let rule = reminder.recurrence { Text(rule.title).font(.caption).foregroundStyle(.secondary) }
                     if let date = reminder.occurrenceDate {
-                        Text(date, format: .dateTime.month().day().hour().minute()).font(.subheadline).foregroundStyle(.secondary)
+                        if reminder.datePrecision == .day {
+                            Text(date, format: Date.FormatStyle(date: .abbreviated, time: .omitted, timeZone: TimeZone(identifier: reminder.dateTimeZoneID ?? "") ?? .current)).font(.subheadline).foregroundStyle(.secondary)
+                        } else {
+                            Text(date, format: .dateTime.month().day().hour().minute()).font(.subheadline).foregroundStyle(.secondary)
+                        }
                     }
                     if reminder.state(at: now) == .overdue {
                         Text("Overdue").font(.caption).foregroundStyle(.orange)
@@ -171,7 +175,7 @@ struct ContentView: View {
 
     private func toggleAlarm(_ reminder: Reminder) {
         if hasSignal(reminder) { store.disableAlarm(reminder) }
-        else if let date = reminder.occurrenceDate, date > .now {
+        else if reminder.datePrecision == .time, let date = reminder.occurrenceDate, date > .now {
             Task { _ = await store.enableAlarm(id: reminder.id) }
         } else { present(.enableAlarm(reminder.id)) }
     }

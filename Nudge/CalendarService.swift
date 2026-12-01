@@ -24,7 +24,16 @@ struct CalendarRequest {
     var recurrence: RecurrenceRule? = nil
     var seriesCompletedAt: Date? = nil
 
-    var endDate: Date { date.addingTimeInterval(900) }
+    var isAllDay: Bool = false
+    var timeZoneID: String = TimeZone.current.identifier
+
+    var startDate: Date { TaskDateRules.normalized(date, precision: isAllDay ? .day : .time, timeZone: TimeZone(identifier: timeZoneID) ?? .current)! }
+    var endDate: Date {
+        guard isAllDay else { return date.addingTimeInterval(900) }
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: timeZoneID) ?? .current
+        return calendar.date(byAdding: .day, value: 1, to: startDate)!
+    }
     var url: URL { ReminderLink.url(for: id) }
     var notes: String {
         var text = String(localized: "Managed by Nudge. Edit this task in Nudge.") + "\n" + Self.marker(for: id)
@@ -56,9 +65,9 @@ struct CalendarRequest {
         guard let start, let end else { return false }
         // Calendar providers may drop subsecond precision or canonicalize line endings.
         let normalized = notes?.replacingOccurrences(of: "\r\n", with: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
-        return title == self.title && abs(start.timeIntervalSince(date)) < 1
+        return title == self.title && abs(start.timeIntervalSince(startDate)) < 1
             && abs(end.timeIntervalSince(endDate)) < 1 && normalized == self.notes
-            && !hasAlarms && !allDay
+            && !hasAlarms && allDay == isAllDay
     }
     static func marker(for id: UUID) -> String { "nudge-reminder-id:\(id.uuidString)" }
     static func owns(url: URL?, notes: String?, id: UUID) -> Bool {
@@ -178,17 +187,18 @@ private final class CalendarClient {
         }
         guard event.calendar?.allowsContentModifications == true else { throw CalendarError.destination }
         let wasRecurring = existing?.hasRecurrenceRules == true
-        let zoneChanged = request.recurrence.map { event.timeZone?.identifier != $0.timeZoneID } ?? false
+        let zoneID = request.recurrence?.timeZoneID ?? request.timeZoneID
+        let zoneChanged = event.timeZone?.identifier != zoneID
         let changed = existing == nil || zoneChanged || !request.matchesContent(title: event.title, start: event.startDate,
             end: event.endDate, notes: event.notes, hasAlarms: event.hasAlarms, allDay: event.isAllDay) || !request.matchesRecurrence(event.recurrenceRules)
         if changed {
             event.title = request.title
-            event.startDate = request.date
+            event.isAllDay = request.isAllDay
+            event.timeZone = TimeZone(identifier: zoneID)
+            event.startDate = request.startDate
             event.endDate = request.endDate
-            event.isAllDay = false
             event.url = request.url
             event.notes = request.notes
-            event.timeZone = request.recurrence.flatMap { TimeZone(identifier: $0.timeZoneID) }
             event.recurrenceRules = request.nativeRecurrence.map { [$0] }
             event.alarms = [] // Calendar must not create a second alert alongside AlarmKit.
             do { try store.save(event, span: event.hasRecurrenceRules || wasRecurring ? .futureEvents : .thisEvent, commit: true) }

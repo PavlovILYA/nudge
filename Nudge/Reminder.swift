@@ -8,6 +8,8 @@ final class Reminder {
     private(set) var scheduledAt: Date?
     private(set) var createdAt: Date
     // Optional additions preserve the 0.1.0 store through lightweight migration.
+    var datePrecisionID: String?
+    var dateTimeZoneID: String?
     var nextAlarmAt: Date?
     var pendingSnoozeAt: Date?
     var soundModeID: String?
@@ -32,16 +34,22 @@ final class Reminder {
     var alarmState: AlarmRegistration
     var alarmError: String?
 
-    init(id: UUID = UUID(), title: String, scheduledAt: Date? = nil, now: Date = .now, alarmEnabled: Bool? = nil) throws {
+    init(id: UUID = UUID(), title: String, scheduledAt: Date? = nil, now: Date = .now, alarmEnabled: Bool? = nil, datePrecision: TaskDatePrecision? = nil) throws {
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { throw ValidationError.emptyTitle }
-        let enabled = alarmEnabled ?? (scheduledAt != nil)
+        let precision = datePrecision ?? (scheduledAt == nil ? .none : .time)
+        let enabled = alarmEnabled ?? (precision == .time)
+        if datePrecision != nil {
+            try TaskDateRules.validate(date: scheduledAt, precision: precision, alarmEnabled: enabled, now: now)
+        }
         if enabled {
             guard let scheduledAt, scheduledAt.timeIntervalSince1970.isFinite, scheduledAt > now else { throw ValidationError.pastDate }
         } else if let scheduledAt, !scheduledAt.timeIntervalSince1970.isFinite { throw ValidationError.pastDate }
         self.id = id
         self.title = title
-        self.scheduledAt = scheduledAt
+        self.scheduledAt = TaskDateRules.normalized(scheduledAt, precision: precision)
+        self.datePrecisionID = datePrecision?.rawValue
+        self.dateTimeZoneID = datePrecision == nil ? nil : TimeZone.current.identifier
         self.createdAt = now
         self.alarmID = id
         self.alarmDisabled = !enabled
@@ -52,6 +60,10 @@ final class Reminder {
         self.title = title
         self.scheduledAt = date
         self.soundModeID = sound.rawValue
+    }
+
+    var datePrecision: TaskDatePrecision {
+        datePrecisionID.flatMap(TaskDatePrecision.init(rawValue:)) ?? (scheduledAt == nil ? .none : .time)
     }
 
     var recurrence: RecurrenceRule? {
@@ -91,6 +103,10 @@ final class Reminder {
 
     func state(at now: Date) -> TaskState {
         if completedAt != nil { return .completed }
+        if datePrecision == .day, let date = occurrenceDate {
+            let zone = dateTimeZoneID.flatMap(TimeZone.init(identifier:)) ?? .current
+            return TaskDateRules.normalized(date, precision: .day, timeZone: zone)! < TaskDateRules.normalized(now, precision: .day, timeZone: zone)! ? .overdue : .pending
+        }
         return occurrenceDate.map { $0 > now ? .pending : .overdue } ?? .pending
     }
 
