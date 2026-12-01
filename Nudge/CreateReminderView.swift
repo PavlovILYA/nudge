@@ -13,13 +13,14 @@ struct CreateReminderView: View {
     @State private var calendarAvailable = false
     @State private var calendarOverride: Bool?
     @State private var alarmEnabled = false
+    @State private var alarmOverride: Bool?
     @State private var recurrence: RecurrenceRule?
 
     var body: some View {
         NavigationStack {
             Form {
                 TextField("Task title", text: $title, axis: .vertical)
-                TaskScheduleFields(date: $date, alarmEnabled: $alarmEnabled, precision: $precision)
+                TaskScheduleFields(date: $date, alarmEnabled: Binding(get: { alarmEnabled }, set: { alarmEnabled = $0; alarmOverride = $0 }), precision: $precision, enablesAlarmWithTime: alarmOverride != false)
                 RecurrencePicker(rule: $recurrence, date: $date)
                 DisclosureGroup("Sound and Calendar") {
                     Picker("Reminder sound", selection: $soundOverride) {
@@ -27,7 +28,7 @@ struct CreateReminderView: View {
                         ForEach(AlarmSound.allCases) { sound in Text(sound.title).tag(Optional(sound)) }
                     }
                     SoundDetails(sound: soundOverride ?? defaultSound, compact: true)
-                    CalendarTaskToggle(enabled: Binding(get: { calendarEnabled }, set: { calendarEnabled = $0; calendarOverride = $0 }), hasExistingLink: false, compact: true)
+                    CalendarTaskToggle(enabled: Binding(get: { calendarEnabled }, set: { calendarEnabled = $0; calendarOverride = $0 }), hasExistingLink: false, compact: true, hasDate: date != nil)
                 }
                 if let error = store.errorMessage {
                     Text(error).foregroundStyle(.red)
@@ -36,7 +37,7 @@ struct CreateReminderView: View {
             }
             .task {
                 let calendar = CalendarService.live
-                calendarAvailable = calendar.hasAccess() && calendar.destinations().contains { $0.id == calendarID }
+                calendarAvailable = calendar.hasAccess() && calendar.destinations().contains { $0.id == calendarID } && CalendarService.preferredDefault()
                 updateCalendarDefault()
             }
             .onChange(of: date) { _, value in
@@ -83,6 +84,10 @@ struct TaskScheduleFields: View {
     @Binding var alarmEnabled: Bool
     var canEnableAlarm = true
     var precision: Binding<TaskDatePrecision>? = nil
+    var enablesAlarmWithTime = true
+    var timeZone: TimeZone = .current
+    @State private var choosingTime = false
+    @State private var pendingTime = Date.now
 
     private var currentPrecision: TaskDatePrecision { precision?.wrappedValue ?? (date == nil ? .none : .time) }
 
@@ -91,10 +96,16 @@ struct TaskScheduleFields: View {
             if date != nil {
                 DatePicker("When", selection: Binding(get: { date ?? .now }, set: { date = $0 }),
                     displayedComponents: currentPrecision == .day ? [.date] : [.date, .hourAndMinute])
+                    .environment(\.timeZone, timeZone)
                 Toggle("Include time", isOn: Binding(get: { currentPrecision == .time }, set: { includesTime in
-                    precision?.wrappedValue = includesTime ? .time : .day
-                    if !includesTime { date = TaskDateRules.normalized(date, precision: .day); alarmEnabled = false }
-                    else { alarmEnabled = true }
+                    if includesTime {
+                        pendingTime = date ?? .now
+                        choosingTime = true // No clock is committed until the user chooses it.
+                    } else {
+                        precision?.wrappedValue = .day
+                        date = TaskDateRules.normalized(date, precision: .day, timeZone: timeZone)
+                        alarmEnabled = false
+                    }
                 }))
                 Button("Remove date", systemImage: "calendar.badge.minus") {
                     precision?.wrappedValue = .none
@@ -104,15 +115,36 @@ struct TaskScheduleFields: View {
             } else {
                 Button("Add date", systemImage: "calendar.badge.plus") {
                     precision?.wrappedValue = .day
-                    date = precision == nil ? .now.addingTimeInterval(3600) : TaskDateRules.normalized(.now, precision: .day)
+                    date = precision == nil ? .now.addingTimeInterval(3600) : TaskDateRules.normalized(.now, precision: .day, timeZone: timeZone)
                 }
             }
             Toggle("Alarm", isOn: $alarmEnabled).disabled(!canEnableAlarm)
             if alarmEnabled, currentPrecision != .time {
                 Text("Include a time to enable an alarm.").font(.footnote).foregroundStyle(.orange)
-            } else if alarmEnabled, (date.map { $0 <= .now } ?? true) {
-                Text("Choose a date and time in the future.").font(.footnote).foregroundStyle(.orange)
+            } else if let date {
+                if currentPrecision == .day, date < (TaskDateRules.normalized(.now, precision: .day, timeZone: timeZone) ?? .now) {
+                    Text("Choose today or a future day.").font(.footnote).foregroundStyle(.orange)
+                } else if currentPrecision == .time, date <= .now {
+                    Text("Choose a date and time in the future.").font(.footnote).foregroundStyle(.orange)
+                }
             }
+        }
+        .sheet(isPresented: $choosingTime) {
+            NavigationStack {
+                Form { DatePicker("When", selection: $pendingTime, displayedComponents: [.hourAndMinute]).environment(\.timeZone, timeZone) }
+                    .navigationTitle("Choose alarm time")
+                    .toolbar {
+                        ToolbarItem(placement: .cancellationAction) { Button("Cancel") { choosingTime = false } }
+                        ToolbarItem(placement: .confirmationAction) {
+                            Button("Use selected time") {
+                                precision?.wrappedValue = .time
+                                date = pendingTime
+                                if enablesAlarmWithTime { alarmEnabled = true }
+                                choosingTime = false
+                            }
+                        }
+                    }
+            }.presentationDetents([.medium])
         }
     }
 }

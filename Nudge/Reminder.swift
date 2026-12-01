@@ -34,22 +34,23 @@ final class Reminder {
     var alarmState: AlarmRegistration
     var alarmError: String?
 
-    init(id: UUID = UUID(), title: String, scheduledAt: Date? = nil, now: Date = .now, alarmEnabled: Bool? = nil, datePrecision: TaskDatePrecision? = nil) throws {
+    init(id: UUID = UUID(), title: String, scheduledAt: Date? = nil, now: Date = .now, alarmEnabled: Bool? = nil, datePrecision: TaskDatePrecision? = nil, timeZoneID: String? = nil) throws {
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { throw ValidationError.emptyTitle }
+        let zone = timeZoneID.flatMap(TimeZone.init(identifier:)) ?? .current
         let precision = datePrecision ?? (scheduledAt == nil ? .none : .time)
         let enabled = alarmEnabled ?? (precision == .time)
         if datePrecision != nil {
-            try TaskDateRules.validate(date: scheduledAt, precision: precision, alarmEnabled: enabled, now: now)
+            try TaskDateRules.validate(date: scheduledAt, precision: precision, alarmEnabled: enabled, now: now, timeZone: zone)
         }
         if enabled {
             guard let scheduledAt, scheduledAt.timeIntervalSince1970.isFinite, scheduledAt > now else { throw ValidationError.pastDate }
         } else if let scheduledAt, !scheduledAt.timeIntervalSince1970.isFinite { throw ValidationError.pastDate }
         self.id = id
         self.title = title
-        self.scheduledAt = TaskDateRules.normalized(scheduledAt, precision: precision)
+        self.scheduledAt = TaskDateRules.normalized(scheduledAt, precision: precision, timeZone: zone)
         self.datePrecisionID = datePrecision?.rawValue
-        self.dateTimeZoneID = datePrecision == nil ? nil : TimeZone.current.identifier
+        self.dateTimeZoneID = datePrecision == nil ? nil : zone.identifier
         self.createdAt = now
         self.alarmID = id
         self.alarmDisabled = !enabled

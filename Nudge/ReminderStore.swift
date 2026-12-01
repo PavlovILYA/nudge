@@ -26,14 +26,14 @@ final class ReminderStore {
     }
 
     /// True means the task was saved, even when its alarm failed.
-    func create(title: String, date: Date? = nil, sound: AlarmSound? = nil, calendarEnabled: Bool = false, calendarID: String? = nil, alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil, preserveTitleWhitespace: Bool = false, datePrecision: TaskDatePrecision? = nil) async -> Bool {
+    func create(title: String, date: Date? = nil, sound: AlarmSound? = nil, calendarEnabled: Bool = false, calendarID: String? = nil, alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil, preserveTitleWhitespace: Bool = false, datePrecision: TaskDatePrecision? = nil, timeZoneID: String? = nil) async -> Bool {
         guard !isBusy else { return false }
         isBusy = true
         defer { isBusy = false }
         let reminder: Reminder
         lastCreatedID = nil
         do {
-            reminder = try Reminder(title: title, scheduledAt: date, alarmEnabled: alarmEnabled, datePrecision: datePrecision)
+            reminder = try Reminder(title: title, scheduledAt: date, alarmEnabled: alarmEnabled, datePrecision: datePrecision, timeZoneID: timeZoneID)
             if reminder.datePrecision == .day, recurrence?.isElapsedInterval == true { throw Reminder.ValidationError.pastDate }
             try reminder.setRecurrence(recurrence, reset: true)
             reminder.soundModeID = (sound ?? AlarmSound.preferred()).rawValue
@@ -425,7 +425,7 @@ final class ReminderStore {
             calendarID: reminder.calendarIdentifier, eventID: reminder.calendarEventID,
             externalID: reminder.calendarExternalID, previousDate: reminder.calendarEventDate, allowCreate: allowCreate,
             recurrence: reminder.recurrence, seriesCompletedAt: reminder.completedAt,
-            isAllDay: reminder.datePrecision == .day, timeZoneID: reminder.dateTimeZoneID ?? TimeZone.current.identifier)
+            isAllDay: reminder.datePrecision == .day, timeZoneID: reminder.recurrence?.timeZoneID ?? reminder.dateTimeZoneID ?? TimeZone.current.identifier)
     }
 
     @discardableResult

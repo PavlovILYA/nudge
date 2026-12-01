@@ -65,10 +65,25 @@ struct CalendarRequest {
         guard let start, let end else { return false }
         // Calendar providers may drop subsecond precision or canonicalize line endings.
         let normalized = notes?.replacingOccurrences(of: "\r\n", with: "\n").trimmingCharacters(in: .whitespacesAndNewlines)
-        return title == self.title && abs(start.timeIntervalSince(startDate)) < 1
-            && abs(end.timeIntervalSince(endDate)) < 1 && normalized == self.notes
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: timeZoneID) ?? .current
+        let datesMatch = isAllDay
+            ? calendar.isDate(start, inSameDayAs: startDate) && calendar.isDate(end, inSameDayAs: endDate)
+            : abs(start.timeIntervalSince(startDate)) < 1 && abs(end.timeIntervalSince(endDate)) < 1
+        return title == self.title && datesMatch && normalized == self.notes
             && !hasAlarms && allDay == isAllDay
     }
+    /// Last-written anchor wins over a later occurrence in a series. Desired
+    /// anchor also matches an accepted write whose acknowledgement/save failed.
+    func anchorRank(_ candidate: Date, allDay: Bool) -> Int? {
+        var calendar = Calendar(identifier: .gregorian)
+        calendar.timeZone = TimeZone(identifier: timeZoneID) ?? .current
+        for (index, anchor) in [previousDate, date].compactMap({ $0 }).enumerated() {
+            if allDay ? calendar.isDate(candidate, inSameDayAs: anchor) : abs(candidate.timeIntervalSince(anchor)) < 1 { return index }
+        }
+        return nil
+    }
+
     static func marker(for id: UUID) -> String { "nudge-reminder-id:\(id.uuidString)" }
     static func owns(url: URL?, notes: String?, id: UUID) -> Bool {
         guard let url, ReminderLink.id(from: url) == id else { return false }
@@ -81,6 +96,9 @@ struct CalendarRequest {
 struct CalendarService {
     static let defaultKey = "calendarDefaultEnabled"
     static let destinationKey = "calendarDestinationID"
+    static func preferredDefault(in defaults: UserDefaults = .standard) -> Bool {
+        defaults.object(forKey: defaultKey) == nil ? true : defaults.bool(forKey: defaultKey)
+    }
     var hasAccess: () -> Bool
     var authorize: () async throws -> Void = { throw CalendarError.permission }
     var destinations: () -> [CalendarDestination] = { [] }
@@ -150,8 +168,9 @@ private final class CalendarClient {
         func consider(_ event: EKEvent) throws {
             guard CalendarRequest.owns(url: event.url, notes: event.notes, id: request.id) else { return }
             if event.hasRecurrenceRules {
-                // Resolve the owned series anchor, never arbitrarily edit a later occurrence.
-                guard [request.date, request.previousDate].compactMap({ $0 }).contains(where: { abs(event.startDate.timeIntervalSince($0)) < 1 }) else { return }
+                guard let rank = request.anchorRank(event.startDate, allDay: event.isAllDay) else { return }
+                if let existing = matches[event.calendarItemIdentifier],
+                   let existingRank = request.anchorRank(existing.startDate, allDay: existing.isAllDay), existingRank <= rank { return }
             }
             matches[event.calendarItemIdentifier] = event
         }
@@ -188,13 +207,13 @@ private final class CalendarClient {
         guard event.calendar?.allowsContentModifications == true else { throw CalendarError.destination }
         let wasRecurring = existing?.hasRecurrenceRules == true
         let zoneID = request.recurrence?.timeZoneID ?? request.timeZoneID
-        let zoneChanged = event.timeZone?.identifier != zoneID
+        let zoneChanged = !request.isAllDay && event.timeZone?.identifier != zoneID
         let changed = existing == nil || zoneChanged || !request.matchesContent(title: event.title, start: event.startDate,
             end: event.endDate, notes: event.notes, hasAlarms: event.hasAlarms, allDay: event.isAllDay) || !request.matchesRecurrence(event.recurrenceRules)
         if changed {
             event.title = request.title
-            event.isAllDay = request.isAllDay
             event.timeZone = TimeZone(identifier: zoneID)
+            event.isAllDay = request.isAllDay
             event.startDate = request.startDate
             event.endDate = request.endDate
             event.url = request.url

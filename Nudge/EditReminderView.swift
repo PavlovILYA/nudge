@@ -50,7 +50,7 @@ struct EditReminderView: View {
             Form {
                 Section {
                     TextField("Task title", text: $title, axis: .vertical)
-                    TaskScheduleFields(date: $date, alarmEnabled: $alarmEnabled, canEnableAlarm: reminder.completedAt == nil, precision: $precision)
+                    TaskScheduleFields(date: $date, alarmEnabled: $alarmEnabled, canEnableAlarm: reminder.completedAt == nil, precision: $precision, enablesAlarmWithTime: alarmEnabled, timeZone: reminder.dateTimeZoneID.flatMap(TimeZone.init(identifier:)) ?? .current)
                     RecurrencePicker(rule: $recurrence, date: $date)
                     if reminder.recurrence != nil, let next = reminder.nextOccurrenceAt {
                         LabeledContent("Next occurrence") { Text(next, format: .dateTime.month().day().hour().minute()) }
@@ -62,7 +62,7 @@ struct EditReminderView: View {
                     Text("Changing the task time updates its Calendar event. Snooze changes only the next alarm.")
                 }
                 SoundDetails(sound: sound)
-                CalendarTaskToggle(enabled: $calendarEnabled, hasExistingLink: reminder.calendarEventID != nil)
+                CalendarTaskToggle(enabled: $calendarEnabled, hasExistingLink: reminder.calendarEventID != nil, hasDate: date != nil)
                 CalendarTaskStatus(reminder: reminder, store: store)
                 if reminder.completedAt == nil {
                     Section {

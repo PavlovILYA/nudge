@@ -7,6 +7,16 @@ final class DayDateTests: XCTestCase {
     private let zone = TimeZone(identifier: "America/New_York")!
     private func date(_ value: String) -> Date { ISO8601DateFormatter().date(from: value)! }
 
+    func testRecurringAnchorMatchesAcceptedWriteBeforeLocalAcknowledgement() {
+        let old = Date(timeIntervalSince1970: 1_900_000_000)
+        let desired = old.addingTimeInterval(7 * 86400)
+        var request = CalendarRequest(id: UUID(), title: "Series", date: desired, calendarID: "cal", eventID: "event", externalID: nil, previousDate: old, allowCreate: false)
+        request.recurrence = RecurrenceRule(unit: .weeks)
+        XCTAssertEqual(request.anchorRank(old, allDay: false), 0)
+        XCTAssertEqual(request.anchorRank(desired, allDay: false), 1)
+        XCTAssertNil(request.anchorRank(desired.addingTimeInterval(86400), allDay: false))
+    }
+
     func testDayAllowsTodayButRejectsYesterdayAndAlarm() throws {
         let now = date("2027-03-14T18:00:00Z")
         let today = date("2027-03-14T05:00:00Z")

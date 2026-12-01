@@ -14,6 +14,20 @@ enum TaskDateRules {
         return calendar.startOfDay(for: date)
     }
 
+    static func dayLabel(_ date: Date, zoneID: String?) -> String {
+        var style = Date.FormatStyle.dateTime.month().day()
+        style.timeZone = zoneID.flatMap(TimeZone.init(identifier:)) ?? .current
+        return date.formatted(style)
+    }
+
+    static func wallTime(on day: Date, hour: Int, minute: Int, calendar: Calendar) -> Date? {
+        let first = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day, matchingPolicy: .strict, repeatedTimePolicy: .first)
+        let last = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day, matchingPolicy: .strict, repeatedTimePolicy: .last)
+        guard let first, first == last, calendar.isDate(first, inSameDayAs: day), calendar.component(.hour, from: first) == hour,
+              calendar.component(.minute, from: first) == minute else { return nil }
+        return first
+    }
+
     static func validate(date: Date?, precision: TaskDatePrecision, alarmEnabled: Bool, now: Date, timeZone: TimeZone = .current) throws {
         guard (date == nil) == (precision == .none), date?.timeIntervalSince1970.isFinite != false,
               !alarmEnabled || precision == .time else { throw Reminder.ValidationError.pastDate }
