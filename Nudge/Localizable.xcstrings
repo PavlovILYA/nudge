@@ -2070,13 +2070,13 @@
         "en": {
           "stringUnit": {
             "state": "translated",
-            "value": "Processing…"
+            "value": "Analyzing…"
           }
         },
         "ru": {
           "stringUnit": {
             "state": "translated",
-            "value": "Обработка…"
+            "value": "Анализирую…"
           }
         }
       }
@@ -3981,6 +3981,918 @@
           "stringUnit": {
             "state": "translated",
             "value": "Не удалось безопасно открыть действия. Откройте Nudge и проверьте будильник."
+          }
+        }
+      }
+    },
+    "Add a date to use Calendar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Add a date to use Calendar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Добавьте дату для календарного события."
+          }
+        }
+      }
+    },
+    "Analyze text again": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyze text again"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разобрать заново"
+          }
+        }
+      }
+    },
+    "Cancel download": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancel download"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменить загрузку"
+          }
+        }
+      }
+    },
+    "Delete model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete model"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить модель"
+          }
+        }
+      }
+    },
+    "Device": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Device"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Устройство"
+          }
+        }
+      }
+    },
+    "Download 580 MB": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download 580 MB"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать 580 МБ"
+          }
+        }
+      }
+    },
+    "Download model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download model"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать модель"
+          }
+        }
+      }
+    },
+    "Download size": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download size"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер загрузки"
+          }
+        }
+      }
+    },
+    "Downloading model…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading model…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка модели…"
+          }
+        }
+      }
+    },
+    "Downloading uses your internet connection and may use mobile data. The verified model stays on this device and is excluded from backups. Reminder text is processed on this device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Downloading uses your internet connection and may use mobile data. The verified model stays on this device and is excluded from backups. Reminder text is processed on this device."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка использует интернет, в том числе мобильный. Проверенная модель хранится только на устройстве, без резервного копирования. Текст задач обрабатывается локально."
+          }
+        }
+      }
+    },
+    "Edit source phrase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Edit source phrase"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходная фраза"
+          }
+        }
+      }
+    },
+    "Source phrase": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Source phrase"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Исходная фраза"
+          }
+        }
+      }
+    },
+    "Back to result": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Back to result"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "К результату"
+          }
+        }
+      }
+    },
+    "Enter parameters manually": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enter parameters manually"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ввести параметры вручную"
+          }
+        }
+      }
+    },
+    "Include a time to enable an alarm.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include a time to enable an alarm."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Укажите время для включения будильника."
+          }
+        }
+      }
+    },
+    "Include time": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Include time"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Указать время"
+          }
+        }
+      }
+    },
+    "Install the local model in Settings for intelligent parsing. Rule-based parsing remains available.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Install the local model in Settings for intelligent parsing. Rule-based parsing remains available."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установите локальную модель в настройках для разбора фраз. Пока доступен разбор простых команд по правилам."
+          }
+        }
+      }
+    },
+    "Local AI settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Local AI settings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки локального ИИ"
+          }
+        }
+      }
+    },
+    "Memory": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Память"
+          }
+        }
+      }
+    },
+    "Memory is low. Retry or use manual entry.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory is low. Retry or use manual entry."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостаточно памяти. Повторите попытку или введите параметры вручную."
+          }
+        }
+      }
+    },
+    "Model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель"
+          }
+        }
+      }
+    },
+    "Model is ready for offline use": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model is ready for offline use"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель готова к работе без интернета"
+          }
+        }
+      }
+    },
+    "Model source and Apache 2.0 license": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model source and Apache 2.0 license"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Источник модели и лицензия Apache 2.0"
+          }
+        }
+      }
+    },
+    "Model verification failed. Try downloading it again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Model verification failed. Try downloading it again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель не прошла проверку. Скачайте её заново."
+          }
+        }
+      }
+    },
+    "Not enough free storage to download the model.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Not enough free storage to download the model."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостаточно свободного места для модели."
+          }
+        }
+      }
+    },
+    "Offline language model": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Offline language model"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальный ИИ"
+          }
+        }
+      }
+    },
+    "Open Calendar settings": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Open Calendar settings"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Настройки календаря"
+          }
+        }
+      }
+    },
+    "Recommended model for iPhone 13. Speed and memory usage require testing on the device.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Recommended model for iPhone 13. Speed and memory usage require testing on the device."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Рекомендуемая модель для iPhone 13. Скорость и расход памяти требуют проверки на устройстве."
+          }
+        }
+      }
+    },
+    "Retry download": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Retry download"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Повторить загрузку"
+          }
+        }
+      }
+    },
+    "The downloaded model could not be loaded.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The downloaded model could not be loaded."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось запустить скачанную модель."
+          }
+        }
+      }
+    },
+    "The installed model could not be verified. Delete it and download it again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The installed model could not be verified. Delete it and download it again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установленная модель не прошла проверку. Удалите её и скачайте заново."
+          }
+        }
+      }
+    },
+    "The local model could not allocate its working memory.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model could not allocate its working memory."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Недостаточно рабочей памяти для модели."
+          }
+        }
+      }
+    },
+    "The local model could not process this reminder.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model could not process this reminder."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальная модель не смогла разобрать запрос."
+          }
+        }
+      }
+    },
+    "The local model returned an invalid response. Retry or enter the task manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model returned an invalid response. Retry or enter the task manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель вернула некорректный ответ. Повторите разбор или введите параметры вручную."
+          }
+        }
+      }
+    },
+    "The local model took too long to respond.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model took too long to respond."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель не успела завершить разбор."
+          }
+        }
+      }
+    },
+    "The local model's output grammar is invalid.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model's output grammar is invalid."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось настроить структурированный ответ модели."
+          }
+        }
+      }
+    },
+    "The local model's response exceeded its limit.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model's response exceeded its limit."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ответ модели превысил допустимый размер."
+          }
+        }
+      }
+    },
+    "The model could not be deleted. Try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model could not be deleted. Try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось удалить модель. Повторите попытку."
+          }
+        }
+      }
+    },
+    "The model could not be saved. Check free storage and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model could not be saved. Check free storage and try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить модель. Проверьте свободное место и повторите попытку."
+          }
+        }
+      }
+    },
+    "The model download failed. Check your connection and try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model download failed. Check your connection and try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Загрузка не удалась. Проверьте подключение и повторите попытку."
+          }
+        }
+      }
+    },
+    "The model download has an unexpected size. Try again.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model download has an unexpected size. Try again."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Размер скачанного файла не совпал с ожидаемым. Повторите загрузку."
+          }
+        }
+      }
+    },
+    "The model will stop before its file is deleted. You can download it again later.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model will stop before its file is deleted. You can download it again later."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Работа модели завершится перед удалением файла. Позже её можно скачать снова."
+          }
+        }
+      }
+    },
+    "The reminder is too long for the local model.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The reminder is too long for the local model."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрос слишком длинный для локальной модели."
+          }
+        }
+      }
+    },
+    "The request needs clarification. Correct the text or enter the parameters manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The request needs clarification. Correct the text or enter the parameters manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Запрос требует уточнения. Исправьте фразу или введите параметры вручную."
+          }
+        }
+      }
+    },
+    "The requested date is in the past. Choose a future date.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The requested date is in the past. Choose a future date."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Указанная дата уже прошла. Выберите будущую дату."
+          }
+        }
+      }
+    },
+    "The requested date or time does not exist. Correct it before creating the task.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The requested date or time does not exist. Correct it before creating the task."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Такой даты или времени не существует. Исправьте параметры задачи."
+          }
+        }
+      }
+    },
+    "This downloads 580 MB from Hugging Face using your current internet connection, including mobile data. Allow at least 680 MB of free storage.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This downloads 580 MB from Hugging Face using your current internet connection, including mobile data. Allow at least 680 MB of free storage."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Будет скачано 580 МБ с Hugging Face через текущее подключение, в том числе мобильное. Нужно не менее 680 МБ свободного места."
+          }
+        }
+      }
+    },
+    "Unknown device": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Unknown device"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Неизвестное устройство"
+          }
+        }
+      }
+    },
+    "Use rule-based parsing": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use rule-based parsing"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разобрать по правилам"
+          }
+        }
+      }
+    },
+    "Verifying model…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Verifying model…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Проверка модели…"
+          }
+        }
+      }
+    },
+    "Waiting for the model to stop and deleting it…": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Waiting for the model to stop and deleting it…"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Остановка и удаление модели…"
+          }
+        }
+      }
+    },
+    "Download the offline model?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Download the offline model?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скачать локальную модель?"
+          }
+        }
+      }
+    },
+    "Delete the offline model?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Delete the offline model?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Удалить локальную модель?"
+          }
+        }
+      }
+    },
+    "Choose alarm time": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose alarm time"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите время"
+          }
+        }
+      }
+    },
+    "Use selected time": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Use selected time"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Установить время"
+          }
+        }
+      }
+    },
+    "Choose today or a future day.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choose today or a future day."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выберите сегодняшний или будущий день."
+          }
+        }
+      }
+    },
+    "Calendar access is requested only here. Timed events last 15 minutes; date-only events are all day. There are no extra alerts. Turning this default off keeps existing tasks and events.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Calendar access is requested only here. Timed events last 15 minutes; date-only events are all day. There are no extra alerts. Turning this default off keeps existing tasks and events."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Доступ к календарю запрашивается только здесь. События со временем длятся 15 минут, без времени — весь день. Дополнительных уведомлений нет. Отключение настройки сохраняет прежние задачи и события."
           }
         }
       }
