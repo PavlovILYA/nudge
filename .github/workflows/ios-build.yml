@@ -14,7 +14,7 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -81,6 +81,17 @@ jobs:
           path: sdk-reference
           retention-days: 14
 
+      - name: Cache pinned llama.cpp device and simulator runtime
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/llama
+            build/tools
+          key: llama-ba16f3f8c9ba-device-simulator-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-llama.sh') }}
+
+      - name: Build checksum-pinned native inference runtime
+        run: bash scripts/build-llama.sh
+
       - name: Build Release application
         env:
           DESTINATION: ${{ matrix.destination }}
@@ -111,10 +122,12 @@ jobs:
           with (app / "Info.plist").open("rb") as source:
               info = plistlib.load(source)
           assert info["CFBundleIdentifier"] == "com.pavlovilya.nudge"
-          assert info["CFBundleShortVersionString"] == "0.5.0"
+          assert info["CFBundleShortVersionString"] == "0.6.0"
           expected_builds = set(re.findall(r"CURRENT_PROJECT_VERSION = (\d+);", pathlib.Path("Nudge.xcodeproj/project.pbxproj").read_text()))
           assert expected_builds == {info["CFBundleVersion"]}
           assert info["MinimumOSVersion"] == "26.0"
+          assert (app / "Frameworks/llama.framework/llama").is_file()
+          assert not list(app.rglob("*.gguf")), "Model weights must not be in the app"
           icon = info["CFBundleIcons"]["CFBundlePrimaryIcon"]
           assert icon["CFBundleIconName"] == "AppIcon"
           assert icon["CFBundleIconFiles"]

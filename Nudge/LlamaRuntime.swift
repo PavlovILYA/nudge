@@ -1,0 +1,182 @@
+import Foundation
+import Darwin
+import OSLog
+import llama
+
+/// Owns the native model on its actor executor, away from SwiftUI's main actor.
+actor LlamaRuntime {
+    static let shared = LlamaRuntime()
+
+    enum Failure: LocalizedError {
+        case load, context, promptTooLong, grammar, decode, timeout, outputLimit, invalidUTF8
+
+        var errorDescription: String? {
+            switch self {
+            case .load: String(localized: "The downloaded model could not be loaded.")
+            case .context: String(localized: "The local model could not allocate its working memory.")
+            case .promptTooLong: String(localized: "The reminder is too long for the local model.")
+            case .grammar: String(localized: "The local model's output grammar is invalid.")
+            case .decode: String(localized: "The local model could not process this reminder.")
+            case .timeout: String(localized: "The local model took too long to respond.")
+            case .outputLimit: String(localized: "The local model's response exceeded its limit.")
+            case .invalidUTF8: "The local model returned invalid text."
+            }
+        }
+    }
+
+    private let logger = Logger(subsystem: "Nudge", category: "LocalInference")
+    private var model: OpaquePointer?
+    private var context: OpaquePointer?
+    private var loadedURL: URL?
+    private var backendInitialized = false
+
+    func unload() {
+        if let context { llama_free(context) }
+        if let model { llama_model_free(model) }
+        context = nil
+        model = nil
+        loadedURL = nil
+    }
+
+    func generate(modelURL: URL, system: String, user: String, grammar: String) async throws -> String {
+        do { return try generateNative(modelURL: modelURL, system: system, user: user, grammar: grammar) }
+        catch {
+            logger.error("Inference failed reason=\(String(describing: error), privacy: .public) resident_mb=\(Self.residentMB())")
+            throw error
+        }
+    }
+
+    private nonisolated static func residentMB() -> UInt64 {
+        var info = mach_task_basic_info()
+        var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<integer_t>.size)
+        let capacity = Int(count)
+        let status = withUnsafeMutablePointer(to: &info) {
+            $0.withMemoryRebound(to: integer_t.self, capacity: capacity) {
+                task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count)
+            }
+        }
+        return status == KERN_SUCCESS ? UInt64(info.resident_size) / 1_048_576 : 0
+    }
+
+    private func generateNative(modelURL: URL, system: String, user: String, grammar: String) throws -> String {
+        let started = ContinuousClock.now
+        let deadline = started.advanced(by: .seconds(60))
+        defer { logger.info("Inference total: \(String(describing: started.duration(to: .now)), privacy: .public)") }
+        try checkBudget(deadline)
+        guard system.utf8.count + user.utf8.count <= 32_768 else { throw Failure.promptTooLong }
+        guard modelURL.isFileURL,
+              let attributes = try? FileManager.default.attributesOfItem(atPath: modelURL.path),
+              attributes[.type] as? FileAttributeType == .typeRegular,
+              (attributes[.size] as? NSNumber)?.int64Value == 579_615_840 else {
+            // A request queued before deletion must not reuse a mapped, deleted model.
+            unload()
+            throw Failure.load
+        }
+        if loadedURL != modelURL || context == nil {
+            unload()
+            if !backendInitialized {
+                // Native diagnostics can contain paths or prompt fragments; keep our own timing-only log.
+                llama_log_set({ _, _, _ in }, nil)
+                llama_backend_init()
+                backendInitialized = true
+            }
+            let loadStarted = ContinuousClock.now
+            var parameters = llama_model_default_params()
+#if targetEnvironment(simulator)
+            parameters.n_gpu_layers = 0
+#else
+            parameters.n_gpu_layers = -1
+#endif
+            guard let loaded = llama_model_load_from_file(modelURL.path, parameters) else { throw Failure.load }
+            model = loaded
+            var configuration = llama_context_default_params()
+            configuration.n_ctx = 2048
+            configuration.n_batch = 64
+            configuration.n_ubatch = 64
+            configuration.n_seq_max = 1
+            configuration.n_threads = 4
+            configuration.n_threads_batch = 4
+            guard let initialized = llama_init_from_model(loaded, configuration) else {
+                unload()
+                throw Failure.context
+            }
+            context = initialized
+            loadedURL = modelURL
+            logger.info("resident_mb=\(Self.residentMB()) Model cold load: \(String(describing: loadStarted.duration(to: .now)), privacy: .public)")
+        }
+        try checkBudget(deadline)
+        guard let model, let context, let vocab = llama_model_get_vocab(model) else { throw Failure.context }
+        // Reset BOTH recurrent gated-delta-net state and attention KV state for each request.
+        llama_memory_clear(llama_get_memory(context), true)
+        defer { llama_memory_clear(llama_get_memory(context), true) }
+
+        // Qwen3.5's official text-only template with enable_thinking=false.
+        // llama_chat_apply_template only renders ChatML, and omits the closed thinking prefix.
+        let systemText = system.trimmingCharacters(in: .whitespacesAndNewlines)
+        let userText = user.trimmingCharacters(in: .whitespacesAndNewlines)
+        let prompt = "<|im_start|>system\n\(systemText)<|im_end|>\n<|im_start|>user\n\(userText)<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        let needed = llama_tokenize(vocab, prompt, Int32(prompt.utf8.count), nil, 0, true, true)
+        guard needed < 0, needed != Int32.min, -needed <= 1536 else { throw Failure.promptTooLong }
+        var tokens = [llama_token](repeating: 0, count: Int(-needed))
+        let count = llama_tokenize(vocab, prompt, Int32(prompt.utf8.count), &tokens, Int32(tokens.count), true, true)
+        guard count > 0 else { throw Failure.decode }
+        tokens = Array(tokens.prefix(Int(count)))
+        guard let batch = llama_batch_ext_init(context) else { throw Failure.context }
+        defer { llama_batch_ext_free(batch) }
+        guard let sampler = llama_sampler_chain_init(llama_sampler_chain_default_params()) else { throw Failure.context }
+        defer { llama_sampler_free(sampler) }
+        guard let constraint = llama_sampler_init_grammar(vocab, grammar, "root") else { throw Failure.grammar }
+        llama_sampler_chain_add(sampler, constraint)
+        llama_sampler_chain_add(sampler, llama_sampler_init_temp(0.6))
+        llama_sampler_chain_add(sampler, llama_sampler_init_dist(LLAMA_DEFAULT_SEED))
+
+        for start in stride(from: 0, to: tokens.count, by: 64) {
+            try checkBudget(deadline)
+            llama_batch_ext_clear(batch)
+            for position in start..<min(start + 64, tokens.count) {
+                try add(tokens[position], position: position, logits: position == tokens.count - 1, to: batch)
+            }
+            guard llama_process(context, LLAMA_PROCESS_TYPE_DECODE, batch) == 0 else { throw Failure.decode }
+        }
+        var output = [UInt8]()
+        for index in 0..<512 {
+            try checkBudget(deadline)
+            // sample also accepts the token into grammar state; do not accept it a second time.
+            let token = llama_sampler_sample(sampler, context, -1)
+            if index == 0 {
+                logger.info("Inference first token: \(String(describing: started.duration(to: .now)), privacy: .public)")
+            }
+            if llama_vocab_is_eog(vocab, token) {
+                guard let text = String(bytes: output, encoding: .utf8) else { throw Failure.invalidUTF8 }
+                return text
+            }
+            var piece = [CChar](repeating: 0, count: 256)
+            var length = llama_token_to_piece(vocab, token, &piece, Int32(piece.count), 0, false)
+            if length < 0 {
+                guard length != Int32.min, -length <= 32_768 else { throw Failure.decode }
+                piece = [CChar](repeating: 0, count: Int(-length))
+                length = llama_token_to_piece(vocab, token, &piece, Int32(piece.count), 0, false)
+            }
+            guard length >= 0 else { throw Failure.decode }
+            output.append(contentsOf: piece.prefix(Int(length)).map { UInt8(bitPattern: $0) })
+            guard output.count <= 32_768 else { throw Failure.outputLimit }
+            llama_batch_ext_clear(batch)
+            try add(token, position: tokens.count + index, logits: true, to: batch)
+            guard llama_process(context, LLAMA_PROCESS_TYPE_DECODE, batch) == 0 else { throw Failure.decode }
+        }
+        throw Failure.outputLimit
+    }
+
+    private func checkBudget(_ deadline: ContinuousClock.Instant) throws {
+        try Task.checkCancellation()
+        guard ContinuousClock.now < deadline else { throw Failure.timeout }
+    }
+
+    private func add(_ token: llama_token, position: Int, logits: Bool, to batch: OpaquePointer) throws {
+        let index = llama_batch_ext_add_token(batch, 0, token)
+        var position = llama_pos(position)
+        guard index >= 0,
+              llama_batch_ext_set_pos(batch, index, &position),
+              llama_batch_ext_set_output_logits(batch, index, logits) else { throw Failure.decode }
+    }
+}

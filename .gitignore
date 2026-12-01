@@ -24,3 +24,6 @@ xcuserdata/
 # Generated archives
 *.xcarchive
 *.ipa
+
+# Model weights are installed only inside the iOS app sandbox
+*.gguf
