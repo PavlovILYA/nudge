@@ -14,12 +14,6 @@ enum TaskDateRules {
         return calendar.startOfDay(for: date)
     }
 
-    static func dayLabel(_ date: Date, zoneID: String?) -> String {
-        var style = Date.FormatStyle.dateTime.month().day()
-        style.timeZone = zoneID.flatMap(TimeZone.init(identifier:)) ?? .current
-        return date.formatted(style)
-    }
-
     static func wallTime(on day: Date, hour: Int, minute: Int, calendar: Calendar) -> Date? {
         let first = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day, matchingPolicy: .strict, repeatedTimePolicy: .first)
         let last = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day, matchingPolicy: .strict, repeatedTimePolicy: .last)

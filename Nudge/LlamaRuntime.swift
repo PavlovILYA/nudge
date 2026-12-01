@@ -46,6 +46,10 @@ actor LlamaRuntime {
         }
     }
 
+    private nonisolated static func nativeLogCallback() -> ggml_log_callback {
+        { _, _, _ in }
+    }
+
     private nonisolated static func residentMB() -> UInt64 {
         var info = mach_task_basic_info()
         var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<integer_t>.size)
@@ -76,7 +80,7 @@ actor LlamaRuntime {
             unload()
             if !backendInitialized {
                 // Native diagnostics can contain paths or prompt fragments; keep our own timing-only log.
-                llama_log_set({ _, _, _ in }, nil)
+                llama_log_set(Self.nativeLogCallback(), nil)
                 llama_backend_init()
                 backendInitialized = true
             }
