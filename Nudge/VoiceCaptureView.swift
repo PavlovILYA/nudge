@@ -311,6 +311,7 @@ struct VoiceCaptureView: View {
             } else {
                 selected = RuleBasedInterpreter()
                 var report = analysisDiagnostic ?? LLMDiagnostic(); report.captureSource(source); report.trigger = replaceFieldsOnSuccess ? "explicit_reanalysis" : "dictation"; report.engine = "Rule-based"; report.stage = .semanticValidation; report.metrics.sampler = "not_applicable"
+                if RuleBasedInterpreter.normalizedTranscript(source) != source { report.normalizations.append("transcript_clock_spacing_normalized") }
                 ruleDiagnostic = report; LLMDiagnostics.shared.record(report)
             }
             let draft = try await selected.interpret(text: source, context: context)

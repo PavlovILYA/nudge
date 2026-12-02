@@ -77,6 +77,10 @@ struct LLMReminderIntent: Decodable, Sendable {
                 notes.append("weekdays_corrected_from_source")
             }
             result.weekdays = explicitDays
+            if result.monthDay != nil {
+                guard !Self.contains(#"\b(?:месяц\p{L}*|ежемесячно|числа|число)\b"#, source) else { throw IntentError.recurrence }
+                result.monthDay = nil; notes.append("weekly_unspoken_month_day_removed")
+            }
             if result.repeatUnit != .weekdays { result.repeatUnit = .weekdays; notes.append("weekdays_rule_inferred_from_source") }
             if result.interval != 1 { result.interval = 1; notes.append("weekly_interval_corrected_from_source") }
             // A selected-day series derives its first future date from the entire set, not an arbitrary first weekday.
@@ -116,6 +120,11 @@ struct LLMReminderIntent: Decodable, Sendable {
                 result.title = titleEvidence.title; notes.append("title_temporal_clauses_removed")
             }
         }
+        if Self.confidentlyUndated(evidence.title),
+           !evidence.warnings.contains(where: { [.missingTitle, .invalidDate, .ambiguous, .unsupportedRecurrence].contains($0) }),
+           !Self.contains(#"[«»\"']"#, source), Self.comparable(result.title) != Self.comparable(evidence.title) {
+            result.title = evidence.title; notes.append("action_preserved_from_source_spans")
+        }
         if ["поставь будильник", "поставить будильник"].contains(Self.comparable(result.title)),
            Self.comparable(evidence.title) == Self.comparable(result.title) {
             result.title = "Будильник"; notes.append("unnamed alarm title -> Будильник")
@@ -126,7 +135,7 @@ struct LLMReminderIntent: Decodable, Sendable {
     static func confidentlyUndated(_ source: String) -> Bool {
         guard !hasRecurrenceCue(source), !RuleBasedInterpreter().containsTemporalCue(source) else { return false }
         let title = RuleBasedInterpreter().cleanTitle(source, locale: Locale(identifier: "ru_RU"))
-        return contains(#"^\p{L}+(?:ть|ти|чь)\b"#, title)
+        return contains(#"^\p{L}+(?:ть|ти|чь|ться|тись|чься)\b"#, title)
     }
     static func hasCalendarDayCue(_ source: String) -> Bool {
         contains(#"\b(?:сегодня|завтра|послезавтра|январ\p{L}*|феврал\p{L}*|март\p{L}*|апрел\p{L}*|май|мая|мае|июн\p{L}*|июл\p{L}*|август\p{L}*|сентябр\p{L}*|октябр\p{L}*|ноябр\p{L}*|декабр\p{L}*)\b|\d+[./]\d+"#, source)
@@ -161,9 +170,13 @@ struct LLMReminderIntent: Decodable, Sendable {
     }
     static func sourceEvidence(_ source: String, context: InterpretationContext) async throws -> ReminderDraft {
         let names = dayNames.joined(separator: "|")
-        // Reuse the existing parser on a single weekday clause. Multiple selected days are validated separately.
-        let single = source.replacingOccurrences(of: #"\bкажд(?:ый|ую|ое)\s+("# + names + #")\b"#, with: "в $1", options: [.regularExpression, .caseInsensitive])
-        return try await RuleBasedInterpreter().interpret(text: single, context: context)
+        var phrase = source
+        if explicitWeekdays(source) != nil {
+            // Remove the complete selected-day clause; leaving “и пятницу” contaminates both action and grammar confidence.
+            phrase = phrase.replacingOccurrences(of: #"\bкажд(?:ый|ую|ое)\s+(?:"# + names + #")(?:\s*(?:,|и)\s*(?:"# + names + #"))*\b"#, with:" ", options:[.regularExpression,.caseInsensitive])
+        }
+        phrase = phrase.replacingOccurrences(of: #"(?:\bно\s+)?\b(?:без\s+(?:будильника|сигнала|календаря)|не\s+(?:ставь|включай)\s+будильник|не\s+добавляй\s+в\s+календарь)\b"#, with:" ", options:[.regularExpression,.caseInsensitive])
+        return try await RuleBasedInterpreter().interpret(text: phrase, context: context)
     }
     private static func contains(_ pattern: String, _ text: String) -> Bool { text.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil }
     private static func comparable(_ text: String) -> String {
@@ -382,7 +395,8 @@ struct LLMDiagnostic: Codable, Sendable {
     }
     private static let storageSafeNormalizations: Set<String> = [
         "undated_zero_placeholders_removed", "weekdays_corrected_from_source", "weekdays_rule_inferred_from_source",
-        "weekly_interval_corrected_from_source", "weekly_unspoken_start_removed", "title_temporal_clauses_removed"
+        "weekly_interval_corrected_from_source", "weekly_unspoken_start_removed", "title_temporal_clauses_removed",
+        "transcript_clock_spacing_normalized", "weekly_unspoken_month_day_removed", "action_preserved_from_source_spans"
     ]
     var normalizations: [String] = []
     func report(includeJSON: Bool) -> String {
@@ -485,18 +499,20 @@ struct LocalLLMInterpreter: ReminderInterpreter {
         var diagnostic = initialDiagnostic ?? LLMDiagnostic()
         diagnostic.metrics.sampler = sampling.rawValue
         diagnostic.trigger = trigger; diagnostic.captureSource(text)
+        let source = RuleBasedInterpreter.normalizedTranscript(text)
+        if source != text { diagnostic.normalizations.append("transcript_clock_spacing_normalized") }
         await publish(diagnostic)
         do {
             try Task.checkCancellation()
             guard !text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty else { throw LLMReminderIntent.IntentError.missingTitle }
-            let user: [String: String] = ["now": context.now.ISO8601Format(), "timeZone": context.timeZone.identifier, "locale": context.locale.identifier, "text": text]
+            let user: [String: String] = ["now": context.now.ISO8601Format(), "timeZone": context.timeZone.identifier, "locale": context.locale.identifier, "text": source]
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             let input = String(decoding: try encoder.encode(user), as: UTF8.self)
             let grammar: String
             do {
-                let evidence = try await LLMReminderIntent.sourceEvidence(text, context: context)
-                diagnostic.grammarProfile = Self.shape(for: text, evidence: evidence).rawValue
-                grammar = try Self.grammar(for: text, evidence: evidence)
+                let evidence = try await LLMReminderIntent.sourceEvidence(source, context: context)
+                diagnostic.grammarProfile = Self.shape(for: source, evidence: evidence).rawValue
+                grammar = try Self.grammar(for: source, evidence: evidence)
             }
             catch { diagnostic.stage = .semanticValidation; throw error }
             try Task.checkCancellation()
@@ -529,9 +545,9 @@ struct LocalLLMInterpreter: ReminderInterpreter {
             let validationStart = ContinuousClock.now
             let draft: ReminderDraft
             do {
-                intent = try await intent.normalized(source: text, context: context, notes: &diagnostic.normalizations)
+                intent = try await intent.normalized(source: source, context: context, notes: &diagnostic.normalizations)
                 draft = try intent.draft(source: text, context: context)
-                try await Self.checkConsistency(draft, source: text, context: context)
+                try await Self.checkConsistency(draft, source: source, context: context)
                 try Task.checkCancellation()
                 diagnostic.validationMS = LLMMetrics.milliseconds(since: validationStart)
             } catch { diagnostic.validationMS = LLMMetrics.milliseconds(since: validationStart); throw error }
@@ -564,6 +580,12 @@ struct LocalLLMInterpreter: ReminderInterpreter {
         let evidence = try await LLMReminderIntent.sourceEvidence(source, context: context)
         // A recognized impossible numeric date/time is not a parser miss; never silently repair it.
         if evidence.warnings.contains(.invalidDate) { throw LLMReminderIntent.IntentError.invalidDate }
+        // A clock plus a competing elapsed instruction cannot be silently reduced to just one of them.
+        if evidence.warnings.contains(.ambiguous),
+           source.range(of: #"\bчерез\s+"#, options:[.regularExpression,.caseInsensitive]) != nil,
+           source.range(of: #"\b[0-9]{1,2}:[0-9]{2}\b"#, options:.regularExpression) != nil {
+            throw LLMReminderIntent.IntentError.clarify
+        }
         // Only positive, unambiguous evidence is a guard. A parser miss never vetoes the LLM.
         guard !evidence.warnings.contains(where: { [.ambiguous, .invalidDate, .unsupportedRecurrence].contains($0) }) else { return }
         if let date = evidence.date {
@@ -573,6 +595,13 @@ struct LocalLLMInterpreter: ReminderInterpreter {
             }
             if evidence.warnings.contains(.pastDate) { throw LLMReminderIntent.IntentError.past }
             guard draft.date != nil, evidence.datePrecision != .time || draft.datePrecision == .time else { throw LLMReminderIntent.IntentError.missedTemporal }
+            if draft.recurrence != nil, evidence.datePrecision == .time, let modelDate = draft.date {
+                var calendar = context.calendar; calendar.timeZone = context.timeZone
+                guard calendar.component(.hour,from:modelDate) == calendar.component(.hour,from:date),
+                      calendar.component(.minute,from:modelDate) == calendar.component(.minute,from:date) else {
+                    throw LLMReminderIntent.IntentError.conflictingFields("Recurring clock differs from spoken hour/minute")
+                }
+            }
             if draft.recurrence == nil, let modelDate = draft.date {
                 var calendar = context.calendar; calendar.timeZone = context.timeZone
                 let differs = evidence.datePrecision == .day ? !calendar.isDate(modelDate, inSameDayAs: date) : abs(modelDate.timeIntervalSince(date)) > 1
@@ -620,12 +649,15 @@ struct LocalLLMInterpreter: ReminderInterpreter {
         }
         return .free
     }
-    static var grammar: String { makeGrammar(alarm: "boolean", calendar: "boolean", repeats: true, shape: .free, selectedDays: nil, namedDate: false) }
+    static var grammar: String { makeGrammar(alarm: "boolean", calendar: "boolean", repeats: true, shape: .free, selectedDays: nil, namedDate: false, requiredClock: false) }
     static func grammar(for source: String, evidence: ReminderDraft? = nil) throws -> String {
         let overrides = try LLMReminderIntent.explicitOverrides(source)
-        return makeGrammar(alarm: overrides.alarm.map { "\"\($0)\"" }, calendar: overrides.calendar.map { "\"\($0)\"" }, repeats: LLMReminderIntent.hasRecurrenceCue(source), shape: shape(for: source, evidence: evidence), selectedDays: LLMReminderIntent.explicitWeekdays(source), namedDate: RuleBasedInterpreter().containsNamedCalendarDate(source))
+        let requiredClock = evidence?.datePrecision == .time
+            && evidence?.warnings.contains(where: { [.ambiguous, .invalidDate, .pastDate, .unsupportedRecurrence].contains($0) }) == false
+            && source.range(of: #"\bчерез\b"#, options:[.regularExpression,.caseInsensitive]) == nil
+        return makeGrammar(alarm: overrides.alarm.map { "\"\($0)\"" }, calendar: overrides.calendar.map { "\"\($0)\"" }, repeats: LLMReminderIntent.hasRecurrenceCue(source), shape: shape(for: source, evidence: evidence), selectedDays: LLMReminderIntent.explicitWeekdays(source), namedDate: RuleBasedInterpreter().containsNamedCalendarDate(source), requiredClock: requiredClock)
     }
-    private static func makeGrammar(alarm: String?, calendar: String?, repeats: Bool, shape: GenerationShape, selectedDays: [Int]?, namedDate: Bool) -> String {
+    private static func makeGrammar(alarm: String?, calendar: String?, repeats: Bool, shape: GenerationShape, selectedDays: [Int]?, namedDate: Bool, requiredClock: Bool) -> String {
         let optional: [(String, String)] = [
             ("year", "positive"), ("month", "month"), ("day", "day"), ("dayOffset", "integer"), ("weekday", "weekday"),
             ("hour", "hour"), ("minute", "minute"), ("relativeMinutes", "positive"), ("repeatUnit", "unit"), ("interval", "positive"),
@@ -636,6 +668,12 @@ struct LocalLLMInterpreter: ReminderInterpreter {
         let timeKeys: Set<String> = ["hour", "minute", "relativeMinutes"]
         let allowed = optional.compactMap { key, rule -> (String, String)? in
             if !repeats, repeatKeys.contains(key) { return nil }
+            if requiredClock, key == "relativeMinutes" { return nil }
+            if selectedDays != nil {
+                if key == "monthDay" { return nil }
+                if key == "repeatUnit" { return (key, #""\"weekdays\"""#) }
+                if key == "interval" { return (key, "\"1\"") }
+            }
             switch shape {
             case .undated: if calendarKeys.contains(key) || timeKeys.contains(key) || repeatKeys.contains(key) { return nil }
             case .dayOnly, .weeklyDay: if timeKeys.contains(key) { return nil }
@@ -659,7 +697,8 @@ struct LocalLLMInterpreter: ReminderInterpreter {
         }
         let fields = allowed.map { key, rule in
             // A positively recognized numbered date needs both components, not an arbitrary day of the current month.
-            let required = namedDate && (shape == .dayOnly || shape == .clock) && (key == "month" || key == "day")
+            let required = (namedDate && (shape == .dayOnly || shape == .clock) && (key == "month" || key == "day"))
+                || (requiredClock && (key == "hour" || key == "minute"))
             return "(\",\" ws \"\\\"\(key)\\\":\" ws \(rule))" + (required ? "" : "?")
         }.joined(separator: " ")
         return #"root ::= "{" ws "\"title\":" ws string "# + fields + #" ws "}""# + "\n" + #"""

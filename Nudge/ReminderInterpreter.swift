@@ -81,9 +81,28 @@ struct RuleBasedInterpreter: ReminderInterpreter {
                 .sorted { $0.count > $1.count }.joined(separator: "|") + ")"
     }
 
+    /// Repair only valid clock notation after a time preposition or as the entire input.
+    /// Numbers inside identifiers, invalid clocks and additional digits are left untouched.
+    static func normalizedTranscript(_ text: String) -> String {
+        let pattern = #"(?<![\p{L}\p{N}_:/.-])((?:в|на)[ \t]+|^)([0-9]{1,2})[ \t]*:[ \t]*([0-9])[ \t]*([0-9])(?![\p{L}\p{N}_:/.-]|[ \t]+[0-9])"#
+        let regex = try! NSRegularExpression(pattern: pattern, options: .caseInsensitive)
+        var result = text
+        for match in regex.matches(in: text, range: NSRange(text.startIndex..., in:text)).reversed() {
+            guard let whole = Range(match.range, in:result), let original = Range(match.range, in:text),
+                  let prefix = Range(match.range(at:1), in:text), let hours = Range(match.range(at:2), in:text),
+                  let tens = Range(match.range(at:3), in:text), let units = Range(match.range(at:4), in:text),
+                  let hour = Int(text[hours]), hour <= 23,
+                  let minute = Int(String(text[tens]) + text[units]), minute <= 59 else { continue }
+            // Without a preposition, accept only an isolated clock, never a numbered label.
+            if text[prefix].isEmpty && !text[original.upperBound...].trimmingCharacters(in:.whitespacesAndNewlines).isEmpty { continue }
+            result.replaceSubrange(whole, with:String(text[prefix]) + String(text[hours]) + ":" + String(text[tens]) + String(text[units]))
+        }
+        return result
+    }
+
     func interpret(text: String, context: InterpretationContext) async throws -> ReminderDraft {
         let source = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let phrase = replace(#"\s+"#, in: source, with: " ")
+        let phrase = replace(#"\s+"#, in: Self.normalizedTranscript(source), with: " ")
         var warnings: [ReminderDraft.Warning] = []
         var calendar = context.calendar
         calendar.timeZone = context.timeZone

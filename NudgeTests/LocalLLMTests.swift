@@ -18,6 +18,94 @@ final class LocalLLMTests: XCTestCase {
         let json = try reply(changes)
         return try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "Полный исходный запрос" + (changes["repeatUnit"] != nil ? " повторять" : "") + ((changes["alarm"] as? Bool) == false ? " без будильника" : (changes["alarm"] as? Bool) == true ? " включи будильник" : "") + ((changes["calendar"] as? Bool) == false ? " без календаря" : (changes["calendar"] as? Bool) == true ? " добавь в календарь" : ""), context: context ?? self.context())
     }
+    func test606OnlyUnambiguousClockSpacingIsNormalized() {
+        for (input,expected) in [
+            ("12: 0 0","12:00"), ("12 : 00","12:00"), ("9: 3 0","9:30"), ("14 : 05","14:05"),
+            ("Напомни завтра в 12: 0 0 позвонить Кире","Напомни завтра в 12:00 позвонить Кире"),
+            ("Завтра в 9: 3 0 позвонить маме","Завтра в 9:30 позвонить маме")
+        ] { XCTAssertEqual(RuleBasedInterpreter.normalizedTranscript(input),expected) }
+        for input in ["Код 12 : 00", "ID12: 0 0", "abc/12 : 00", "версия 1.12 : 00", "в 25: 0 0 позвонить", "в 12: 9 9 позвонить", "в 12: 0 0 7 позвонить", "через 12 : 00 минут", "в 9: 3 позвонить", "в 12:00: 12", "в 12:00abc"] {
+            XCTAssertEqual(RuleBasedInterpreter.normalizedTranscript(input),input)
+        }
+    }
+
+    func test606ClockSpacingUsesOneNormalizedInputAndPreservesOriginal() async throws {
+        let source = "Напомни завтра в 12: 0 0 позвонить Кире"
+        let raw = #"{"title":"Позвонить Кире","dayOffset":1,"hour":12}"#
+        let capture = DiagnosticCapture()
+        let interpreter = LocalLLMInterpreter(run:{_,user,grammar in
+            let object = try JSONSerialization.jsonObject(with:Data(user.utf8)) as! [String:String]
+            XCTAssertEqual(object["text"],"Напомни завтра в 12:00 позвонить Кире")
+            XCTAssertFalse(grammar.components(separatedBy:"\n")[0].contains("relativeMinutes"))
+            return LLMGeneration(text:raw)
+        },publish:{await capture.record($0)})
+        let draft = try await interpreter.interpret(text:source,context:context())
+        XCTAssertEqual(draft.sourceText,source); XCTAssertEqual(draft.title,"Позвонить Кире")
+        XCTAssertEqual(draft.date,ISO8601DateFormatter().date(from:"2026-12-02T09:00:00Z")); XCTAssertTrue(draft.alarmEnabled)
+        let last = await capture.last
+        XCTAssertEqual(last?.json,raw)
+        XCTAssertTrue(last?.forStorage(detailed:false).normalizations.contains("transcript_clock_spacing_normalized") == true)
+        let fallback = try await RuleBasedInterpreter().interpret(text:source,context:context())
+        XCTAssertEqual(fallback.sourceText,source); XCTAssertEqual(fallback.date,draft.date)
+        XCTAssertEqual(fallback.title,draft.title)
+    }
+
+    func test606WeekdayAndOptOutEvidenceRetainsClockAndExactAction() async throws {
+        let fixtures = [
+            ("Каждое воскресенье в 12:00 позвонить маме", "Позвонить маме", #"{"title":"Звонить маме","hour":12,"repeatUnit":"weekdays","interval":1,"weekdays":[1]}"#, "2026-12-06T09:00:00Z"),
+            ("Каждый понедельник и пятницу в 09:00 заниматься спортом", "Заниматься спортом", #"{"title":"Заносить спорт","hour":9,"weekdays":[2,6],"monthDay":1}"#, "2026-12-04T06:00:00Z"),
+            ("Завтра в 10 утра купить хлеб без будильника", "Купить хлеб", #"{"title":"Купить хлеб","dayOffset":1,"hour":10,"alarm":false}"#, "2026-12-02T07:00:00Z")
+        ]
+        for (source,title,json,date) in fixtures {
+            let evidence = try await LLMReminderIntent.sourceEvidence(source,context:context())
+            XCTAssertEqual(evidence.title,title); XCTAssertEqual(evidence.datePrecision,.time)
+            let grammar = try LocalLLMInterpreter.grammar(for:source,evidence:evidence)
+            let root = grammar.components(separatedBy:"\n")[0]
+            XCTAssertFalse(root.contains("ws hour)?")); XCTAssertTrue(root.contains("ws hour)"))
+            XCTAssertFalse(root.contains("relativeMinutes")); XCTAssertFalse(root.contains("monthDay"))
+            let draft = try await LocalLLMInterpreter {_,_,_ in json}.interpret(text:source,context:context())
+            XCTAssertEqual(draft.title,title); XCTAssertEqual(draft.sourceText,source)
+            XCTAssertEqual(draft.date,ISO8601DateFormatter().date(from:date))
+            if source.contains("без") { XCTAssertFalse(draft.alarmEnabled) }
+            else { XCTAssertTrue(draft.alarmEnabled); XCTAssertEqual(draft.recurrence?.weekdays,source.contains("воскресенье") ? [1] : [2,6]) }
+        }
+        for json in [
+            #"{"title":"Позвонить маме","repeatUnit":"weekdays","interval":1,"weekdays":[1]}"#,
+            #"{"title":"Позвонить маме","hour":13,"repeatUnit":"weekdays","interval":1,"weekdays":[1]}"#
+        ] {
+            do { _ = try await LocalLLMInterpreter {_,_,_ in json}.interpret(text:fixtures[0].0,context:context()); XCTFail("Missing or wrong spoken clock accepted") } catch { }
+        }
+        let sunday = try await LocalLLMInterpreter {_,_,_ in fixtures[0].2}.interpret(text:fixtures[0].0,context:context(now:"2026-12-06T10:00:00Z"))
+        XCTAssertEqual(sunday.date,ISO8601DateFormatter().date(from:"2026-12-13T09:00:00Z"))
+        let nextMonday = try await LocalLLMInterpreter {_,_,_ in fixtures[1].2}.interpret(text:fixtures[1].0,context:context(now:"2026-12-04T07:00:00Z"))
+        XCTAssertEqual(nextMonday.date,ISO8601DateFormatter().date(from:"2026-12-07T06:00:00Z"))
+        let weakTitle = "Купить 2 билета завтра в 09:00"
+        let weakEvidence = try await LLMReminderIntent.sourceEvidence(weakTitle,context:context())
+        let weakGrammar = try LocalLLMInterpreter.grammar(for:weakTitle,evidence:weakEvidence).components(separatedBy:"\n")[0]
+        XCTAssertEqual(LocalLLMInterpreter.shape(for:weakTitle,evidence:weakEvidence),.free)
+        XCTAssertTrue(weakGrammar.contains("ws hour)")); XCTAssertFalse(weakGrammar.contains("ws hour)?"))
+        XCTAssertFalse(weakGrammar.contains("relativeMinutes"))
+        let conflict = #"{"title":"Позвонить Кире","dayOffset":1,"hour":12,"relativeMinutes":12}"#
+        do { _ = try await LocalLLMInterpreter {_,_,_ in conflict}.interpret(text:"Напомни завтра в 12:00 позвонить Кире",context:context()); XCTFail("Mixed absolute and relative fields accepted") } catch { }
+    }
+
+    func test606ConflictingSourceDoesNotSilentlyDropRelativeIntent() async throws {
+        let source = "Напомни завтра в 12:00 через 45 минут позвонить Кире"
+        let evidence = try await LLMReminderIntent.sourceEvidence(source,context:context())
+        XCTAssertTrue(evidence.warnings.contains(.ambiguous))
+        let grammar = try LocalLLMInterpreter.grammar(for:source,evidence:evidence).components(separatedBy:"\n")[0]
+        XCTAssertTrue(grammar.contains("relativeMinutes"))
+        let raw = #"{"title":"Позвонить Кире","dayOffset":1,"hour":12,"relativeMinutes":45}"#
+        let capture = DiagnosticCapture()
+        let interpreter = LocalLLMInterpreter(run:{_,_,_ in LLMGeneration(text:raw)},publish:{await capture.record($0)})
+        do { _ = try await interpreter.interpret(text:source,context:context()); XCTFail("Contradiction accepted") } catch { }
+        let dropped = #"{"title":"Позвонить Кире","dayOffset":1,"hour":12}"#
+        do { _ = try await LocalLLMInterpreter {_,_,_ in dropped}.interpret(text:source,context:context()); XCTFail("Model silently dropped a real relative clause") } catch { }
+        let report = await capture.last
+        XCTAssertEqual(report?.json,raw); XCTAssertEqual(report?.status,.failed)
+        XCTAssertEqual(report?.stage,.semanticValidation)
+    }
+
     func test605ReportedZeroPlaceholdersBecomeOnlyAnUndatedTask() async throws {
         let raw = #"{"title":"Сходить в магазин","dayOffset":0,"hour":0,"relativeMinutes":0,"issues":[]}"#
         let capture = DiagnosticCapture()
