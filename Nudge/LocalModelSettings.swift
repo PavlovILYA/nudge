@@ -181,7 +181,7 @@ struct DiagnosticHistoryView: View {
     }
     private func reload() async {
         do { rows = try await diagnostics.summaries(); error = nil }
-        catch { error = String(localized: "Diagnostic history could not be read. You can clear it in Settings.") }
+        catch { self.error = String(localized: "Diagnostic history could not be read. You can clear it in Settings.") }
     }
 }
 
