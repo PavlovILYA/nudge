@@ -7,8 +7,8 @@ struct LocalModelSettingsSection: View {
     @State private var confirmDownload = false
     @State private var confirmRemoval = false
     @State private var diagnostics = LLMDiagnostics.shared
-    @State private var showJSON = false
     @State private var confirmCopy = false
+    @State private var reportToCopy: LLMDiagnostic?
     @AppStorage(LLMSampling.preferenceKey) private var sampling: LLMSampling = .greedy
 
     var body: some View {
@@ -50,8 +50,8 @@ struct LocalModelSettingsSection: View {
                     .font(.footnote).foregroundStyle(.secondary)
                 if let last = diagnostics.last {
                     Text(last.report(includeJSON: false)).font(.caption.monospaced()).textSelection(.enabled)
-                    Button("Show last generated JSON") { showJSON = true }.disabled(last.json == nil)
-                    Button("Copy diagnostic report") { confirmCopy = true }
+                    NavigationLink("Show last generated JSON") { DiagnosticJSONView(report: last) }.disabled(!last.isJSONCurrent)
+                    Button("Copy diagnostic report") { reportToCopy = last; confirmCopy = true }
                     Button("Clear diagnostics", role: .destructive) { diagnostics.clear() }
                 } else { Text("No interpretation diagnostics yet.").foregroundStyle(.secondary) }
                 Text("Diagnostics stay in memory and are not uploaded or saved. The copied report may contain private task text.")
@@ -70,15 +70,8 @@ struct LocalModelSettingsSection: View {
         } message: {
             Text("This downloads 580 MB from Hugging Face using your current internet connection, including mobile data. Allow at least 680 MB of free storage.")
         }
-        .sheet(isPresented: $showJSON) {
-            NavigationStack {
-                ScrollView { Text(diagnostics.last?.json ?? "").font(.caption.monospaced()).textSelection(.enabled).padding() }
-                    .navigationTitle("Last generated JSON")
-                    .toolbar { ToolbarItem(placement: .confirmationAction) { Button("Done") { showJSON = false } } }
-            }
-        }
         .confirmationDialog("Copy private diagnostics?", isPresented: $confirmCopy, titleVisibility: .visible) {
-            Button("Copy report including JSON") { UIPasteboard.general.string = diagnostics.last?.report(includeJSON: true) }
+            Button("Copy report including JSON") { UIPasteboard.general.string = reportToCopy?.report(includeJSON: true) }
             Button("Cancel", role: .cancel) { }
         } message: { Text("The report includes the generated JSON and may contain private task text. Share it only with people you trust.") }
         .confirmationDialog("Delete the offline model?", isPresented: $confirmRemoval, titleVisibility: .visible) {
@@ -106,6 +99,24 @@ struct LocalModelSettingsSection: View {
     }
 }
 
+/// A push in Settings' existing navigation stack avoids presenting a sheet from a lazy Form section.
+/// State captures a value snapshot even if a newer attempt finishes while this screen is visible.
+struct DiagnosticJSONView: View {
+    @State private var snapshot: LLMDiagnostic
+    init(report: LLMDiagnostic) { _snapshot = State(initialValue: report) }
+    var body: some View {
+        ScrollView {
+            VStack(alignment: .leading, spacing: 12) {
+                Text(snapshot.id.uuidString).font(.caption).foregroundStyle(.secondary)
+                Text(snapshot.json ?? "").font(.caption.monospaced()).textSelection(.enabled).frame(maxWidth: .infinity, alignment: .leading)
+            }.padding()
+        }
+        .navigationTitle("Last generated JSON")
+        .navigationBarTitleDisplayMode(.inline)
+        .toolbar { ToolbarItem(placement: .primaryAction) { Button("Copy JSON") { UIPasteboard.general.string = snapshot.json } } }
+    }
+}
+
 /// Only one report, never persisted. Monotonic request ordering rejects late cancelled replies.
 @MainActor @Observable
 final class LLMDiagnostics {
@@ -114,11 +125,13 @@ final class LLMDiagnostics {
     private var clearedAt: TimeInterval = 0
     func record(_ report: LLMDiagnostic) {
         guard report.startedAt >= clearedAt, report.startedAt >= (last?.startedAt ?? 0) else { return }
+        if last?.id == report.id, last?.errorCode == "ios_memory_warning" { return }
         last = report
     }
     func clear() { clearedAt = ProcessInfo.processInfo.systemUptime; last = nil }
     func memoryWarning() {
-        var report = LLMDiagnostic()
+        guard var report = last, report.status == .running else { return }
+        report.finish(.cancelled)
         report.stage = .generation; report.errorCode = "ios_memory_warning"; report.reason = "iOS reported memory pressure; interpretation cancelled."
         last = report
     }

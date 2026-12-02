@@ -122,6 +122,7 @@ struct VoiceCaptureView: View {
                 Button("Cancel", role: .cancel) {}
             }
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
+                guard interpreting else { return }
                 analysisSource = nil; analysisRequest += 1; interpretationVersion += 1; interpreting = false
                 errorMessage = String(localized: "Memory is low. Retry or use manual entry.")
                 LLMDiagnostics.shared.memoryWarning()
@@ -276,6 +277,9 @@ struct VoiceCaptureView: View {
     }
 
     private func interpret(source: String) async {
+        // A cancelled SwiftUI task may begin after a replacement was queued.
+        // It must not increment the version and invalidate that newer attempt.
+        guard !Task.isCancelled, source == transcript.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
         // Apply only to this source revision; explicit field edits always win.
         interpretationVersion += 1
         let version = interpretationVersion
@@ -300,13 +304,14 @@ struct VoiceCaptureView: View {
                 let sampling = sampling
                 selected = LocalLLMInterpreter(run: { system, user, grammar in
                     try await LlamaRuntime.shared.generateResult(modelURL: url, system: system, user: user, grammar: grammar, sampling: sampling)
-                }, publish: { report in await LLMDiagnostics.shared.record(report) })
+                }, publish: { report in await LLMDiagnostics.shared.record(report) }, sampling: sampling)
             } else {
                 selected = RuleBasedInterpreter()
                 var report = LLMDiagnostic(); report.engine = "Rule-based"; report.stage = .semanticValidation; report.metrics.sampler = "not_applicable"
                 ruleDiagnostic = report; LLMDiagnostics.shared.record(report)
             }
             let draft = try await selected.interpret(text: source, context: context)
+            try Task.checkCancellation()
             guard !Task.isCancelled, version == interpretationVersion, source == transcript.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
             if draft.warnings.contains(.pastDate) { throw LLMReminderIntent.IntentError.past }
             if draft.warnings.contains(.missingTitle) { throw LLMReminderIntent.IntentError.missingTitle }
@@ -314,7 +319,7 @@ struct VoiceCaptureView: View {
             if draft.warnings.contains(.unsupportedRecurrence) { throw LLMReminderIntent.IntentError.recurrence }
             if draft.warnings.contains(.ambiguous) { throw LLMReminderIntent.IntentError.clarify }
             if var report = ruleDiagnostic {
-                report.stage = .success; report.validationMS = LLMMetrics.milliseconds(since: start)
+                report.stage = .success; report.finish(.success); report.validationMS = LLMMetrics.milliseconds(since: start)
                 LLMDiagnostics.shared.record(report)
             }
             proposal = draft
@@ -323,22 +328,26 @@ struct VoiceCaptureView: View {
             errorMessage = nil
             let elapsed = start.duration(to: .now).components
             logger.info("interpretation_ms=\(Double(elapsed.seconds) * 1000 + Double(elapsed.attoseconds) / 1e15, privacy: .public)")
-        } catch is CancellationError { }
+        } catch is CancellationError {
+            if var report = ruleDiagnostic { report.errorCode = "cancelled"; report.finish(.cancelled); LLMDiagnostics.shared.record(report) }
+        }
         catch {
             guard !Task.isCancelled, version == interpretationVersion, source == transcript.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
             if var report = ruleDiagnostic {
                 report.errorCode = (error as? LLMReminderIntent.IntentError)?.code ?? "rule_based_failed"
-                report.reason = report.errorCode; LLMDiagnostics.shared.record(report)
+                report.reason = report.errorCode; report.finish(.failed); LLMDiagnostics.shared.record(report)
             }
             errorMessage = (error as? LocalizedError)?.errorDescription ?? String(localized: "Could not interpret the phrase. Edit the text or enter the title and time manually.")
         }
     }
 
     private func requestAnalysis(ruleBased: Bool = false) {
+        guard !interpreting, !speech.isBusy, scenePhase == .active,
+              let source = Self.interpretationSource(text: transcript, isCapturing: false, hasCreatedTask: creation.createdID != nil) else { return }
         useRuleBased = ruleBased
-        guard !speech.isBusy, scenePhase == .active else { return }
         interpretationVersion += 1
-        analysisSource = Self.interpretationSource(text: transcript, isCapturing: false, hasCreatedTask: creation.createdID != nil)
+        analysisSource = source
+        interpreting = true // Claim this revision before SwiftUI schedules .task; rapid taps cannot queue duplicates.
         analysisRequest += 1
     }
 

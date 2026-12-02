@@ -5248,6 +5248,22 @@
           }
         }
       }
+    },
+    "Copy JSON": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy JSON"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать JSON"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
