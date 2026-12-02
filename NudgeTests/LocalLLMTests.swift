@@ -18,6 +18,95 @@ final class LocalLLMTests: XCTestCase {
         let json = try reply(changes)
         return try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "Полный исходный запрос" + (changes["repeatUnit"] != nil ? " повторять" : "") + ((changes["alarm"] as? Bool) == false ? " без будильника" : (changes["alarm"] as? Bool) == true ? " включи будильник" : "") + ((changes["calendar"] as? Bool) == false ? " без календаря" : (changes["calendar"] as? Bool) == true ? " добавь в календарь" : ""), context: context ?? self.context())
     }
+    func test605ReportedZeroPlaceholdersBecomeOnlyAnUndatedTask() async throws {
+        let raw = #"{"title":"Сходить в магазин","dayOffset":0,"hour":0,"relativeMinutes":0,"issues":[]}"#
+        let capture = DiagnosticCapture()
+        let interpreter = LocalLLMInterpreter(run: { _,_,_ in LLMGeneration(text: raw) }, publish: { await capture.record($0) })
+        let draft = try await interpreter.interpret(text:"Сходить в магазин",context:context())
+        XCTAssertEqual(draft.title,"Сходить в магазин"); XCTAssertNil(draft.date)
+        XCTAssertEqual(draft.datePrecision,.none); XCTAssertFalse(draft.alarmEnabled)
+        XCTAssertEqual(draft.calendarEnabled,false); XCTAssertNil(draft.recurrence)
+        let last = await capture.last
+        XCTAssertEqual(last?.json,raw)
+        XCTAssertTrue(last?.normalizations.contains("undated_zero_placeholders_removed") == true)
+        XCTAssertTrue(last?.forStorage(detailed:false).normalizations.contains("undated_zero_placeholders_removed") == true)
+    }
+
+    func test605FridayUsesSpokenFoundationDayRatherThanModelNumber() async throws {
+        let raw = #"{"title":"Поливать цветы","dayOffset":0,"hour":20,"repeatUnit":"weekdays","interval":1,"weekdays":[5]}"#
+        let draft = try await LocalLLMInterpreter { _,_,_ in raw }.interpret(text:"Каждую пятницу в 20:00 поливать цветы",context:context())
+        XCTAssertEqual(draft.recurrence?.weekdays,[6]); XCTAssertEqual(draft.recurrence?.interval,1)
+        XCTAssertEqual(draft.date,ISO8601DateFormatter().date(from:"2026-12-04T17:00:00Z"))
+        XCTAssertEqual(draft.title,"Поливать цветы"); XCTAssertTrue(draft.alarmEnabled)
+    }
+
+    func test605EveryFoundationWeekdayAndSeveralDays() async throws {
+        let days = [("воскресенье",1,6),("понедельник",2,7),("вторник",3,1),("среду",4,2),("четверг",5,3),("пятницу",6,4),("субботу",7,5)]
+        for (name, value, decemberDay) in days {
+            let prefix = [4,6,7].contains(value) ? "Каждую" : value == 1 ? "Каждое" : "Каждый"
+            let text = "\(prefix) \(name) в 20:00 поливать цветы"
+            let raw = try reply(["title":"Поливать цветы","temporal":"time","hour":20,"repeatUnit":"weekdays","interval":1,"weekdays":[value == 1 ? 7 : value-1]])
+            let draft = try await LocalLLMInterpreter { _,_,_ in raw }.interpret(text:text,context:context())
+            XCTAssertEqual(draft.title,"Поливать цветы"); XCTAssertEqual(draft.recurrence?.weekdays,[value])
+            XCTAssertEqual(draft.recurrence?.unit,.weekdays); XCTAssertEqual(draft.recurrence?.interval,1)
+            let day = String(format:"2026-12-%02dT17:00:00Z",decemberDay)
+            XCTAssertEqual(draft.date,ISO8601DateFormatter().date(from:day))
+            let date = try XCTUnwrap(draft.date)
+            XCTAssertEqual(try draft.recurrence?.next(after:date,anchor:date),date.addingTimeInterval(7*86400))
+        }
+        let raw = #"{"title":"Поливать цветы","hour":20,"repeatUnit":"weekdays","interval":1,"weekdays":[1,5]}"#
+        let several = try await LocalLLMInterpreter { _,_,_ in raw }.interpret(text:"Каждый понедельник и пятницу в 20:00 поливать цветы",context:context())
+        XCTAssertEqual(several.recurrence?.weekdays,[2,6]); XCTAssertEqual(several.date,ISO8601DateFormatter().date(from:"2026-12-04T17:00:00Z"))
+        // An identical array must mean Thursday, not be globally renumbered to Friday.
+        let thursday = #"{"title":"Поливать цветы","hour":20,"repeatUnit":"weekdays","interval":1,"weekdays":[5]}"#
+        let exact = try await LocalLLMInterpreter { _,_,_ in thursday }.interpret(text:"Каждый четверг в 20:00 поливать цветы",context:context())
+        XCTAssertEqual(exact.recurrence?.weekdays,[5])
+    }
+
+    func test605ActualZerosAreNotAbsentAndAmbiguitiesAreNotGuessed() async throws {
+        for (text, json, expected) in [
+            ("Завтра в 00:00 проверить прибор", #"{"title":"Проверить прибор","dayOffset":1,"hour":0,"minute":0}"#, "2026-12-01T21:00:00Z"),
+            ("В полночь проверить прибор", #"{"title":"Проверить прибор","hour":0}"#, "2026-12-01T21:00:00Z"),
+            ("В 00:00 проверить прибор", #"{"title":"Проверить прибор","hour":0}"#, "2026-12-01T21:00:00Z")
+        ] {
+            let draft = try await LocalLLMInterpreter { _,_,_ in json }.interpret(text:text,context:context())
+            XCTAssertEqual(draft.date,ISO8601DateFormatter().date(from:expected)); XCTAssertTrue(draft.alarmEnabled)
+        }
+        let today = #"{"title":"Купить хлеб","dayOffset":0}"#
+        let day = try await LocalLLMInterpreter { _,_,_ in today }.interpret(text:"Сегодня купить хлеб",context:context())
+        XCTAssertEqual(day.datePrecision,.day); XCTAssertEqual(day.date,ISO8601DateFormatter().date(from:"2026-11-30T21:00:00Z"))
+        for source in ["Сходить в магазин сегодня", "Сходить в магазин в полночь", "Сходить в магазин через 0 минут", "Сходить в магазин потом", "Сходить в магазин или завтра", "Купить 2 билета", "Каждый понедельник идти в магазин"] {
+            XCTAssertFalse(LLMReminderIntent.confidentlyUndated(source))
+        }
+        let zeros = #"{"title":"Сходить в магазин","dayOffset":0,"hour":0,"relativeMinutes":0}"#
+        for source in ["Сходить в магазин сегодня", "Сходить в магазин в полночь", "Сходить в магазин через ноль минут", "Каждый понедельник идти в магазин"] {
+            do { _ = try await LocalLLMInterpreter { _,_,_ in zeros }.interpret(text:source,context:context()); XCTFail("Spoken temporal zero discarded") } catch { }
+        }
+        let weekly = #"{"title":"Поливать цветы","hour":20,"repeatUnit":"weekdays","interval":1,"weekdays":[6]}"#
+        for source in ["Каждую пятницу или четверг в 20:00 поливать цветы", "Каждую вторую пятницу в 20:00 поливать цветы", "Каждую пятницу кроме первой в 20:00 поливать цветы"] {
+            do { _ = try await LocalLLMInterpreter { _,_,_ in weekly }.interpret(text:source,context:context()); XCTFail("Ambiguous repeat accepted") } catch { }
+        }
+        let positive = #"{"title":"Проверять прибор","repeatUnit":"minutes","interval":1}"#
+        do { _ = try await LocalLLMInterpreter { _,_,_ in positive }.interpret(text:"Каждые 0 минут проверять прибор",context:context()); XCTFail("Zero period repaired to one minute") } catch { }
+        let validDate = #"{"title":"Купить хлеб","month":3,"day":1,"hour":10}"#
+        do { _ = try await LocalLLMInterpreter { _,_,_ in validDate }.interpret(text:"31 февраля в 10 утра купить хлеб",context:context()); XCTFail("Impossible spoken date repaired") } catch { }
+    }
+
+    func test605GrammarShapesLeaveUnfamiliarTimeUnconstrained() async throws {
+        for (source, expected) in [("Сходить в магазин",LocalLLMInterpreter.GenerationShape.undated),("3 декабря купить молока",.dayOnly),("Через 45 минут проверить духовку",.relative),("Поставь будильник на 8 вечера",.timeOnly),("Напомни завтра в 10 утра купить хлеб",.clock),("Каждую пятницу в 20:00 поливать цветы",.weeklyClock),("3 декабря купить молока в полдень",.free)] {
+            let evidence = try await LLMReminderIntent.sourceEvidence(source,context:context())
+            XCTAssertEqual(LocalLLMInterpreter.shape(for:source,evidence:evidence),expected)
+            let grammar = try LocalLLMInterpreter.grammar(for:source,evidence:evidence)
+            if expected == .undated { XCTAssertFalse(grammar.components(separatedBy:"\n")[0].contains("relativeMinutes")); XCTAssertFalse(grammar.components(separatedBy:"\n")[0].contains("dayOffset")) }
+            if expected == .dayOnly {
+                let root = grammar.components(separatedBy:"\n")[0]
+                XCTAssertFalse(root.contains("hour")); XCTAssertFalse(root.contains("dayOffset")); XCTAssertFalse(root.contains("weekday"))
+                XCTAssertTrue(root.contains("ws month)")); XCTAssertFalse(root.contains("ws month)?"))
+                XCTAssertTrue(root.contains("ws day)")); XCTAssertFalse(root.contains("ws day)?"))
+            }
+        }
+    }
+
     func testCalendarRepeatsAndFirstFutureOccurrence() async throws {
         let fixtures: [(String, String, RecurrenceRule.Unit, Int)] = [
             ("Каждые 5 минут проверять прибор", #"{"title":"Проверять прибор","repeatUnit":"minutes","interval":5}"#, .minutes, 5),
@@ -49,7 +138,6 @@ final class LocalLLMTests: XCTestCase {
             ("Купить хлеб", #"{"title":"Купить хлеб","temporal":"day","hour":10}"#),
             ("Завтра в 10 утра купить хлеб", #"{"title":"Купить хлеб","dayOffset":1,"hour":10,"alarm":false}"#),
             ("Завтра купить хлеб", #"{"title":"Купить хлеб","dayOffset":1,"calendar":false}"#),
-            ("Каждый понедельник в 8 утра зарядка", #"{"title":"Зарядка","hour":8,"weekdays":[1]}"#),
             ("Завтра купить хлеб, но без будильника", #"{"title":"Купить хлеб","dayOffset":1,"alarm":true}"#)
         ] {
             do { _ = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text:text,context:context()); XCTFail("Unsafe normalization accepted") } catch { }
@@ -163,7 +251,7 @@ final class LocalLLMTests: XCTestCase {
             let parts = line.components(separatedBy: " -> ")
             return parts.count == 2 ? (parts[0], parts[1]) : nil
         }
-        XCTAssertEqual(examples.count, 9)
+        XCTAssertEqual(examples.count, 12)
         for (phrase, json) in examples {
             let draft = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: phrase, context: context())
             XCTAssertFalse(draft.title.isEmpty)

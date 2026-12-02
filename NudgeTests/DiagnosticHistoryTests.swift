@@ -104,6 +104,22 @@ final class DiagnosticHistoryTests: XCTestCase {
         XCTAssertEqual(saved?.reason, "private_payload_omitted_size_limit")
     }
 
+    func test605OldHistoryWithoutGrammarProfileStillLoads() async throws {
+        let url = directory(); defer { try? FileManager.default.removeItem(at: url) }
+        let history = LLMDiagnosticHistory(directory: url)
+        var entry = report(at: now); entry.appVersion = "0.6.0.4"; entry.promptVersion = "derived-time-v3-final"
+        entry.grammarProfile = "undated"
+        try await history.upsert(entry, now: now)
+        let file = url.appendingPathComponent("attempts.jsonl")
+        var object = try JSONSerialization.jsonObject(with: Data(contentsOf:file)) as! [String:Any]
+        object.removeValue(forKey:"grammarProfile")
+        var data = try JSONSerialization.data(withJSONObject:object); data.append(10)
+        try data.write(to:file)
+        let restored = try await LLMDiagnosticHistory(directory:url).detail(entry.id,now:now)
+        XCTAssertEqual(restored?.appVersion,"0.6.0.4"); XCTAssertEqual(restored?.promptVersion,"derived-time-v3-final")
+        XCTAssertNil(restored?.grammarProfile)
+    }
+
     func testMemoryWarningIsObservationAndNativeOwnershipIsExclusive() {
         let control = LLMRuntimeControl()
         let first = UUID(), second = UUID()
@@ -168,6 +184,34 @@ private actor InvocationCounter {
 
 @MainActor
 final class Reanalysis604Tests: XCTestCase {
+    func test605SequentialReanalysisReplacesAndRemovesOldParameters() async throws {
+        var calendar = Calendar(identifier:.gregorian); calendar.timeZone = TimeZone(identifier:"Europe/Moscow")!
+        let context = InterpretationContext(now:ISO8601DateFormatter().date(from:"2026-12-01T09:00:00Z")!,calendar:calendar,timeZone:calendar.timeZone,locale:Locale(identifier:"ru_RU"),calendarEnabled:true,calendarID:"fixture")
+        let reports = AttemptCapture()
+        let interpreter = LocalLLMInterpreter(run:{_, user, _ in
+            if user.contains("ошибка") { return LLMGeneration(text:#"{"title":"?","issues":["ambiguous"]}"#) }
+            if user.contains("пятницу") { return LLMGeneration(text:#"{"title":"Сходить в магазин","hour":20,"repeatUnit":"weekdays","interval":1,"weekdays":[5]}"#) }
+            if user.contains("завтра") { return LLMGeneration(text:#"{"title":"Сходить в магазин","dayOffset":1,"hour":10}"#) }
+            return LLMGeneration(text:#"{"title":"Сходить в магазин","dayOffset":0,"hour":0,"relativeMinutes":0}"#)
+        },publish:{await reports.save($0)})
+        var fields = VoiceTaskFields()
+        for source in ["Сходить в магазин", "Сходить в магазин завтра в 10 утра", "Сходить в магазин каждую пятницу в 20:00", "Сходить в магазин"] {
+            let draft = try await interpreter.interpret(text:source,context:context)
+            fields.apply(draft, calendarAvailable:true, replacingReviewedFields:true)
+            if source.contains("завтра") { XCTAssertEqual(fields.date,ISO8601DateFormatter().date(from:"2026-12-02T07:00:00Z")); XCTAssertTrue(fields.alarmEnabled) }
+            else if source.contains("пятницу") { XCTAssertEqual(fields.recurrence?.weekdays,[6]); XCTAssertTrue(fields.alarmEnabled) }
+            else { XCTAssertNil(fields.date); XCTAssertNil(fields.recurrence); XCTAssertFalse(fields.alarmEnabled); XCTAssertFalse(fields.calendarEnabled) }
+        }
+        fields.editTitle("Ручное название"); fields.editAlarm(false)
+        let before = fields.draft(text:"исходный текст",title:fields.title)
+        do { _ = try await interpreter.interpret(text:"ошибка",context:context); XCTFail("Expected rejection") } catch { }
+        XCTAssertEqual(fields.draft(text:"исходный текст",title:fields.title),before)
+        let saved = await reports.reports
+        let terminal = saved.filter { $0.status != .running }
+        XCTAssertEqual(terminal.count,5); XCTAssertEqual(Set(terminal.map(\.id)).count,5)
+        XCTAssertEqual(terminal.last?.status,.failed); XCTAssertTrue(terminal.last?.json?.contains("ambiguous") == true)
+    }
+
     func testExplicitReanalysisReplacesPriorReviewedFieldsOnlyOnSuccess() {
         var fields = VoiceTaskFields()
         fields.apply(ReminderDraft(sourceText: "Сходить в магазин", title: "Сходить в магазин", date: nil, warnings: [], alarmEnabled: false))

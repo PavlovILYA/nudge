@@ -198,6 +198,18 @@ struct RuleBasedInterpreter: ReminderInterpreter {
         return ReminderDraft(sourceText: source, title: title, date: date, warnings: Array(Set(warnings)).sorted { $0.rawValue < $1.rawValue }, alarmEnabled: preferences.alarm, datePrecision: precision, calendarEnabled: preferences.calendar, dateTimeZoneID: context.timeZone.identifier, alarmPreference: alarmOverride, calendarPreference: calendarOverride)
     }
 
+    func containsNamedCalendarDate(_ text: String) -> Bool {
+        let names = months.joined(separator: "|")
+        return text.range(of: #"\b[0-9]{1,2}\s+(?:"# + names + #")\b"#, options: [.regularExpression, .caseInsensitive]) != nil
+    }
+
+    /// Conservative exclusion guard, not a second schedule parser. Unknown/mixed language stays unconstrained.
+    func containsTemporalCue(_ text: String) -> Bool {
+        let known = (Array(numbers.keys) + months + weekdays).map(NSRegularExpression.escapedPattern(for:)).joined(separator: "|")
+        let modifiers = #"сегодня|завтра|послезавтра|сейчас|потом|позже|попозже|скоро|когда|если|или|пока|к|до|после|перед|на|через|утр\p{L}*|вечер\p{L}*|ноч\p{L}*|полноч\p{L}*|полден\p{L}*|полдень|минут\p{L}*|час\p{L}*|недел\p{L}*|месяц\p{L}*|год\p{L}*|день|дня|дней|днём|днем|будущ\p{L}*|кажд\p{L}*|еж\p{L}*|срок\p{L}*|дата|время|таймер|раз|дважды|трижды|зим\p{L}*|летом|осен\p{L}*|весной|рождеств\p{L}*|пасх\p{L}*"#
+        return !matches(#"[\dA-Za-z]|\b(?:"# + known + "|" + modifiers + #")\b"#, text).isEmpty
+    }
+
     private func number(_ text: String) -> Int? {
         let text = text.lowercased().replacingOccurrences(of: "ё", with: "е")
         if let n = Int(text) { return n }
@@ -205,7 +217,7 @@ struct RuleBasedInterpreter: ReminderInterpreter {
         guard !parts.isEmpty, parts.allSatisfy({ numbers[$0] != nil }) else { return nil }
         return parts.reduce(0) { $0 + (numbers[$1] ?? 0) }
     }
-    private func cleanTitle(_ text: String, locale: Locale) -> String {
+    func cleanTitle(_ text: String, locale: Locale) -> String {
         var value = replace(#"\s+"#, in: text, with: " ").trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
         let intro = #"^(?:слушай|пожалуйста|напомни(?:\s+мне)?|поставь\s+напоминание(?:\s+на)?|нужно|надо|не\s+забудь)\b[,\s:]*"#
         while true {

@@ -24,11 +24,12 @@ import llama
             return Int(-needed)
         }
         func prompt(_ text: String) throws -> String {
-            let user = ["now":"2026-12-02T09:00:00Z", "timeZone":"Europe/Moscow", "locale":"ru_RU", "text":text]
+            let user = ["now":"2026-12-01T09:00:00Z", "timeZone":"Europe/Moscow", "locale":"ru_RU", "text":text]
             let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
             let json = String(decoding: try encoder.encode(user), as: UTF8.self)
             return "<|im_start|>system\n\(system)<|im_end|>\n<|im_start|>user\n\(json)<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
         }
+        let version = source.components(separatedBy: "static let promptVersion = \"").dropFirst().first?.components(separatedBy: "\"").first ?? "unknown"
         let systemTokens = count(system, special: false)
         let fixed = count(try prompt(""), special: true)
         precondition(systemTokens <= 800 && 1536 - fixed >= 500, "Prompt consumes the transcription reserve")
@@ -40,6 +41,7 @@ import llama
         let boundary = count(try prompt(String(repeating:" слово", count:low)), special:true)
         let rejected = count(try prompt(String(repeating:" слово", count:high)), special:true)
         precondition(boundary <= 1536 && rejected > 1536)
+        print("prompt_version=\(version) tokenizer=actual-GGUF-llama_tokenize")
         print("system_tokens=\(systemTokens) fixed_chat_tokens=\(fixed) transcription_reserve=\(1536-fixed)")
         print("real_tokenizer_boundary=\(boundary) next_input_rejected=\(rejected) context=2048 output_reserve=512")
     }
