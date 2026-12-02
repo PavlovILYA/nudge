@@ -1,6 +1,6 @@
 # Nudge
 
-**0.6.0 (5)** — задачи с голосовым вводом, локальным разбором текста и необязательным настойчивым AlarmKit-сигналом. iPhone, iOS 26+, Bundle ID `com.pavlovilya.nudge`. В Settings установленная версия отображается как **0.6.0.5** из фактического Bundle.
+**0.6.0 (6)** — задачи с голосовым вводом, локальным разбором текста и необязательным настойчивым AlarmKit-сигналом. iPhone, iOS 26+, Bundle ID `com.pavlovilya.nudge`. В Settings установленная версия отображается как **0.6.0.6** из фактического Bundle.
 
 ## Создание задач
 
@@ -42,7 +42,7 @@ Runtime — один закреплённый **llama.cpp b12894** с подде
 
 GitHub Actions собирает Release Simulator/Device и unit-тесты с Widget Extension. Перед сборкой `scripts/build-llama.sh` проверяет SHA исходников и CMake, строит Device+Simulator XCFramework. Dynamic framework встроен в приложение; модель не скачивается CI. Локальный современный Xcode не требуется от пользователя.
 
-Артефакты: `Nudge-0.6.0-5-iOS-Simulator`, `Nudge-0.6.0-5-iOS-Device-Unsigned` с `Nudge-0.6.0-5-Unsigned.ipa`, `Nudge-TestResults`, `Apple-SDK-Reference`. Sideloadly должен подписать приложение, llama.framework и виджет; успешный unsigned build не доказывает установку бесплатным Apple ID. Bundle ID не менялся, установка поверх прежнего приложения тем же Apple ID/эффективным ID сохраняет данные.
+Артефакты: `Nudge-0.6.0-6-iOS-Simulator`, `Nudge-0.6.0-6-iOS-Device-Unsigned` с `Nudge-0.6.0-6-Unsigned.ipa`, `Nudge-TestResults`, `Apple-SDK-Reference`. Sideloadly должен подписать приложение, llama.framework и виджет; успешный unsigned build не доказывает установку бесплатным Apple ID. Bundle ID не менялся, установка поверх прежнего приложения тем же Apple ID/эффективным ID сохраняет данные.
 
 [Пошаговая приёмка Local LLM на iPhone 13](docs/local-llm-acceptance.md) — офлайн-режим,15 русских команд, даты/all-day, редактирование, отмена, память/скорость, Calendar и регрессии AlarmKit/Widgets. Реальное устройство этой версии ещё не проверено. PR не мёрджить без решения пользователя. По его указанию CI запускается без ожидания/polling; итоговая успешность не заявляется заранее.
 
@@ -64,3 +64,7 @@ Memory warning больше не отменяет любой разбор. Фи�
 ### Интерпретация 0.6.0.5
 
 Промпт `derived-time-v4-zero-weekdays` запрещает нулевые заглушки и явно задаёт Foundation-нумерацию дней. Грамматика ограничивает семейства полей только при уверенно распознанном временном указании; Swift проверяет результат и отмечает безопасные коррекции в диагностике. Модель, runtime, контекст, пользовательские данные и системные сигналы не изменены. [Проверка патча](docs/local-llm-acceptance.md#patch-0605--zero-placeholders-and-spoken-weekdays).
+
+### Интерпретация 0.6.0.6
+
+Однозначные пробелы в записи часов (`в 12: 0 0`) нормализуются перед LLM, грамматикой и валидацией; исходная фраза сохраняется. Уверенно распознанные часы обязательны и проверяются также у недельных повторений. Полностью извлечённое исходное действие имеет приоритет над искажённым названием модели. [Проверка патча](docs/local-llm-acceptance.md#patch-0606--clock-spacing-required-time-and-action-fidelity).
