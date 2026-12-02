@@ -19,7 +19,7 @@ actor LlamaRuntime {
             case .decode: String(localized: "The local model could not process this reminder.")
             case .timeout: String(localized: "The local model took too long to respond.")
             case .outputLimit: String(localized: "The local model's response exceeded its limit.")
-            case .invalidUTF8: "The local model returned invalid text."
+            case .invalidUTF8: String(localized: "The local model returned invalid text.")
             }
         }
     }
@@ -39,10 +39,27 @@ actor LlamaRuntime {
     }
 
     func generate(modelURL: URL, system: String, user: String, grammar: String) async throws -> String {
-        do { return try generateNative(modelURL: modelURL, system: system, user: user, grammar: grammar) }
-        catch {
-            logger.error("Inference failed reason=\(String(describing: error), privacy: .public) resident_mb=\(Self.residentMB())")
-            throw error
+        try await generateResult(modelURL: modelURL, system: system, user: user, grammar: grammar).text
+    }
+
+    func generateResult(modelURL: URL, system: String, user: String, grammar: String, sampling: LLMSampling = .greedy) async throws -> LLMGeneration {
+        var metrics = LLMMetrics()
+        metrics.sampler = sampling.rawValue
+        var bytes = [UInt8]()
+        let started = ContinuousClock.now
+        do {
+            let text = try generateNative(modelURL: modelURL, system: system, user: user, grammar: grammar, sampling: sampling, metrics: &metrics, output: &bytes)
+            metrics.totalMS = LLMMetrics.milliseconds(since: started)
+            metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
+            return LLMGeneration(text: text, metrics: metrics)
+        } catch {
+            metrics.totalMS = LLMMetrics.milliseconds(since: started)
+            metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
+            // Never send raw native errors, generated JSON or prompt fragments to OSLog.
+            let code = error is CancellationError ? "cancelled" : (error as? Failure).map { "runtime_" + String(describing: $0) } ?? "runtime_unknown"
+            metrics.termination = metrics.termination ?? code
+            if !(error is CancellationError) { logger.error("Inference failed code=\(code, privacy: .public) resident_mb=\(metrics.residentMB ?? 0)") }
+            throw LLMGenerationFailure(code: code, message: (error as? LocalizedError)?.errorDescription ?? String(localized: "The local model could not process this reminder."), metrics: metrics, partialJSON: String(bytes: bytes, encoding: .utf8))
         }
     }
 
@@ -62,8 +79,9 @@ actor LlamaRuntime {
         return status == KERN_SUCCESS ? UInt64(info.resident_size) / 1_048_576 : 0
     }
 
-    private func generateNative(modelURL: URL, system: String, user: String, grammar: String) throws -> String {
+    private func generateNative(modelURL: URL, system: String, user: String, grammar: String, sampling: LLMSampling, metrics: inout LLMMetrics, output: inout [UInt8]) throws -> String {
         let started = ContinuousClock.now
+        metrics.loadMS = 0 // Reused model. A failed cold load also records its elapsed time.
         let deadline = started.advanced(by: .seconds(60))
         defer { logger.info("Inference total: \(String(describing: started.duration(to: .now)), privacy: .public)") }
         try checkBudget(deadline)
@@ -85,6 +103,7 @@ actor LlamaRuntime {
                 backendInitialized = true
             }
             let loadStarted = ContinuousClock.now
+            defer { metrics.loadMS = LLMMetrics.milliseconds(since: loadStarted) }
             var parameters = llama_model_default_params()
 #if targetEnvironment(simulator)
             parameters.n_gpu_layers = 0
@@ -108,6 +127,8 @@ actor LlamaRuntime {
             loadedURL = modelURL
             logger.info("resident_mb=\(Self.residentMB()) Model cold load: \(String(describing: loadStarted.duration(to: .now)), privacy: .public)")
         }
+        metrics.residentMB = Self.residentMB()
+        metrics.stage = .generation
         try checkBudget(deadline)
         guard let model, let context, let vocab = llama_model_get_vocab(model) else { throw Failure.context }
         // Reset BOTH recurrent gated-delta-net state and attention KV state for each request.
@@ -120,40 +141,56 @@ actor LlamaRuntime {
         let userText = user.trimmingCharacters(in: .whitespacesAndNewlines)
         let prompt = "<|im_start|>system\n\(systemText)<|im_end|>\n<|im_start|>user\n\(userText)<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
         let needed = llama_tokenize(vocab, prompt, Int32(prompt.utf8.count), nil, 0, true, true)
+        if needed < 0, needed != Int32.min { metrics.inputTokens = Int(-needed) }
         guard needed < 0, needed != Int32.min, -needed <= 1536 else { throw Failure.promptTooLong }
         var tokens = [llama_token](repeating: 0, count: Int(-needed))
         let count = llama_tokenize(vocab, prompt, Int32(prompt.utf8.count), &tokens, Int32(tokens.count), true, true)
         guard count > 0 else { throw Failure.decode }
         tokens = Array(tokens.prefix(Int(count)))
+        metrics.inputTokens = tokens.count; metrics.outputTokens = 0
         guard let batch = llama_batch_ext_init(context) else { throw Failure.context }
         defer { llama_batch_ext_free(batch) }
         guard let sampler = llama_sampler_chain_init(llama_sampler_chain_default_params()) else { throw Failure.context }
         defer { llama_sampler_free(sampler) }
         guard let constraint = llama_sampler_init_grammar(vocab, grammar, "root") else { throw Failure.grammar }
         llama_sampler_chain_add(sampler, constraint)
-        llama_sampler_chain_add(sampler, llama_sampler_init_temp(0.6))
-        llama_sampler_chain_add(sampler, llama_sampler_init_dist(LLAMA_DEFAULT_SEED))
-
-        for start in stride(from: 0, to: tokens.count, by: 64) {
-            try checkBudget(deadline)
-            llama_batch_ext_clear(batch)
-            for position in start..<min(start + 64, tokens.count) {
-                try add(tokens[position], position: position, logits: position == tokens.count - 1, to: batch)
-            }
-            guard llama_process(context, LLAMA_PROCESS_TYPE_DECODE, batch) == 0 else { throw Failure.decode }
+        switch sampling {
+        case .greedy: llama_sampler_chain_add(sampler, llama_sampler_init_greedy())
+        case .temperature06:
+            llama_sampler_chain_add(sampler, llama_sampler_init_temp(0.6))
+            llama_sampler_chain_add(sampler, llama_sampler_init_dist(LLAMA_DEFAULT_SEED))
         }
-        var output = [UInt8]()
+
+        do {
+            let prefillStart = ContinuousClock.now
+            defer { metrics.prefillMS = LLMMetrics.milliseconds(since: prefillStart) }
+            for start in stride(from: 0, to: tokens.count, by: 64) {
+                try checkBudget(deadline)
+                llama_batch_ext_clear(batch)
+                for position in start..<min(start + 64, tokens.count) {
+                    try add(tokens[position], position: position, logits: position == tokens.count - 1, to: batch)
+                }
+                metrics.nativeStatus = llama_process(context, LLAMA_PROCESS_TYPE_DECODE, batch)
+                guard metrics.nativeStatus == 0 else { throw Failure.decode }
+            }
+        }
+        metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
+        let generationStart = ContinuousClock.now
+        defer { metrics.generationMS = LLMMetrics.milliseconds(since: generationStart) }
         for index in 0..<512 {
             try checkBudget(deadline)
             // sample also accepts the token into grammar state; do not accept it a second time.
             let token = llama_sampler_sample(sampler, context, -1)
             if index == 0 {
+                metrics.firstTokenMS = LLMMetrics.milliseconds(since: started)
                 logger.info("Inference first token: \(String(describing: started.duration(to: .now)), privacy: .public)")
             }
             if llama_vocab_is_eog(vocab, token) {
+                metrics.termination = "eog"
                 guard let text = String(bytes: output, encoding: .utf8) else { throw Failure.invalidUTF8 }
                 return text
             }
+            metrics.outputTokens = index + 1
             var piece = [CChar](repeating: 0, count: 256)
             var length = llama_token_to_piece(vocab, token, &piece, Int32(piece.count), 0, false)
             if length < 0 {
@@ -166,8 +203,10 @@ actor LlamaRuntime {
             guard output.count <= 32_768 else { throw Failure.outputLimit }
             llama_batch_ext_clear(batch)
             try add(token, position: tokens.count + index, logits: true, to: batch)
-            guard llama_process(context, LLAMA_PROCESS_TYPE_DECODE, batch) == 0 else { throw Failure.decode }
+            metrics.nativeStatus = llama_process(context, LLAMA_PROCESS_TYPE_DECODE, batch)
+            guard metrics.nativeStatus == 0 else { throw Failure.decode }
         }
+        metrics.termination = "output_limit"
         throw Failure.outputLimit
     }
 

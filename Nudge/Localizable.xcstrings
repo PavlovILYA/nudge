@@ -4896,6 +4896,358 @@
           }
         }
       }
+    },
+    "Developer diagnostics": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Developer diagnostics"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диагностика разработчика"
+          }
+        }
+      }
+    },
+    "Generation mode": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Generation mode"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Режим генерации"
+          }
+        }
+      }
+    },
+    "Deterministic (greedy)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deterministic (greedy)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Детерминированный (greedy)"
+          }
+        }
+      }
+    },
+    "Temperature 0.6 (comparison)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Temperature 0.6 (comparison)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Температура 0,6 (для сравнения)"
+          }
+        }
+      }
+    },
+    "Compare the same request in both modes. Keep the prompt and all other settings unchanged.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Compare the same request in both modes. Keep the prompt and all other settings unchanged."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сравните один запрос в обоих режимах, не меняя промпт и остальные настройки."
+          }
+        }
+      }
+    },
+    "Show last generated JSON": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Show last generated JSON"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Показать последний JSON"
+          }
+        }
+      }
+    },
+    "Copy diagnostic report": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy diagnostic report"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать диагностический отчёт"
+          }
+        }
+      }
+    },
+    "Clear diagnostics": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear diagnostics"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить диагностику"
+          }
+        }
+      }
+    },
+    "No interpretation diagnostics yet.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No interpretation diagnostics yet."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диагностики разбора пока нет."
+          }
+        }
+      }
+    },
+    "Diagnostics stay in memory and are not uploaded or saved. The copied report may contain private task text.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostics stay in memory and are not uploaded or saved. The copied report may contain private task text."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Диагностика хранится только в памяти, не сохраняется и не отправляется. Скопированный отчёт может содержать личный текст задачи."
+          }
+        }
+      }
+    },
+    "Last generated JSON": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Last generated JSON"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Последний JSON"
+          }
+        }
+      }
+    },
+    "Copy private diagnostics?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy private diagnostics?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать личные данные диагностики?"
+          }
+        }
+      }
+    },
+    "Copy report including JSON": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Copy report including JSON"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Скопировать отчёт с JSON"
+          }
+        }
+      }
+    },
+    "The report includes the generated JSON and may contain private task text. Share it only with people you trust.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The report includes the generated JSON and may contain private task text. Share it only with people you trust."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отчёт включает сгенерированный JSON и может содержать личный текст задачи. Передавайте его только тем, кому доверяете."
+          }
+        }
+      }
+    },
+    "The model returned invalid JSON. Retry or enter the parameters manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned invalid JSON. Retry or enter the parameters manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель вернула некорректный JSON. Повторите разбор или укажите параметры вручную."
+          }
+        }
+      }
+    },
+    "The model did not determine a task title. Enter it manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model did not determine a task title. Enter it manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель не определила название задачи. Введите его вручную."
+          }
+        }
+      }
+    },
+    "The model did not determine the date or time. Choose it manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model did not determine the date or time. Choose it manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель не определила дату или время. Выберите их вручную."
+          }
+        }
+      }
+    },
+    "Time was found in the request, but the model missed it. Retry or correct the parameters manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Time was found in the request, but the model missed it. Retry or correct the parameters manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "В запросе обнаружено время, но модель его не определила. Повторите разбор или исправьте параметры вручную."
+          }
+        }
+      }
+    },
+    "The model returned conflicting parameters. Check the date, alarm and Calendar.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned conflicting parameters. Check the date, alarm and Calendar."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель вернула противоречивые параметры. Проверьте дату, будильник и календарь."
+          }
+        }
+      }
+    },
+    "The model returned an unsupported repeat rule. Choose repetition manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model returned an unsupported repeat rule. Choose repetition manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель вернула неподдерживаемое повторение. Выберите его вручную."
+          }
+        }
+      }
+    },
+    "The model reported an ambiguity. Check the text or enter the parameters manually.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The model reported an ambiguity. Check the text or enter the parameters manually."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Модель сообщила о неоднозначности. Проверьте текст или укажите параметры вручную."
+          }
+        }
+      }
+    },
+    "The local model returned invalid text.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The local model returned invalid text."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Локальная модель вернула некорректный текст."
+          }
+        }
+      }
     }
   },
   "version": "1.0"

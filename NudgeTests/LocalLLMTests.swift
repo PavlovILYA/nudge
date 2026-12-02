@@ -18,6 +18,96 @@ final class LocalLLMTests: XCTestCase {
         let json = try reply(changes)
         return try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "Полный исходный запрос", context: context ?? self.context())
     }
+    func testTemporalOmissionsAreNotSuccessfulPlainTasks() async throws {
+        let phrases = ["Поставь будильник на 8 вечера", "Напомни мне завтра купить молока в 10 утра", "Напомни мне завтра в 10 утра купить хлеб", "Через 45 минут проверить духовку", "3 декабря купить молока", "Каждый вторник в 18:00 поливать цветы", "Завтра купить хлеб, но без будильника"]
+        let json = try reply()
+        for phrase in phrases {
+            do {
+                _ = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: phrase, context: context())
+                XCTFail("Temporal omission accepted")
+            } catch { }
+        }
+        let plain = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "Сходить в магазин", context: context())
+        XCTAssertNil(plain.date)
+        // A recurrence the rule parser does not understand must not veto a valid LLM result.
+        let weekly = try reply(["temporal": "time", "weekday": 3, "hour": 18, "repeatUnit": "weekdays", "interval": 1, "weekdays": [3]])
+        let draft = try await LocalLLMInterpreter { _, _, _ in weekly }.interpret(text: "Каждый вторник в 18:00 поливать цветы", context: context())
+        XCTAssertEqual(draft.recurrence?.weekdays, [3])
+    }
+
+    func testSparseExamplesAreCompleteAndValid() async throws {
+        let examples = LocalLLMInterpreter.system.split(separator: "\n").compactMap { line -> (String, String)? in
+            let parts = line.components(separatedBy: " -> ")
+            return parts.count == 2 ? (parts[0], parts[1]) : nil
+        }
+        XCTAssertEqual(examples.count, 7)
+        for (phrase, json) in examples {
+            let draft = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: phrase, context: context())
+            XCTAssertFalse(draft.title.isEmpty)
+            XCTAssertNoThrow(try draft.validated(now: context().now))
+        }
+        for json in [#"{"title":"Task","temporal":"none","bogus":true}"#, #"{"title":"Task","temporal":"time","hour":"ten"}"#] {
+            do { _ = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "x", context: context()); XCTFail("Invalid schema accepted") } catch { }
+        }
+    }
+
+    func testDiagnosticsDistinguishFailureStagesAndKeepJSONPrivate() async throws {
+        let cases: [(String, String, LLMDiagnostic.Stage)] = [
+            ("not JSON", "json_invalid", .jsonDecoding),
+            (#"{"title":"Task","temporal":"time","hour":"ten"}"#, "json_schema_field", .jsonDecoding),
+            (#"{"title":"","temporal":"none"}"#, "title_missing", .semanticValidation),
+            (#"{"title":"Task","temporal":"none","hour":10}"#, "parameters_conflict", .semanticValidation),
+            (#"{"title":"Task","temporal":"time"}"#, "time_missing", .semanticValidation),
+            (#"{"title":"Task","temporal":"none","repeatUnit":"yearly"}"#, "recurrence_unsupported", .jsonDecoding),
+            (#"{"title":"Task","temporal":"none","issues":["ambiguous"]}"#, "model_reported_issues", .semanticValidation)
+        ]
+        for (json, code, stage) in cases {
+            let reports = DiagnosticCapture()
+            let interpreter = LocalLLMInterpreter(run: { _, _, _ in LLMGeneration(text: json) }, publish: { await reports.record($0) })
+            do { _ = try await interpreter.interpret(text: "x", context: context()); XCTFail("Invalid response accepted") } catch { }
+            let captured = await reports.last
+            let last = try XCTUnwrap(captured)
+            XCTAssertEqual(last.errorCode, code); XCTAssertEqual(last.stage, stage); XCTAssertEqual(last.json, json)
+            XCTAssertFalse(last.report(includeJSON: false).contains(json))
+            XCTAssertTrue(last.report(includeJSON: true).contains(json))
+        }
+        let reports = DiagnosticCapture()
+        let interpreter = LocalLLMInterpreter(run: { _, _, _ in
+            var metrics = LLMMetrics(); metrics.stage = .generation; metrics.loadMS = 10; metrics.inputTokens = 123
+            throw LLMGenerationFailure(code: "runtime_timeout", message: "Timeout", metrics: metrics, partialJSON: "{partial")
+        }, publish: { await reports.record($0) })
+        do { _ = try await interpreter.interpret(text: "x", context: context()); XCTFail("Runtime failure accepted") } catch { }
+        let captured = await reports.last
+        let last = try XCTUnwrap(captured)
+        XCTAssertEqual(last.errorCode, "runtime_timeout"); XCTAssertEqual(last.stage, .generation)
+        XCTAssertEqual(last.metrics.inputTokens, 123); XCTAssertEqual(last.json, "{partial")
+    }
+
+    func testValidResponsesForDevicePhrasesAndExplicitOptOut() async throws {
+        let fixtures: [(String, [String: Any])] = [
+            ("Поставь будильник на 8 вечера", ["title": "Будильник", "temporal": "time", "hour": 20, "alarm": true]),
+            ("Напомни мне завтра купить молока в 10 утра", ["temporal": "time", "dayOffset": 1, "hour": 10]),
+            ("Напомни мне завтра в 10 утра купить хлеб", ["title": "Купить хлеб", "temporal": "time", "dayOffset": 1, "hour": 10]),
+            ("Сходить в магазин", ["title": "Сходить в магазин"]),
+            ("Через 45 минут проверить духовку", ["temporal": "relative", "relativeMinutes": 45]),
+            ("Каждый вторник в 18:00 поливать цветы", ["temporal": "time", "weekday": 3, "hour": 18, "repeatUnit": "weekdays", "interval": 1, "weekdays": [3]]),
+            ("3 декабря купить молока", ["temporal": "day", "month": 12, "day": 3]),
+            ("Завтра купить хлеб, но без будильника", ["temporal": "day", "dayOffset": 1, "alarm": false])
+        ]
+        for (source, values) in fixtures {
+            let json = try reply(values)
+            let draft = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: source, context: context())
+            XCTAssertEqual(draft.sourceText, source)
+            if source == "Сходить в магазин" { XCTAssertNil(draft.date); XCTAssertFalse(draft.alarmEnabled) }
+            else { XCTAssertTrue(draft.date != nil) }
+            if source.contains("без будильника") { XCTAssertFalse(draft.alarmEnabled) }
+        }
+        let silentOptOutLoss = try reply(["temporal": "day", "dayOffset": 1])
+        do { _ = try await LocalLLMInterpreter { _, _, _ in silentOptOutLoss }.interpret(text: "Завтра купить хлеб, но без будильника", context: context()); XCTFail("Explicit false lost despite a currently disabled alarm") } catch { }
+        let wrong = try reply(["temporal": "day", "dayOffset": 1, "alarm": true])
+        do { _ = try await LocalLLMInterpreter { _, _, _ in wrong }.interpret(text: "Завтра купить хлеб, но без будильника", context: context()); XCTFail("Opt-out ignored") } catch { }
+    }
+
     func testNoneDayTimeAndExplicitPreferences() async throws {
         let plain = try await interpret()
         XCTAssertNil(plain.date); XCTAssertFalse(plain.alarmEnabled); XCTAssertEqual(plain.calendarEnabled, false)
@@ -66,7 +156,7 @@ final class LocalLLMTests: XCTestCase {
         }
         var missing = try JSONSerialization.jsonObject(with: Data(reply().utf8)) as! [String: Any]
         missing.removeValue(forKey: "calendar")
-        XCTAssertThrowsError(try JSONDecoder().decode(LLMReminderIntent.self, from: JSONSerialization.data(withJSONObject: missing)))
+        XCTAssertNil(try JSONDecoder().decode(LLMReminderIntent.self, from: JSONSerialization.data(withJSONObject: missing)).calendar)
         let needsTime = try await interpret(["temporal": "day", "dayOffset": 1, "alarm": true])
         XCTAssertTrue(needsTime.alarmEnabled); XCTAssertTrue(needsTime.warnings.contains(.missingTime))
         XCTAssertFalse(needsTime.canCreate(now: context().now, alarmEnabled: true))
@@ -114,6 +204,20 @@ final class LocalLLMTests: XCTestCase {
 
 @MainActor
 final class LLMEditingTests: XCTestCase {
+    func testDiagnosticReportsRejectLateRequestsAndCanBeCleared() {
+        let diagnostics = LLMDiagnostics()
+        let old = LLMDiagnostic()
+        var recent = LLMDiagnostic(); recent.stage = .success
+        diagnostics.record(recent); diagnostics.record(old)
+        XCTAssertEqual(diagnostics.last?.id, recent.id)
+        diagnostics.clear(); diagnostics.record(recent)
+        XCTAssertNil(diagnostics.last)
+        diagnostics.memoryWarning()
+        XCTAssertEqual(diagnostics.last?.errorCode, "ios_memory_warning")
+        diagnostics.record(old)
+        XCTAssertEqual(diagnostics.last?.errorCode, "ios_memory_warning")
+    }
+
     func testDateEditsRecomputeOnlyUntouchedCalendarDefault() {
         var fields = VoiceTaskFields()
         let date = Date(timeIntervalSince1970: 1_900_000_000)
@@ -148,4 +252,9 @@ private actor DelayedReply {
     var isWaiting: Bool { continuation != nil }
     func wait() async -> String { await withCheckedContinuation { continuation = $0 } }
     func release(_ value: String) { continuation?.resume(returning: value); continuation = nil }
+}
+
+private actor DiagnosticCapture {
+    private(set) var last: LLMDiagnostic?
+    func record(_ report: LLMDiagnostic) { last = report }
 }

@@ -9,6 +9,7 @@ struct VoiceCaptureView: View {
     let onOpenTask: (UUID) -> Void
     private let interpreter: (any ReminderInterpreter)?
     @AppStorage(AlarmSound.preferenceKey) private var defaultSound: AlarmSound = AlarmSound.newReminderDefault
+    @AppStorage(LLMSampling.preferenceKey) private var sampling: LLMSampling = .greedy
     @AppStorage(CalendarService.destinationKey) private var calendarID = ""
     @State private var speech = SpeechTranscriptionService()
     @State private var creation = VoiceCreation()
@@ -123,6 +124,7 @@ struct VoiceCaptureView: View {
             .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
                 analysisSource = nil; analysisRequest += 1; interpretationVersion += 1; interpreting = false
                 errorMessage = String(localized: "Memory is low. Retry or use manual entry.")
+                LLMDiagnostics.shared.memoryWarning()
                 Task { await LlamaRuntime.shared.unload() }
             }
             .onDisappear {
@@ -172,7 +174,7 @@ struct VoiceCaptureView: View {
                     }.frame(maxWidth: .infinity, minHeight: 44)
                 }
                 .buttonStyle(.borderedProminent).controlSize(.large)
-                .disabled(!fields.draft(text: transcript, title: fields.title).canCreate(now: .now, alarmEnabled: fields.alarmEnabled) || speech.isBusy || interpreting || creation.isSaving || store.isBusy || editingSource || !proposal.isCurrent(for: transcript))
+                .disabled(!fields.draft(text: transcript, title: fields.title).canCreate(now: .now, alarmEnabled: fields.alarmEnabled) || speech.isBusy || interpreting || creation.isSaving || store.isBusy || editingSource || errorMessage != nil || !proposal.isCurrent(for: transcript))
 
             }
             Section {
@@ -284,6 +286,7 @@ struct VoiceCaptureView: View {
         }
         interpreting = true
         defer { if version == interpretationVersion { interpreting = false } }
+        var ruleDiagnostic: LLMDiagnostic?
         do {
             guard !Task.isCancelled else { return }
             var calendar = Calendar(identifier: .gregorian)
@@ -294,14 +297,26 @@ struct VoiceCaptureView: View {
             let selected: any ReminderInterpreter
             if let interpreter { selected = interpreter }
             else if let url = modelStore.installedURL, !useRuleBased {
-                selected = LocalLLMInterpreter { system, user, grammar in
-                    try await LlamaRuntime.shared.generate(modelURL: url, system: system, user: user, grammar: grammar)
-                }
-            } else { selected = RuleBasedInterpreter() }
+                let sampling = sampling
+                selected = LocalLLMInterpreter(run: { system, user, grammar in
+                    try await LlamaRuntime.shared.generateResult(modelURL: url, system: system, user: user, grammar: grammar, sampling: sampling)
+                }, publish: { report in await LLMDiagnostics.shared.record(report) })
+            } else {
+                selected = RuleBasedInterpreter()
+                var report = LLMDiagnostic(); report.engine = "Rule-based"; report.stage = .semanticValidation; report.metrics.sampler = "not_applicable"
+                ruleDiagnostic = report; LLMDiagnostics.shared.record(report)
+            }
             let draft = try await selected.interpret(text: source, context: context)
             guard !Task.isCancelled, version == interpretationVersion, source == transcript.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
             if draft.warnings.contains(.pastDate) { throw LLMReminderIntent.IntentError.past }
-            if draft.warnings.contains(where: { [.invalidDate, .ambiguous, .unsupportedRecurrence, .missingTitle].contains($0) }) { throw LLMReminderIntent.IntentError.clarify }
+            if draft.warnings.contains(.missingTitle) { throw LLMReminderIntent.IntentError.missingTitle }
+            if draft.warnings.contains(.invalidDate) { throw LLMReminderIntent.IntentError.invalidDate }
+            if draft.warnings.contains(.unsupportedRecurrence) { throw LLMReminderIntent.IntentError.recurrence }
+            if draft.warnings.contains(.ambiguous) { throw LLMReminderIntent.IntentError.clarify }
+            if var report = ruleDiagnostic {
+                report.stage = .success; report.validationMS = LLMMetrics.milliseconds(since: start)
+                LLMDiagnostics.shared.record(report)
+            }
             proposal = draft
             fields.apply(draft, calendarAvailable: calendarAvailable)
             editingSource = false
@@ -311,6 +326,10 @@ struct VoiceCaptureView: View {
         } catch is CancellationError { }
         catch {
             guard !Task.isCancelled, version == interpretationVersion, source == transcript.trimmingCharacters(in: .whitespacesAndNewlines) else { return }
+            if var report = ruleDiagnostic {
+                report.errorCode = (error as? LLMReminderIntent.IntentError)?.code ?? "rule_based_failed"
+                report.reason = report.errorCode; LLMDiagnostics.shared.record(report)
+            }
             errorMessage = (error as? LocalizedError)?.errorDescription ?? String(localized: "Could not interpret the phrase. Edit the text or enter the title and time manually.")
         }
     }
