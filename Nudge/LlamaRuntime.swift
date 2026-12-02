@@ -1,17 +1,20 @@
 import Foundation
 import Darwin
 import OSLog
+import os
 import llama
 
 /// Owns the native model on its actor executor, away from SwiftUI's main actor.
 actor LlamaRuntime {
     static let shared = LlamaRuntime()
 
-    enum Failure: LocalizedError {
-        case load, context, promptTooLong, grammar, decode, timeout, outputLimit, invalidUTF8
+    enum Failure: LocalizedError, Equatable {
+        case busy, memoryPressure, load, context, promptTooLong, grammar, decode, timeout, outputLimit, invalidUTF8
 
         var errorDescription: String? {
             switch self {
+            case .busy: String(localized: "Another local analysis is still stopping. Retry after it finishes.")
+            case .memoryPressure: String(localized: "Memory pressure interrupted model setup. Retry or use rule-based parsing.")
             case .load: String(localized: "The downloaded model could not be loaded.")
             case .context: String(localized: "The local model could not allocate its working memory.")
             case .promptTooLong: String(localized: "The reminder is too long for the local model.")
@@ -24,41 +27,73 @@ actor LlamaRuntime {
         }
     }
 
+    nonisolated let control = LLMRuntimeControl()
+    private var loadedForAttempt: UUID?
     private let logger = Logger(subsystem: "Nudge", category: "LocalInference")
     private var model: OpaquePointer?
     private var context: OpaquePointer?
     private var loadedURL: URL?
     private var backendInitialized = false
 
-    func unload() {
+    struct UnloadObservation: Sendable { let attemptID: UUID?; let memory: LLMMemorySample }
+    @discardableResult func unload() -> UnloadObservation {
+        let previousPhase = control.currentPhase
+        control.phase(.releasing)
+        let owner = loadedForAttempt
         if let context { llama_free(context) }
         if let model { llama_model_free(model) }
-        context = nil
-        model = nil
-        loadedURL = nil
+        context = nil; model = nil; loadedURL = nil; loadedForAttempt = nil
+        let sample = LLMMemorySample.capture("after_unload")
+        control.phase(control.currentID == nil ? .idle : previousPhase)
+        return UnloadObservation(attemptID: owner, memory: sample)
+    }
+
+    func releaseAfterPressure(for attemptID: UUID) -> UnloadObservation? {
+        // This actor method cannot run until a synchronous native call has returned.
+        guard loadedForAttempt == attemptID else { return nil }
+        return unload()
     }
 
     func generate(modelURL: URL, system: String, user: String, grammar: String) async throws -> String {
         try await generateResult(modelURL: modelURL, system: system, user: user, grammar: grammar).text
     }
 
-    func generateResult(modelURL: URL, system: String, user: String, grammar: String, sampling: LLMSampling = .greedy) async throws -> LLMGeneration {
+    func generateResult(modelURL: URL, system: String, user: String, grammar: String, sampling: LLMSampling = .greedy, attemptID: UUID = UUID()) async throws -> LLMGeneration {
+        guard control.begin(attemptID) else { throw Failure.busy }
+        defer { control.finish() }
         var metrics = LLMMetrics()
         metrics.sampler = sampling.rawValue
+        metrics.memory.append(.capture("before_load"))
+        metrics.coldStart = loadedURL != modelURL || context == nil
         var bytes = [UInt8]()
         let started = ContinuousClock.now
         do {
             let text = try generateNative(modelURL: modelURL, system: system, user: user, grammar: grammar, sampling: sampling, metrics: &metrics, output: &bytes)
+            let pressure = control.pressure()
+            metrics.warnings = pressure.samples; metrics.memoryWarningCount = pressure.count
+            metrics.memory.append(.capture("after_generation"))
+            if pressure.count > 0 {
+                metrics.memory.append(unload().memory)
+                metrics.recovery = "completed_then_unloaded_no_retry"
+            }
+            metrics.modelRetained = model != nil; metrics.runtimeState = .idle
             metrics.totalMS = LLMMetrics.milliseconds(since: started)
-            metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
+            if let resident = Self.residentMB() { metrics.residentMB = max(metrics.residentMB ?? resident, resident) }
             return LLMGeneration(text: text, metrics: metrics)
         } catch {
+            control.phase(.cancelling)
+            let pressure = control.pressure()
+            metrics.warnings = pressure.samples; metrics.memoryWarningCount = pressure.count
+            metrics.memory.append(.capture("failed_native_operation"))
+            metrics.memory.append(unload().memory) // A failed native context is never reused.
+            metrics.recovery = pressure.count > 0 ? "no_automatic_retry_without_verified_memory_budget" : "unloaded_after_failure_no_retry"
+            metrics.modelRetained = model != nil; metrics.runtimeState = .idle
             metrics.totalMS = LLMMetrics.milliseconds(since: started)
-            metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
+            if let resident = Self.residentMB() { metrics.residentMB = max(metrics.residentMB ?? resident, resident) }
             // Never send raw native errors, generated JSON or prompt fragments to OSLog.
             let code = error is CancellationError ? "cancelled" : (error as? LLMReminderIntent.IntentError)?.code ?? (error as? Failure).map { "runtime_" + String(describing: $0) } ?? "runtime_unknown"
             metrics.termination = metrics.termination ?? code
-            if !(error is CancellationError) { logger.error("Inference failed code=\(code, privacy: .public) resident_mb=\(metrics.residentMB ?? 0)") }
+            if !(error is CancellationError) { logger.error("Inference failed code=\(code, privacy: .public) resident_mb=\(metrics.residentMB.map(String.init) ?? "unavailable", privacy: .public)") }
             throw LLMGenerationFailure(code: code, message: (error as? LocalizedError)?.errorDescription ?? String(localized: "The local model could not process this reminder."), metrics: metrics, partialJSON: String(bytes: bytes, encoding: .utf8))
         }
     }
@@ -67,7 +102,7 @@ actor LlamaRuntime {
         { _, _, _ in }
     }
 
-    private nonisolated static func residentMB() -> UInt64 {
+    private nonisolated static func residentMB() -> UInt64? {
         var info = mach_task_basic_info()
         var count = mach_msg_type_number_t(MemoryLayout<mach_task_basic_info>.size / MemoryLayout<integer_t>.size)
         let capacity = Int(count)
@@ -76,7 +111,7 @@ actor LlamaRuntime {
                 task_info(mach_task_self_, task_flavor_t(MACH_TASK_BASIC_INFO), $0, &count)
             }
         }
-        return status == KERN_SUCCESS ? UInt64(info.resident_size) / 1_048_576 : 0
+        return status == KERN_SUCCESS ? UInt64(info.resident_size) / 1_048_576 : nil
     }
 
     private func generateNative(modelURL: URL, system: String, user: String, grammar: String, sampling: LLMSampling, metrics: inout LLMMetrics, output: inout [UInt8]) throws -> String {
@@ -110,8 +145,13 @@ actor LlamaRuntime {
 #else
             parameters.n_gpu_layers = -1
 #endif
+            if control.pressure().count > 0 { throw Failure.memoryPressure }
             guard let loaded = llama_model_load_from_file(modelURL.path, parameters) else { throw Failure.load }
-            model = loaded
+            model = loaded; loadedForAttempt = control.currentID
+            metrics.memory.append(.capture("after_weights_load"))
+            try checkBudget(deadline) // Cancellation during a non-interruptible load must not allocate a new context.
+            // Do not start a new context allocation after observed pressure during loading.
+            if control.pressure().count > 0 { throw Failure.memoryPressure }
             var configuration = llama_context_default_params()
             configuration.n_ctx = UInt32(LLMTokenBudget.context)
             configuration.n_batch = 64
@@ -125,8 +165,11 @@ actor LlamaRuntime {
             }
             context = initialized
             loadedURL = modelURL
-            logger.info("resident_mb=\(Self.residentMB()) Model cold load: \(String(describing: loadStarted.duration(to: .now)), privacy: .public)")
+            logger.info("resident_mb=\(Self.residentMB().map(String.init) ?? "unavailable", privacy: .public) Model cold load: \(String(describing: loadStarted.duration(to: .now)), privacy: .public)")
         }
+        loadedForAttempt = control.currentID
+        metrics.memory.append(.capture("after_context_ready"))
+        if metrics.coldStart == true, control.pressure().count > 0 { throw Failure.memoryPressure }
         metrics.residentMB = Self.residentMB()
         metrics.stage = .generation
         try checkBudget(deadline)
@@ -173,6 +216,8 @@ actor LlamaRuntime {
             llama_sampler_chain_add(sampler, llama_sampler_init_dist(LLAMA_DEFAULT_SEED))
         }
 
+        control.phase(.prefill)
+        metrics.memory.append(.capture("before_prefill"))
         do {
             let prefillStart = ContinuousClock.now
             defer { metrics.prefillMS = LLMMetrics.milliseconds(since: prefillStart) }
@@ -186,10 +231,13 @@ actor LlamaRuntime {
                 guard metrics.nativeStatus == 0 else { throw Failure.decode }
             }
         }
-        metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
+        metrics.memory.append(.capture("after_prefill"))
+        if let resident = Self.residentMB() { metrics.residentMB = max(metrics.residentMB ?? resident, resident) }
+        control.phase(.generation)
         let generationStart = ContinuousClock.now
         defer { metrics.generationMS = LLMMetrics.milliseconds(since: generationStart) }
         for index in 0..<LLMTokenBudget.output {
+            if index % 64 == 0 { metrics.memory.append(.capture("generation_\(index)")) }
             try checkBudget(deadline)
             // sample also accepts the token into grammar state; do not accept it a second time.
             let token = llama_sampler_sample(sampler, context, -1)
@@ -224,6 +272,10 @@ actor LlamaRuntime {
 
     private func checkBudget(_ deadline: ContinuousClock.Instant) throws {
         try Task.checkCancellation()
+#if os(iOS) && !targetEnvironment(simulator)
+        // Zero is the public API's no-headroom indication, not a guessed MB threshold.
+        if control.pressure().count > 0, os_proc_available_memory() == 0 { throw Failure.memoryPressure }
+#endif
         guard ContinuousClock.now < deadline else { throw Failure.timeout }
     }
 

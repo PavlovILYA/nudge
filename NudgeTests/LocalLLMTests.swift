@@ -337,10 +337,12 @@ final class LLMEditingTests: XCTestCase {
         diagnostics.clear(); diagnostics.record(recent)
         XCTAssertNil(diagnostics.last)
         diagnostics.record(LLMDiagnostic())
-        diagnostics.memoryWarning()
-        XCTAssertEqual(diagnostics.last?.errorCode, "ios_memory_warning")
+        let currentID = diagnostics.last!.id
+        diagnostics.memoryWarning(attemptID: currentID, sample: LLMMemorySample(phase: "warning_generation"))
+        XCTAssertEqual(diagnostics.last?.status, .running)
+        XCTAssertEqual(diagnostics.last?.metrics.memoryWarningCount, 1)
         diagnostics.record(old)
-        XCTAssertEqual(diagnostics.last?.errorCode, "ios_memory_warning")
+        XCTAssertEqual(diagnostics.last?.id, currentID)
     }
 
     func testDateEditsRecomputeOnlyUntouchedCalendarDefault() {

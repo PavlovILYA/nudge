@@ -36,7 +36,10 @@ struct VoiceTaskFields: Sendable {
     private var alarmPreference: Bool?
     var enablesAlarmWithTime: Bool { alarmPreference != false && !(alarmEdited && !alarmEnabled) }
 
-    mutating func apply(_ draft: ReminderDraft, calendarAvailable: Bool? = nil) {
+    var hasManualEdits: Bool { titleEdited || dateEdited || alarmEdited || recurrenceEdited || calendarEdited }
+
+    mutating func apply(_ draft: ReminderDraft, calendarAvailable: Bool? = nil, replacingReviewedFields: Bool = false) {
+        if replacingReviewedFields { self = VoiceTaskFields() }
         if !titleEdited { title = draft.title }
         if !dateEdited { date = draft.date; datePrecision = draft.datePrecision; dateTimeZoneID = draft.dateTimeZoneID }
         if !calendarEdited {

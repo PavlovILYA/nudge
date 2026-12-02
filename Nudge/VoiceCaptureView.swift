@@ -23,7 +23,11 @@ struct VoiceCaptureView: View {
     @State private var editingSource = false
     @State private var analysisRequest = 0
     @State private var analysisSource: String?
+    @State private var analysisDiagnostic: LLMDiagnostic?
     @State private var useRuleBased = false
+    @State private var replaceFieldsOnSuccess = false
+    @State private var confirmReanalysis = false
+    @State private var pendingRuleBased = false
     @State private var fields = VoiceTaskFields()
     @State private var soundOverride: AlarmSound?
     @State private var interpreting = false
@@ -46,16 +50,16 @@ struct VoiceCaptureView: View {
                     if speech.isBusy || proposal == nil || editingSource { requestEditor }
                     else {
                         Section {
-                            TextField("Task title", text: Binding(get: { fields.title }, set: { fields.editTitle($0) }), axis: .vertical).font(.headline)
+                            TextField("Task title", text: Binding(get: { fields.title }, set: { fields.editTitle($0) }), axis: .vertical).font(.headline).disabled(interpreting)
                             HStack {
                                 Button("Edit source phrase", systemImage: "text.alignleft") { editingSource = true }
-                                Button("Analyze text again", systemImage: "sparkles") { requestAnalysis() }
+                                Button("Analyze text again", systemImage: "sparkles") { requestAnalysis() }.disabled(interpreting)
                             }.buttonStyle(.borderless)
                             Button("Continue dictation", systemImage: "mic") { Task { await startRecording() } }.disabled(!speech.canRecord)
                         }
                     }
                     if speech.isBusy { recordingContent }
-                    else { reviewContent }
+                    else { reviewContent.disabled(interpreting) }
                     if let error = speech.errorMessage { Text(error).foregroundStyle(.orange) }
                     if let errorMessage {
                         Text(errorMessage).foregroundStyle(.red)
@@ -87,24 +91,22 @@ struct VoiceCaptureView: View {
             .onChange(of: speech.isBusy) { _, busy in
                 guard busy == speech.isBusy else { return }
                 if busy {
-                    interpretationVersion += 1
-                    interpreting = false
+                    cancelAnalysis(reason: "dictation_started")
                     errorMessage = nil
                 } else { finishDictation() }
             }
             .onChange(of: transcript) { _, value in
                 if value.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-                    interpretationVersion += 1
-                    interpreting = false
+                    cancelAnalysis(reason: "text_cleared")
                     proposal = nil
                 }
             }
             .onChange(of: scenePhase) { _, phase in
                 if phase == .active { autoStartIfAllowed() }
                 else if phase == .background || speech.phase == .recording || speech.phase == .finalizing {
-                    analysisSource = nil; analysisRequest += 1; interpretationVersion += 1; interpreting = false
+                    cancelAnalysis(reason: "app_backgrounded")
                     speech.interrupt()
-                    Task { await LlamaRuntime.shared.unload() }
+                    Task { await LLMDiagnostics.shared.unloadModel() }
                 }
             }
             .onReceive(NotificationCenter.default.publisher(for: AVAudioSession.interruptionNotification).receive(on: RunLoop.main)) { _ in speech.interrupt() }
@@ -116,22 +118,23 @@ struct VoiceCaptureView: View {
             .sheet(isPresented: $showingSettings, onDismiss: { Task { await speech.prepare() } }) { SoundSettingsView() }
             .confirmationDialog("Clear the full request?", isPresented: $confirmingClear, titleVisibility: .visible) {
                 Button("Clear text", role: .destructive) {
+                    cancelAnalysis(reason: "text_cleared")
                     speech.cancel(clearText: true); voiceSession = nil; input.edit("")
                     fields = VoiceTaskFields(); proposal = nil
                 }
                 Button("Cancel", role: .cancel) {}
             }
-            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification)) { _ in
-                guard interpreting else { return }
-                analysisSource = nil; analysisRequest += 1; interpretationVersion += 1; interpreting = false
-                errorMessage = String(localized: "Memory is low. Retry or use manual entry.")
-                LLMDiagnostics.shared.memoryWarning()
-                Task { await LlamaRuntime.shared.unload() }
+            .onReceive(NotificationCenter.default.publisher(for: UIApplication.didReceiveMemoryWarningNotification).receive(on: RunLoop.main)) { _ in
+                LLMDiagnostics.shared.handleMemoryWarning()
             }
+            .confirmationDialog("Replace reviewed parameters?", isPresented: $confirmReanalysis, titleVisibility: .visible) {
+                Button("Analyze and replace on success") { performAnalysis(ruleBased: pendingRuleBased, explicit: true) }
+                Button("Cancel", role: .cancel) { }
+            } message: { Text("A successful analysis replaces the reviewed title, date, alarm, repetition and Calendar settings. Errors keep your current values.") }
             .onDisappear {
-                speech.cancel(clearText: true); voiceSession = nil; interpretationVersion += 1
-                analysisSource = nil
-                Task { await LlamaRuntime.shared.unload() }
+                cancelAnalysis(reason: "screen_closed")
+                speech.cancel(clearText: true); voiceSession = nil
+                Task { await LLMDiagnostics.shared.unloadModel() }
             }
         }
     }
@@ -209,7 +212,7 @@ struct VoiceCaptureView: View {
             TextField("Source phrase", text: Binding(get: { input.text }, set: { value in
                 guard !speech.isBusy, value != input.text else { return }
                 input.edit(value); voiceSession = nil
-                analysisSource = nil; analysisRequest += 1; interpretationVersion += 1; interpreting = false
+                cancelAnalysis(reason: "source_edited")
             }), axis: .vertical)
                 .lineLimit(3...12).focused($editingText).disabled(speech.isBusy).accessibilityLabel("Source phrase")
             HStack {
@@ -221,7 +224,7 @@ struct VoiceCaptureView: View {
             }.buttonStyle(.borderless)
             if !speech.isBusy {
                 if proposal?.isCurrent(for: transcript) == true { Button("Back to result") { editingSource = false } }
-                Button("Analyze text again") { requestAnalysis() }.disabled(transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
+                Button("Analyze text again") { requestAnalysis() }.disabled(interpreting || transcript.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty)
                 if modelStore.installedURL == nil {
                     Text("Install the local model in Settings for intelligent parsing. Rule-based parsing remains available.").font(.footnote).foregroundStyle(.secondary)
                     Button("Local AI settings", systemImage: "gearshape") { showingSettings = true }
@@ -238,7 +241,7 @@ struct VoiceCaptureView: View {
         input.update(speech.text, session: voiceSession)
         input.finish(session: voiceSession)
         self.voiceSession = nil
-        requestAnalysis()
+        requestAnalysis(explicit: false)
     }
 
     private func savedContent(_ id: UUID) -> some View {
@@ -264,7 +267,7 @@ struct VoiceCaptureView: View {
         guard !speech.isBusy, !creation.isSaving, speech.canRecord else { return }
         editingText = false
         editingSource = true
-        analysisSource = nil; analysisRequest += 1; interpretationVersion += 1
+        cancelAnalysis(reason: "continued_dictation")
         voiceSession = input.begin()
         await speech.start()
         if !speech.isBusy { finishDictation() }
@@ -289,7 +292,7 @@ struct VoiceCaptureView: View {
             return
         }
         interpreting = true
-        defer { if version == interpretationVersion { interpreting = false } }
+        defer { if version == interpretationVersion { interpreting = false; analysisDiagnostic = nil } }
         var ruleDiagnostic: LLMDiagnostic?
         do {
             guard !Task.isCancelled else { return }
@@ -302,12 +305,12 @@ struct VoiceCaptureView: View {
             if let interpreter { selected = interpreter }
             else if let url = modelStore.installedURL, !useRuleBased {
                 let sampling = sampling
-                selected = LocalLLMInterpreter(run: { system, user, grammar in
-                    try await LlamaRuntime.shared.generateResult(modelURL: url, system: system, user: user, grammar: grammar, sampling: sampling)
-                }, publish: { report in await LLMDiagnostics.shared.record(report) }, sampling: sampling)
+                selected = LocalLLMInterpreter(nativeRun: { system, user, grammar, attemptID in
+                    try await LlamaRuntime.shared.generateResult(modelURL: url, system: system, user: user, grammar: grammar, sampling: sampling, attemptID: attemptID)
+                }, publish: { report in await LLMDiagnostics.shared.record(report) }, sampling: sampling, trigger: replaceFieldsOnSuccess ? "explicit_reanalysis" : "dictation", attempt: analysisDiagnostic)
             } else {
                 selected = RuleBasedInterpreter()
-                var report = LLMDiagnostic(); report.engine = "Rule-based"; report.stage = .semanticValidation; report.metrics.sampler = "not_applicable"
+                var report = analysisDiagnostic ?? LLMDiagnostic(); report.captureSource(source); report.trigger = replaceFieldsOnSuccess ? "explicit_reanalysis" : "dictation"; report.engine = "Rule-based"; report.stage = .semanticValidation; report.metrics.sampler = "not_applicable"
                 ruleDiagnostic = report; LLMDiagnostics.shared.record(report)
             }
             let draft = try await selected.interpret(text: source, context: context)
@@ -323,7 +326,7 @@ struct VoiceCaptureView: View {
                 LLMDiagnostics.shared.record(report)
             }
             proposal = draft
-            fields.apply(draft, calendarAvailable: calendarAvailable)
+            fields.apply(draft, calendarAvailable: calendarAvailable, replacingReviewedFields: replaceFieldsOnSuccess)
             editingSource = false
             errorMessage = nil
             let elapsed = start.duration(to: .now).components
@@ -341,18 +344,45 @@ struct VoiceCaptureView: View {
         }
     }
 
-    private func requestAnalysis(ruleBased: Bool = false) {
+    private func requestAnalysis(ruleBased: Bool = false, explicit: Bool = true) {
+        guard !interpreting else { return }
+        if explicit, fields.hasManualEdits {
+            pendingRuleBased = ruleBased; confirmReanalysis = true
+        } else { performAnalysis(ruleBased: ruleBased, explicit: explicit) }
+    }
+    private func performAnalysis(ruleBased: Bool, explicit: Bool) {
         guard !interpreting, !speech.isBusy, scenePhase == .active,
               let source = Self.interpretationSource(text: transcript, isCapturing: false, hasCreatedTask: creation.createdID != nil) else { return }
-        useRuleBased = ruleBased
+        useRuleBased = ruleBased; replaceFieldsOnSuccess = explicit
         interpretationVersion += 1
         analysisSource = source
-        interpreting = true // Claim this revision before SwiftUI schedules .task; rapid taps cannot queue duplicates.
+        var attempt = LLMDiagnostic(); attempt.captureSource(source)
+        attempt.trigger = explicit ? "explicit_reanalysis" : "dictation"
+        attempt.engine = modelStore.installedURL != nil && !ruleBased ? "Local LLM" : "Rule-based"
+        attempt.metrics.sampler = attempt.engine == "Local LLM" ? sampling.rawValue : "not_applicable"
+        if attempt.engine == "Rule-based" { attempt.stage = .semanticValidation }
+        analysisDiagnostic = attempt
+        LLMDiagnostics.shared.record(attempt) // Persist the request even if .task is cancelled before entering the interpreter.
+        interpreting = true; errorMessage = nil
         analysisRequest += 1
     }
 
+    private func cancelAnalysis(reason: String) {
+        if let attempt = analysisDiagnostic {
+            var report = LLMDiagnostics.shared.last.flatMap { $0.id == attempt.id ? $0 : nil } ?? attempt
+            if report.status == .running {
+                report.errorCode = reason; report.technicalReason = reason; report.reason = reason
+                report.cancellationReason = reason; report.cancelRequestedOn = .now
+                report.metrics.runtimeState = .cancelling; report.finish(.cancelled)
+                LLMDiagnostics.shared.record(report)
+            }
+        }
+        analysisDiagnostic = nil; analysisSource = nil
+        analysisRequest += 1; interpretationVersion += 1; interpreting = false
+    }
+
     private func manualDraft() {
-        analysisSource = nil; analysisRequest += 1; interpretationVersion += 1; interpreting = false
+        cancelAnalysis(reason: "manual_entry")
         let draft = ReminderDraft(sourceText: transcript.trimmingCharacters(in: .whitespacesAndNewlines), title: transcript, date: nil, warnings: [], alarmEnabled: false, calendarEnabled: false)
         proposal = draft; fields.apply(draft, calendarAvailable: calendarAvailable); editingSource = false; errorMessage = nil
     }

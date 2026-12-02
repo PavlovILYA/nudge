@@ -282,19 +282,62 @@ struct LLMReminderIntent: Decodable, Sendable {
     }
 }
 
-/// Private request data lives only in memory. OSLog must never receive this report.
-struct LLMDiagnostic: Sendable {
-    enum Stage: String, Sendable { case modelLoading, generation, jsonDecoding, semanticValidation, success }
-    enum Status: String, Sendable { case running, success, failed, cancelled }
-    let id = UUID()
-    let startedAt = ProcessInfo.processInfo.systemUptime
-    let startedOn = Date()
+/// Private payloads require explicit consent before persistence. OSLog must never receive this report.
+struct LLMDiagnostic: Codable, Sendable {
+    enum Stage: String, Codable, Sendable { case modelLoading, generation, jsonDecoding, semanticValidation, success }
+    enum Status: String, Codable, Sendable {
+        case running, success, failed, cancelled
+        var title: String {
+            switch self {
+            case .running: String(localized: "Running")
+            case .success: String(localized: "Success")
+            case .failed: String(localized: "Failed")
+            case .cancelled: String(localized: "Cancelled")
+            }
+        }
+    }
+    static let processSessionID = UUID()
+    let id: UUID
+    let startedAt: TimeInterval
+    let startedOn: Date
+    var sessionID: UUID
+    var revision = 0
+    var trigger = "unspecified"
+    var sourceByteCount = 0
+    var retryOf: UUID?
+    var retryCount = 0
+    var promptVersion = LocalLLMInterpreter.promptVersion
+    var appVersion: String
+    private(set) var sourceText: String?
+    init(startedOn: Date = .now) {
+        id = UUID(); startedAt = ProcessInfo.processInfo.systemUptime; self.startedOn = startedOn
+        sessionID = Self.processSessionID
+        appVersion = "\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown").\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "unknown")"
+    }
+    mutating func captureSource(_ source: String?) { sourceText = source; sourceByteCount = source?.utf8.count ?? sourceByteCount }
+    func forStorage(detailed: Bool) -> Self {
+        var copy = self
+        if !detailed {
+            copy.captureSource(nil); copy.captureJSON(nil)
+            copy.reason = technicalReason ?? errorCode // Model issues and decoder descriptions may contain private text.
+            copy.normalizations = []
+        } else {
+            copy.sourceText = sourceText.map { String(decoding: $0.utf8.prefix(32768), as: UTF8.self) }
+            if let json = copy.json { copy.captureJSON(String(decoding: json.utf8.prefix(32768), as: UTF8.self)) }
+            copy.reason = copy.reason.map { String($0.prefix(1024)) }
+        }
+        return copy
+    }
     var finishedOn: Date?
     var status: Status = .running
     var engine = "Local LLM"
     var stage: Stage = .modelLoading
     var errorCode: String?
     var reason: String?
+    var technicalReason: String?
+    var requestMS: Double?
+    var cancellationReason: String?
+    var cancelRequestedOn: Date?
     var metrics = LLMMetrics()
     var decodeMS: Double?
     var validationMS: Double?
@@ -302,30 +345,48 @@ struct LLMDiagnostic: Sendable {
     private(set) var jsonAttemptID: UUID?
     var isJSONCurrent: Bool { json != nil && jsonAttemptID == id }
     mutating func captureJSON(_ text: String?) { json = text; jsonAttemptID = text == nil ? nil : id }
-    mutating func finish(_ status: Status) { self.status = status; finishedOn = Date() }
+    mutating func finish(_ status: Status) {
+        self.status = status; finishedOn = Date()
+        requestMS = max(0, ProcessInfo.processInfo.systemUptime - startedAt) * 1000
+    }
     var normalizations: [String] = []
     func report(includeJSON: Bool) -> String {
         func ms(_ v: Double?) -> String { v.map { String(format: "%.1f ms", $0) } ?? "unavailable" }
         return """
-        Nudge local interpretation diagnostics version=\(Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "unknown").\(Bundle.main.object(forInfoDictionaryKey: "CFBundleVersion") as? String ?? "unknown")
+        Nudge local interpretation diagnostics version=\(appVersion)
         attempt_id=\(id.uuidString) status=\(status.rawValue) started=\(startedOn.ISO8601Format()) finished=\(finishedOn?.ISO8601Format() ?? "pending")
         json_attempt_id=\(jsonAttemptID?.uuidString ?? "none") json_is_current=\(isJSONCurrent)
         engine=\(engine) stage=\(stage.rawValue) code=\(errorCode ?? "ok")
+        cancellation_reason=\(cancellationReason ?? "none") cancel_requested=\(cancelRequestedOn?.ISO8601Format() ?? "none")
+        trigger=\(trigger) source_bytes=\(sourceByteCount) retry_of=\(retryOf?.uuidString ?? "none") retry_count=\(retryCount)
         reason=\(reason ?? "none")
         normalizations=\(normalizations.joined(separator: "; "))
         runtime=\(engine == "Local LLM" ? "llama.cpp-b12894" : "not_applicable") model=\(engine == "Local LLM" ? "Qwen3.5-0.8B-Q4_K_M" : "not_applicable")
-        prompt=\(engine == "Local LLM" ? LocalLLMInterpreter.promptVersion : "not_applicable") sampler=\(metrics.sampler)
+        prompt=\(engine == "Local LLM" ? promptVersion : "not_applicable") sampler=\(metrics.sampler)
+        request_total=\(ms(requestMS))
         load=\(ms(metrics.loadMS)) prefill=\(ms(metrics.prefillMS))
         first_token=\(ms(metrics.firstTokenMS)) generation=\(ms(metrics.generationMS)) total_runtime=\(ms(metrics.totalMS))
         json_decode=\(ms(decodeMS)) validation=\(ms(validationMS))
         system_tokens=\(metrics.systemTokens.map(String.init) ?? "unavailable") fixed_prompt_tokens=\(metrics.fixedPromptTokens.map(String.init) ?? "unavailable") text_budget_tokens=\(metrics.availableTextTokens.map(String.init) ?? "unavailable") input_limit=\(LLMTokenBudget.input)
         input_tokens=\(metrics.inputTokens.map(String.init) ?? "unavailable") output_tokens=\(metrics.outputTokens.map(String.init) ?? "unavailable")
         resident_mb=\(metrics.residentMB.map(String.init) ?? "unavailable") termination=\(metrics.termination ?? "unavailable") native_status=\(metrics.nativeStatus.map(String.init) ?? "unavailable")
+        runtime_state=\(metrics.runtimeState?.rawValue ?? "unavailable") model_retained=\(metrics.modelRetained.map(String.init) ?? "unavailable")
+        model_cold=\(metrics.coldStart.map(String.init) ?? "unavailable") recovery=\(metrics.recovery ?? "none")
+        memory_samples=\(metrics.memory.map(\.description).joined(separator: " | "))
+        warning_count=\(metrics.memoryWarningCount) warnings=\(metrics.warnings.map(\.description).joined(separator: " | ")) metal_allocated_bytes=unavailable
+        source_text=\(includeJSON ? sourceText ?? "unavailable" : "hidden; explicit action required")
         last_generated_json=\(includeJSON ? json ?? "unavailable" : "hidden; explicit action required")
         """
     }
 }
-struct LLMMetrics: Sendable {
+struct LLMMetrics: Codable, Sendable {
+    var runtimeState: LLMRuntimeControl.Phase?
+    var modelRetained: Bool?
+    var coldStart: Bool?
+    var memory: [LLMMemorySample] = []
+    var warnings: [LLMMemorySample] = []
+    var memoryWarningCount = 0
+    var recovery: String?
     var loadMS: Double?
     var prefillMS: Double?
     var firstTokenMS: Double?
@@ -371,18 +432,24 @@ struct LLMGenerationFailure: LocalizedError, Sendable {
 }
 
 struct LocalLLMInterpreter: ReminderInterpreter {
-    let run: @Sendable (_ system: String, _ user: String, _ grammar: String) async throws -> LLMGeneration
+    let run: @Sendable (_ system: String, _ user: String, _ grammar: String, _ attemptID: UUID) async throws -> LLMGeneration
     let publish: @Sendable (LLMDiagnostic) async -> Void
     let sampling: LLMSampling
+    var trigger = "unspecified"
+    var initialDiagnostic: LLMDiagnostic?
     init(generate: @escaping @Sendable (String, String, String) async throws -> String) {
-        run = { LLMGeneration(text: try await generate($0, $1, $2)) }; publish = { _ in }; sampling = .greedy
+        run = { system, user, grammar, _ in LLMGeneration(text: try await generate(system, user, grammar)) }; publish = { _ in }; sampling = .greedy
     }
     init(run: @escaping @Sendable (String, String, String) async throws -> LLMGeneration, publish: @escaping @Sendable (LLMDiagnostic) async -> Void, sampling: LLMSampling = .greedy) {
-        self.run = run; self.publish = publish; self.sampling = sampling
+        self.run = { system, user, grammar, _ in try await run(system, user, grammar) }; self.publish = publish; self.sampling = sampling
+    }
+    init(nativeRun: @escaping @Sendable (String, String, String, UUID) async throws -> LLMGeneration, publish: @escaping @Sendable (LLMDiagnostic) async -> Void, sampling: LLMSampling, trigger: String, attempt: LLMDiagnostic? = nil) {
+        run = nativeRun; self.publish = publish; self.sampling = sampling; self.trigger = trigger; initialDiagnostic = attempt
     }
     func interpret(text: String, context: InterpretationContext) async throws -> ReminderDraft {
-        var diagnostic = LLMDiagnostic()
+        var diagnostic = initialDiagnostic ?? LLMDiagnostic()
         diagnostic.metrics.sampler = sampling.rawValue
+        diagnostic.trigger = trigger; diagnostic.captureSource(text)
         await publish(diagnostic)
         do {
             try Task.checkCancellation()
@@ -393,7 +460,7 @@ struct LocalLLMInterpreter: ReminderInterpreter {
             let grammar: String
             do { grammar = try Self.grammar(for: text) }
             catch { diagnostic.stage = .semanticValidation; throw error }
-            let generated = try await run(Self.system, input, grammar)
+            let generated = try await run(Self.system, input, grammar, diagnostic.id)
             try Task.checkCancellation()
             diagnostic.metrics = generated.metrics; diagnostic.captureJSON(generated.text)
             diagnostic.stage = .jsonDecoding
@@ -435,9 +502,13 @@ struct LocalLLMInterpreter: ReminderInterpreter {
         } catch {
             if let native = error as? LLMGenerationFailure {
                 diagnostic.metrics = native.metrics; diagnostic.stage = native.metrics.stage
-                diagnostic.captureJSON(native.partialJSON); diagnostic.errorCode = native.code; diagnostic.reason = native.code
+                diagnostic.captureJSON(native.partialJSON); diagnostic.errorCode = native.code; diagnostic.reason = native.code; diagnostic.technicalReason = native.code
             } else if let intent = error as? LLMReminderIntent.IntentError {
                 diagnostic.errorCode = intent.code; diagnostic.reason = intent.reason
+                switch intent {
+                case .conflictingFields(let reason): diagnostic.technicalReason = reason // Only application-authored field labels/booleans.
+                default: diagnostic.technicalReason = intent.code
+                }
             } else {
                 diagnostic.errorCode = error is CancellationError ? "cancelled" : diagnostic.stage == .semanticValidation ? "semantic_validation_failed" : "inference_failed"
                 diagnostic.reason = diagnostic.errorCode

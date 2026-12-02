@@ -8,6 +8,8 @@ struct LocalModelSettingsSection: View {
     @State private var confirmRemoval = false
     @State private var diagnostics = LLMDiagnostics.shared
     @State private var confirmCopy = false
+    @State private var confirmDetailed = false
+    @AppStorage(LLMDiagnosticHistory.detailedKey) private var detailedLogging = false
     @State private var reportToCopy: LLMDiagnostic?
     @AppStorage(LLMSampling.preferenceKey) private var sampling: LLMSampling = .greedy
 
@@ -48,13 +50,18 @@ struct LocalModelSettingsSection: View {
                 }
                 Text("Compare the same request in both modes. Keep the prompt and all other settings unchanged.")
                     .font(.footnote).foregroundStyle(.secondary)
+                Toggle("Save detailed diagnostics", isOn: Binding(get: { detailedLogging }, set: { enabled in
+                    if enabled { confirmDetailed = true } else { diagnostics.setDetailed(false) }
+                }))
+                NavigationLink("Attempt history (24 hours)") { DiagnosticHistoryView() }
+                if let error = diagnostics.historyError { Text(error).font(.footnote).foregroundStyle(.orange) }
                 if let last = diagnostics.last {
                     Text(last.report(includeJSON: false)).font(.caption.monospaced()).textSelection(.enabled)
                     NavigationLink("Show last generated JSON") { DiagnosticJSONView(report: last) }.disabled(!last.isJSONCurrent)
                     Button("Copy diagnostic report") { reportToCopy = last; confirmCopy = true }
                     Button("Clear diagnostics", role: .destructive) { diagnostics.clear() }
                 } else { Text("No interpretation diagnostics yet.").foregroundStyle(.secondary) }
-                Text("Diagnostics stay in memory and are not uploaded or saved. The copied report may contain private task text.")
+                Text("Technical history stays on this device for 24 hours, up to 100 attempts. Source text and JSON are saved only with detailed diagnostics. Nothing is uploaded.")
                     .font(.footnote).foregroundStyle(.secondary)
             }
             Link("Model source and Apache 2.0 license", destination: URL(string: "https://huggingface.co/bartowski/Qwen_Qwen3.5-0.8B-GGUF/tree/\(store.configuration.revision)")!)
@@ -74,6 +81,10 @@ struct LocalModelSettingsSection: View {
             Button("Copy report including JSON") { UIPasteboard.general.string = reportToCopy?.report(includeJSON: true) }
             Button("Cancel", role: .cancel) { }
         } message: { Text("The report includes the generated JSON and may contain private task text. Share it only with people you trust.") }
+        .confirmationDialog("Save private diagnostic details?", isPresented: $confirmDetailed, titleVisibility: .visible) {
+            Button("Enable detailed diagnostics") { diagnostics.setDetailed(true) }
+            Button("Cancel", role: .cancel) { }
+        } message: { Text("This saves source phrases and generated JSON on this device. They may contain private task text. Disabling the option removes saved private payloads. Nothing is uploaded automatically.") }
         .confirmationDialog("Delete the offline model?", isPresented: $confirmRemoval, titleVisibility: .visible) {
             Button("Delete model", role: .destructive) { Task { await store.remove() } }
             Button("Cancel", role: .cancel) { }
@@ -117,22 +128,92 @@ struct DiagnosticJSONView: View {
     }
 }
 
-/// Only one report, never persisted. Monotonic request ordering rejects late cancelled replies.
-@MainActor @Observable
-final class LLMDiagnostics {
-    static let shared = LLMDiagnostics()
-    private(set) var last: LLMDiagnostic?
-    private var clearedAt: TimeInterval = 0
-    func record(_ report: LLMDiagnostic) {
-        guard report.startedAt >= clearedAt, report.startedAt >= (last?.startedAt ?? 0) else { return }
-        if last?.id == report.id, last?.errorCode == "ios_memory_warning" { return }
-        last = report
+
+struct DiagnosticHistoryView: View {
+    @State private var diagnostics = LLMDiagnostics.shared
+    @State private var rows: [LLMDiagnosticSummary] = []
+    @State private var error: String?
+    @State private var confirmClear = false
+    @State private var confirmExport = false
+    @State private var exportURL: URL?
+    @State private var exporting = false
+    var body: some View {
+        List {
+            if let error { Text(error).foregroundStyle(.orange) }
+            if rows.isEmpty { Text("No saved diagnostic attempts.").foregroundStyle(.secondary) }
+            ForEach(rows) { row in
+                NavigationLink { DiagnosticAttemptView(id: row.id) } label: {
+                    VStack(alignment: .leading) {
+                        Text(row.startedOn, format: .dateTime.month().day().hour().minute().second())
+                        Text("\(row.engine) · \(row.status.title)").font(.caption)
+                        if let code = row.errorCode { Text(code).font(.caption.monospaced()).foregroundStyle(.secondary) }
+                    }
+                }
+            }
+            Section {
+                Button("Export history") { confirmExport = true }.disabled(exporting)
+                if exporting { ProgressView() }
+                if let exportURL { ShareLink("Share diagnostic export", item: exportURL) }
+                Button("Clear diagnostic history", role: .destructive) { confirmClear = true }
+            }
+        }
+        .navigationTitle("Diagnostic history")
+        .task { await reload() }
+        .refreshable { await reload() }
+        .confirmationDialog("Export diagnostic history?", isPresented: $confirmExport, titleVisibility: .visible) {
+            Button("Prepare export") {
+                Task {
+                    exporting = true
+                    defer { exporting = false }
+                    do { exportURL = try await diagnostics.export() }
+                    catch { self.error = String(localized: "Diagnostic history could not be saved or exported. Retry in Settings.") }
+                }
+            }
+            Button("Cancel", role: .cancel) { }
+        } message: { Text("The export may contain private phrases and JSON if detailed logging was enabled. Review it before sharing. Nothing is sent until you choose a destination.") }
+        .confirmationDialog("Clear diagnostic history?", isPresented: $confirmClear, titleVisibility: .visible) {
+            Button("Clear diagnostic history", role: .destructive) {
+                diagnostics.clear(); exportURL = nil
+                Task { await reload() }
+            }
+            Button("Cancel", role: .cancel) { }
+        }
     }
-    func clear() { clearedAt = ProcessInfo.processInfo.systemUptime; last = nil }
-    func memoryWarning() {
-        guard var report = last, report.status == .running else { return }
-        report.finish(.cancelled)
-        report.stage = .generation; report.errorCode = "ios_memory_warning"; report.reason = "iOS reported memory pressure; interpretation cancelled."
-        last = report
+    private func reload() async {
+        do { rows = try await diagnostics.summaries(); error = nil }
+        catch { error = String(localized: "Diagnostic history could not be read. You can clear it in Settings.") }
+    }
+}
+
+struct DiagnosticAttemptView: View {
+    let id: UUID
+    @State private var snapshot: LLMDiagnostic?
+    @State private var error: String?
+    @State private var confirmCopy = false
+    var body: some View {
+        Form {
+            if let snapshot {
+                Text(snapshot.report(includeJSON: false)).font(.caption.monospaced()).textSelection(.enabled)
+                if snapshot.isJSONCurrent {
+                    NavigationLink("Show last generated JSON") { DiagnosticJSONView(report: snapshot) }
+                } else {
+                    Text("Private payload was not saved for this attempt.").font(.footnote).foregroundStyle(.secondary)
+                }
+                Button("Copy diagnostic report") { confirmCopy = true }
+            } else if let error { Text(error).foregroundStyle(.orange) }
+            else { ProgressView() }
+        }
+        .navigationTitle("Diagnostic attempt")
+        .task {
+            guard snapshot == nil else { return }
+            do {
+                snapshot = try await LLMDiagnostics.shared.detail(id)
+                if snapshot == nil { error = String(localized: "This diagnostic attempt has expired or was cleared.") }
+            } catch { self.error = String(localized: "Diagnostic history could not be read. You can clear it in Settings.") }
+        }
+        .confirmationDialog("Copy private diagnostics?", isPresented: $confirmCopy, titleVisibility: .visible) {
+            Button("Copy report including JSON") { UIPasteboard.general.string = snapshot?.report(includeJSON: true) }
+            Button("Cancel", role: .cancel) { }
+        } message: { Text("The report includes the generated JSON and may contain private task text. Share it only with people you trust.") }
     }
 }

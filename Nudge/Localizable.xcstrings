@@ -5264,6 +5264,470 @@
           }
         }
       }
+    },
+    "Save detailed diagnostics": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save detailed diagnostics"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранять подробную диагностику"
+          }
+        }
+      }
+    },
+    "Attempt history (24 hours)": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Attempt history (24 hours)"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История попыток за 24 часа"
+          }
+        }
+      }
+    },
+    "Technical history stays on this device for 24 hours, up to 100 attempts. Source text and JSON are saved only with detailed diagnostics. Nothing is uploaded.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Technical history stays on this device for 24 hours, up to 100 attempts. Source text and JSON are saved only with detailed diagnostics. Nothing is uploaded."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Техническая история хранится на устройстве за последние 24 часа, до 100 попыток. Исходные фразы и JSON сохраняются только в подробном режиме. Ничего не отправляется."
+          }
+        }
+      }
+    },
+    "Save private diagnostic details?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Save private diagnostic details?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранять личные данные диагностики?"
+          }
+        }
+      }
+    },
+    "Enable detailed diagnostics": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enable detailed diagnostics"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Включить подробную диагностику"
+          }
+        }
+      }
+    },
+    "This saves source phrases and generated JSON on this device. They may contain private task text. Disabling the option removes saved private payloads. Nothing is uploaded automatically.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This saves source phrases and generated JSON on this device. They may contain private task text. Disabling the option removes saved private payloads. Nothing is uploaded automatically."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "На устройстве будут сохраняться исходные фразы и JSON. Они могут содержать личные данные. Отключение удаляет сохранённые приватные поля. Автоматической отправки нет."
+          }
+        }
+      }
+    },
+    "No saved diagnostic attempts.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "No saved diagnostic attempts."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Сохранённых попыток пока нет."
+          }
+        }
+      }
+    },
+    "Export history": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export history"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортировать историю"
+          }
+        }
+      }
+    },
+    "Share diagnostic export": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Share diagnostic export"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Поделиться файлом диагностики"
+          }
+        }
+      }
+    },
+    "Clear diagnostic history": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear diagnostic history"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить историю диагностики"
+          }
+        }
+      }
+    },
+    "Diagnostic history": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostic history"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "История диагностики"
+          }
+        }
+      }
+    },
+    "Export diagnostic history?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Export diagnostic history?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Экспортировать историю диагностики?"
+          }
+        }
+      }
+    },
+    "Prepare export": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prepare export"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Подготовить файл"
+          }
+        }
+      }
+    },
+    "The export may contain private phrases and JSON if detailed logging was enabled. Review it before sharing. Nothing is sent until you choose a destination.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "The export may contain private phrases and JSON if detailed logging was enabled. Review it before sharing. Nothing is sent until you choose a destination."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Если подробный режим был включён, файл может содержать личные фразы и JSON. Проверьте его перед передачей. Отправка произойдёт только после вашего выбора."
+          }
+        }
+      }
+    },
+    "Clear diagnostic history?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Clear diagnostic history?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Очистить историю диагностики?"
+          }
+        }
+      }
+    },
+    "Private payload was not saved for this attempt.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Private payload was not saved for this attempt."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Приватные данные этой попытки не сохранены."
+          }
+        }
+      }
+    },
+    "Diagnostic attempt": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostic attempt"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Попытка разбора"
+          }
+        }
+      }
+    },
+    "This diagnostic attempt has expired or was cleared.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "This diagnostic attempt has expired or was cleared."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Эта попытка устарела или была удалена."
+          }
+        }
+      }
+    },
+    "Diagnostic history could not be read. You can clear it in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostic history could not be read. You can clear it in Settings."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось прочитать историю диагностики. Её можно очистить в настройках."
+          }
+        }
+      }
+    },
+    "Diagnostic history could not be saved or exported. Retry in Settings.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Diagnostic history could not be saved or exported. Retry in Settings."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Не удалось сохранить или экспортировать диагностику. Повторите в настройках."
+          }
+        }
+      }
+    },
+    "Replace reviewed parameters?": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Replace reviewed parameters?"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Заменить проверенные параметры?"
+          }
+        }
+      }
+    },
+    "Analyze and replace on success": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Analyze and replace on success"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Разобрать и заменить при успехе"
+          }
+        }
+      }
+    },
+    "A successful analysis replaces the reviewed title, date, alarm, repetition and Calendar settings. Errors keep your current values.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "A successful analysis replaces the reviewed title, date, alarm, repetition and Calendar settings. Errors keep your current values."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Успешный разбор заменит название, дату, будильник, повторение и календарь. При ошибке текущие значения сохранятся."
+          }
+        }
+      }
+    },
+    "Another local analysis is still stopping. Retry after it finishes.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Another local analysis is still stopping. Retry after it finishes."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Предыдущий разбор ещё останавливается. Повторите после его завершения."
+          }
+        }
+      }
+    },
+    "Memory pressure interrupted model setup. Retry or use rule-based parsing.": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Memory pressure interrupted model setup. Retry or use rule-based parsing."
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Из-за нехватки памяти подготовка модели остановлена. Повторите разбор или используйте разбор по правилам."
+          }
+        }
+      }
+    },
+    "Running": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Running"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Выполняется"
+          }
+        }
+      }
+    },
+    "Success": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Success"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Успех"
+          }
+        }
+      }
+    },
+    "Failed": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Failed"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ошибка"
+          }
+        }
+      }
+    },
+    "Cancelled": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cancelled"
+          }
+        },
+        "ru": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Отменено"
+          }
+        }
+      }
     }
   },
   "version": "1.0"
