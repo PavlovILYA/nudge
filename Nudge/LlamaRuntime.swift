@@ -56,7 +56,7 @@ actor LlamaRuntime {
             metrics.totalMS = LLMMetrics.milliseconds(since: started)
             metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
             // Never send raw native errors, generated JSON or prompt fragments to OSLog.
-            let code = error is CancellationError ? "cancelled" : (error as? Failure).map { "runtime_" + String(describing: $0) } ?? "runtime_unknown"
+            let code = error is CancellationError ? "cancelled" : (error as? LLMReminderIntent.IntentError)?.code ?? (error as? Failure).map { "runtime_" + String(describing: $0) } ?? "runtime_unknown"
             metrics.termination = metrics.termination ?? code
             if !(error is CancellationError) { logger.error("Inference failed code=\(code, privacy: .public) resident_mb=\(metrics.residentMB ?? 0)") }
             throw LLMGenerationFailure(code: code, message: (error as? LocalizedError)?.errorDescription ?? String(localized: "The local model could not process this reminder."), metrics: metrics, partialJSON: String(bytes: bytes, encoding: .utf8))
@@ -113,7 +113,7 @@ actor LlamaRuntime {
             guard let loaded = llama_model_load_from_file(modelURL.path, parameters) else { throw Failure.load }
             model = loaded
             var configuration = llama_context_default_params()
-            configuration.n_ctx = 2048
+            configuration.n_ctx = UInt32(LLMTokenBudget.context)
             configuration.n_batch = 64
             configuration.n_ubatch = 64
             configuration.n_seq_max = 1
@@ -137,12 +137,24 @@ actor LlamaRuntime {
 
         // Qwen3.5's official text-only template with enable_thinking=false.
         // llama_chat_apply_template only renders ChatML, and omits the closed thinking prefix.
-        let systemText = system.trimmingCharacters(in: .whitespacesAndNewlines)
-        let userText = user.trimmingCharacters(in: .whitespacesAndNewlines)
-        let prompt = "<|im_start|>system\n\(systemText)<|im_end|>\n<|im_start|>user\n\(userText)<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n"
+        let prompt = LLMTokenBudget.chatPrompt(system: system, user: user)
+        func tokenCount(_ text: String, addSpecial: Bool) throws -> Int {
+            let needed = llama_tokenize(vocab, text, Int32(text.utf8.count), nil, 0, addSpecial, true)
+            guard needed <= 0, needed != Int32.min else { throw Failure.decode }
+            return Int(-needed)
+        }
+        metrics.systemTokens = try tokenCount(system, addSpecial: false)
+        if var envelope = try? JSONDecoder().decode([String: String].self, from: Data(user.utf8)) {
+            envelope["text"] = ""
+            let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+            let emptyUser = String(decoding: try encoder.encode(envelope), as: UTF8.self)
+            let fixed = try tokenCount(LLMTokenBudget.chatPrompt(system: system, user: emptyUser), addSpecial: true)
+            metrics.fixedPromptTokens = fixed; metrics.availableTextTokens = max(0, LLMTokenBudget.input - fixed)
+        }
         let needed = llama_tokenize(vocab, prompt, Int32(prompt.utf8.count), nil, 0, true, true)
         if needed < 0, needed != Int32.min { metrics.inputTokens = Int(-needed) }
-        guard needed < 0, needed != Int32.min, -needed <= 1536 else { throw Failure.promptTooLong }
+        guard needed < 0, needed != Int32.min else { throw Failure.decode }
+        try LLMTokenBudget.validateInputCount(Int(-needed))
         var tokens = [llama_token](repeating: 0, count: Int(-needed))
         let count = llama_tokenize(vocab, prompt, Int32(prompt.utf8.count), &tokens, Int32(tokens.count), true, true)
         guard count > 0 else { throw Failure.decode }
@@ -177,7 +189,7 @@ actor LlamaRuntime {
         metrics.residentMB = max(metrics.residentMB ?? 0, Self.residentMB())
         let generationStart = ContinuousClock.now
         defer { metrics.generationMS = LLMMetrics.milliseconds(since: generationStart) }
-        for index in 0..<512 {
+        for index in 0..<LLMTokenBudget.output {
             try checkBudget(deadline)
             // sample also accepts the token into grammar state; do not accept it a second time.
             let token = llama_sampler_sample(sampler, context, -1)

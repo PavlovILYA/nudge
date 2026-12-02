@@ -16,8 +16,131 @@ final class LocalLLMTests: XCTestCase {
     }
     private func interpret(_ changes: [String: Any] = [:], context: InterpretationContext? = nil) async throws -> ReminderDraft {
         let json = try reply(changes)
-        return try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "Полный исходный запрос", context: context ?? self.context())
+        return try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "Полный исходный запрос" + (changes["repeatUnit"] != nil ? " повторять" : "") + ((changes["alarm"] as? Bool) == false ? " без будильника" : (changes["alarm"] as? Bool) == true ? " включи будильник" : "") + ((changes["calendar"] as? Bool) == false ? " без календаря" : (changes["calendar"] as? Bool) == true ? " добавь в календарь" : ""), context: context ?? self.context())
     }
+    func testCalendarRepeatsAndFirstFutureOccurrence() async throws {
+        let fixtures: [(String, String, RecurrenceRule.Unit, Int)] = [
+            ("Каждые 5 минут проверять прибор", #"{"title":"Проверять прибор","repeatUnit":"minutes","interval":5}"#, .minutes, 5),
+            ("Каждые 2 часа пить воду", #"{"title":"Пить воду","repeatUnit":"hours","interval":2}"#, .hours, 2),
+            ("Каждый день в 9 утра пить воду", #"{"title":"Пить воду","hour":9,"repeatUnit":"days","interval":1}"#, .days, 1),
+            ("Каждые 3 дня в 9 утра пить воду", #"{"title":"Пить воду","hour":9,"repeatUnit":"days","interval":3}"#, .days, 3),
+            ("Каждую неделю в 9 утра пить воду", #"{"title":"Пить воду","hour":9,"repeatUnit":"weeks","interval":1}"#, .weeks, 1),
+            ("Каждый месяц оплатить счёт", #"{"title":"Оплатить счёт","repeatUnit":"months","interval":1}"#, .months, 1),
+            ("Пятого числа каждого месяца оплатить счёт", #"{"title":"Оплатить счёт","repeatUnit":"months","interval":1,"monthDay":5}"#, .months, 1)
+        ]
+        for (text, json, unit, interval) in fixtures {
+            let draft = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: text, context: context())
+            XCTAssertEqual(draft.recurrence?.unit, unit); XCTAssertEqual(draft.recurrence?.interval, interval)
+            let first = try XCTUnwrap(draft.date); let rule = try XCTUnwrap(draft.recurrence)
+            if draft.datePrecision == .time { XCTAssertTrue(first > context().now); XCTAssertTrue(draft.alarmEnabled) }
+            else { XCTAssertFalse(draft.alarmEnabled) }
+            XCTAssertTrue(try rule.next(after: first, anchor: first) > first)
+        }
+        let selected = #"{"title":"Зарядка","hour":8,"repeatUnit":"weekdays","weekdays":[2,5]}"#
+        let multiple = try await LocalLLMInterpreter { _, _, _ in selected }.interpret(text: "Каждый понедельник и четверг в 8 утра зарядка", context: context())
+        XCTAssertEqual(multiple.date, ISO8601DateFormatter().date(from: "2026-12-03T05:00:00Z"))
+        let tuesday = #"{"title":"Поливать цветы","hour":14,"repeatUnit":"weekdays","weekdays":[3]}"#
+        let afterClock = try await LocalLLMInterpreter { _, _, _ in tuesday }.interpret(text: "Каждый вторник в 14:00 поливать цветы", context: context(now:"2026-12-01T12:00:00Z"))
+        XCTAssertEqual(afterClock.date, ISO8601DateFormatter().date(from:"2026-12-08T11:00:00Z"))
+    }
+
+    func testNormalizationDoesNotInventTimeOrDisablePreferences() async throws {
+        for (text,json) in [
+            ("Купить хлеб", #"{"title":"Купить хлеб","temporal":"day","hour":10}"#),
+            ("Завтра в 10 утра купить хлеб", #"{"title":"Купить хлеб","dayOffset":1,"hour":10,"alarm":false}"#),
+            ("Завтра купить хлеб", #"{"title":"Купить хлеб","dayOffset":1,"calendar":false}"#),
+            ("Каждый понедельник в 8 утра зарядка", #"{"title":"Зарядка","hour":8,"weekdays":[1]}"#),
+            ("Завтра купить хлеб, но без будильника", #"{"title":"Купить хлеб","dayOffset":1,"alarm":true}"#)
+        ] {
+            do { _ = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text:text,context:context()); XCTFail("Unsafe normalization accepted") } catch { }
+        }
+        let off = #"{"title":"Купить хлеб","dayOffset":1,"hour":10,"alarm":false,"calendar":false}"#
+        let explicit = try await LocalLLMInterpreter { _,_,_ in off }.interpret(text:"Завтра в 10 утра купить хлеб без будильника и без календаря", context:context())
+        XCTAssertFalse(explicit.alarmEnabled); XCTAssertEqual(explicit.calendarEnabled,false)
+        for text in ["Напомни мне завтра купить молока в 10 утра", "Завтра в 10 утра напомни мне купить молока", "Напомни купить молока завтра в 10 утра"] {
+            let json = try reply(["title":text,"temporal":"time","dayOffset":1,"hour":10])
+            let draft = try await LocalLLMInterpreter { _,_,_ in json }.interpret(text:text,context:context())
+            XCTAssertEqual(draft.title,"Купить молока")
+        }
+    }
+
+    func testNoInventedClockOrRepeatAndReanalysisAfterCorrection() async throws {
+        for json in [
+            #"{"title":"Купить молока","dayOffset":1,"hour":0,"repeatUnit":"months","interval":1,"monthDay":3}"#,
+            #"{"title":"Купить молока","month":12,"day":3,"hour":0}"#
+        ] {
+            do { _ = try await LocalLLMInterpreter { _,_,_ in json }.interpret(text:"3 декабря купить молока",context:context()); XCTFail("Invented midnight/recurrence accepted") } catch { }
+        }
+        // A date-only parser result does not prove that an unfamiliar clock expression is absent.
+        let noonJSON = #"{"title":"Купить молока","month":12,"day":3,"hour":12}"#
+        let noon = try await LocalLLMInterpreter { _,_,_ in noonJSON }.interpret(text:"3 декабря купить молока в полдень",context:context())
+        XCTAssertEqual(noon.date, ISO8601DateFormatter().date(from:"2026-12-03T09:00:00Z"))
+        let capture = DiagnosticCapture()
+        let interpreter = LocalLLMInterpreter(run:{_, user, _ in
+            if user.contains("непонятно") { return LLMGeneration(text:#"{"title":"?","issues":["ambiguous"]}"#) }
+            return LLMGeneration(text:#"{"title":"Купить хлеб","dayOffset":1,"hour":10}"#)
+        },publish:{await capture.record($0)})
+        do { _ = try await interpreter.interpret(text:"непонятно",context:context()); XCTFail("Ambiguity accepted") } catch { }
+        let failed = await capture.last
+        let corrected = try await interpreter.interpret(text:"Напомни завтра в 10 утра купить хлеб",context:context())
+        let success = await capture.last
+        XCTAssertTrue(failed?.id != success?.id); XCTAssertEqual(success?.status,.success)
+        XCTAssertEqual(corrected.title,"Купить хлеб"); XCTAssertTrue(corrected.alarmEnabled)
+        XCTAssertFalse(try LocalLLMInterpreter.grammar(for:"Сходить в магазин").contains("\\\"alarm\\\":"))
+        XCTAssertTrue(try LocalLLMInterpreter.grammar(for:"Завтра без будильника").contains("\\\"alarm\\\":"))
+    }
+
+    func testInputBudgetAndDiagnosticAttemptLifecycle() async throws {
+        XCTAssertNoThrow(try LLMTokenBudget.validateInputCount(1536))
+        XCTAssertThrowsError(try LLMTokenBudget.validateInputCount(1537))
+        XCTAssertThrowsError(try LLMTokenBudget.validateInputCount(0))
+        var viewed = LLMDiagnostic(); viewed.captureJSON("selected JSON"); viewed.finish(.success)
+        let snapshot = viewed
+        viewed.captureJSON("later JSON")
+        XCTAssertEqual(snapshot.json,"selected JSON"); XCTAssertTrue(snapshot.isJSONCurrent)
+        let capture = DiagnosticCapture()
+        let json = #"{"title":"Покупки"}"#
+        let interpreter = LocalLLMInterpreter(run:{_,_,_ in LLMGeneration(text:json)},publish:{await capture.record($0)})
+        _ = try await interpreter.interpret(text:"Покупки",context:context())
+        let first = await capture.last
+        XCTAssertEqual(first?.status,.success); XCTAssertTrue(first?.isJSONCurrent == true); XCTAssertTrue(first?.finishedOn != nil)
+        let failed = LocalLLMInterpreter(run:{_,_,_ in throw LLMReminderIntent.IntentError.tooLong},publish:{await capture.record($0)})
+        do { _ = try await failed.interpret(text:String(repeating:"Длинная фраза ",count:2000),context:context()); XCTFail("Long input accepted") } catch { }
+        let second = await capture.last
+        XCTAssertTrue(first?.id != second?.id); XCTAssertEqual(second?.status,.failed)
+        let history = await capture.reports
+        let startedSecond = history.first { $0.id == second?.id }
+        XCTAssertEqual(startedSecond?.status,.running); XCTAssertNil(startedSecond?.json)
+        XCTAssertEqual(second?.errorCode,"input_too_long"); XCTAssertNil(second?.json); XCTAssertFalse(second?.isJSONCurrent ?? true)
+        let cancellationContext = context()
+        let cancelled = Task { () async throws -> ReminderDraft in
+            withUnsafeCurrentTask { $0?.cancel() }
+            return try await interpreter.interpret(text:"отмена",context:cancellationContext)
+        }
+        do { _ = try await cancelled.value; XCTFail("Cancellation ignored") } catch { }
+        let last = await capture.last
+        XCTAssertEqual(last?.status,.cancelled); XCTAssertNil(last?.json)
+    }
+
+    func testDeviceJSONNormalizationAndNumbering() async throws {
+        let dayClock = #"{"title":"Купить хлеб","temporal":"day","dayOffset":1,"hour":10}"#
+        let draft = try await LocalLLMInterpreter { _, _, _ in dayClock }.interpret(text: "Напомни завтра в 10 утра купить хлеб", context: context())
+        XCTAssertEqual(draft.datePrecision, .time)
+        XCTAssertEqual(draft.date, ISO8601DateFormatter().date(from: "2026-12-02T07:00:00Z"))
+        let missingRule = #"{"title":"Поливать цветы","temporal":"time","weekday":3,"hour":14,"weekdays":[3]}"#
+        let weekly = try await LocalLLMInterpreter { _, _, _ in missingRule }.interpret(text: "Каждый вторник в 14:00 поливать цветы", context: context())
+        XCTAssertEqual(weekly.recurrence?.unit, .weekdays); XCTAssertEqual(weekly.recurrence?.interval, 1)
+        let missingInterval = #"{"title":"Поливать цветы","hour":14,"repeatUnit":"weekdays","weekdays":[3]}"#
+        let noInterval = try await LocalLLMInterpreter { _, _, _ in missingInterval }.interpret(text: "Каждый вторник в 14:00 поливать цветы", context: context())
+        XCTAssertEqual(noInterval.recurrence?.interval, 1)
+        let incorrectMonday = #"{"title":"Напомни мне надеть штаны каждый понедельник в 8 утра","temporal":"time","dayOffset":0,"hour":8,"weekdays":[1],"alarm":false}"#
+        do { _ = try await LocalLLMInterpreter { _, _, _ in incorrectMonday }.interpret(text: "Напомни мне надеть штаны каждый понедельник в 8 утра", context: context()); XCTFail("Wrong Sunday/alarm accepted") } catch { }
+        let correctMonday = #"{"title":"Напомни мне надеть штаны каждый понедельник в 8 утра","hour":8,"repeatUnit":"weekdays","weekdays":[2]}"#
+        let monday = try await LocalLLMInterpreter { _, _, _ in correctMonday }.interpret(text: "Напомни мне надеть штаны каждый понедельник в 8 утра", context: context())
+        XCTAssertEqual(monday.title, "Надеть штаны"); XCTAssertTrue(monday.alarmEnabled)
+        XCTAssertEqual(monday.date, ISO8601DateFormatter().date(from: "2026-12-07T05:00:00Z"))
+    }
+
     func testTemporalOmissionsAreNotSuccessfulPlainTasks() async throws {
         let phrases = ["Поставь будильник на 8 вечера", "Напомни мне завтра купить молока в 10 утра", "Напомни мне завтра в 10 утра купить хлеб", "Через 45 минут проверить духовку", "3 декабря купить молока", "Каждый вторник в 18:00 поливать цветы", "Завтра купить хлеб, но без будильника"]
         let json = try reply()
@@ -40,7 +163,7 @@ final class LocalLLMTests: XCTestCase {
             let parts = line.components(separatedBy: " -> ")
             return parts.count == 2 ? (parts[0], parts[1]) : nil
         }
-        XCTAssertEqual(examples.count, 7)
+        XCTAssertEqual(examples.count, 9)
         for (phrase, json) in examples {
             let draft = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: phrase, context: context())
             XCTAssertFalse(draft.title.isEmpty)
@@ -103,7 +226,8 @@ final class LocalLLMTests: XCTestCase {
             if source.contains("без будильника") { XCTAssertFalse(draft.alarmEnabled) }
         }
         let silentOptOutLoss = try reply(["temporal": "day", "dayOffset": 1])
-        do { _ = try await LocalLLMInterpreter { _, _, _ in silentOptOutLoss }.interpret(text: "Завтра купить хлеб, но без будильника", context: context()); XCTFail("Explicit false lost despite a currently disabled alarm") } catch { }
+        let suppliedOptOut = try await LocalLLMInterpreter { _, _, _ in silentOptOutLoss }.interpret(text: "Завтра купить хлеб, но без будильника", context: context())
+        XCTAssertEqual(suppliedOptOut.alarmPreference, false)
         let wrong = try reply(["temporal": "day", "dayOffset": 1, "alarm": true])
         do { _ = try await LocalLLMInterpreter { _, _, _ in wrong }.interpret(text: "Завтра купить хлеб, но без будильника", context: context()); XCTFail("Opt-out ignored") } catch { }
     }
@@ -151,7 +275,7 @@ final class LocalLLMTests: XCTestCase {
         for value in invalid {
             do { _ = try await interpret(value); XCTFail("Unsafe response accepted") } catch { }
         }
-        for json in ["not JSON", "{}", "{\"title\":\"x\"}"] {
+        for json in ["not JSON", "{}"] {
             do { _ = try await LocalLLMInterpreter { _, _, _ in json }.interpret(text: "x", context: context()); XCTFail("Missing fields accepted") } catch { }
         }
         var missing = try JSONSerialization.jsonObject(with: Data(reply().utf8)) as! [String: Any]
@@ -212,6 +336,7 @@ final class LLMEditingTests: XCTestCase {
         XCTAssertEqual(diagnostics.last?.id, recent.id)
         diagnostics.clear(); diagnostics.record(recent)
         XCTAssertNil(diagnostics.last)
+        diagnostics.record(LLMDiagnostic())
         diagnostics.memoryWarning()
         XCTAssertEqual(diagnostics.last?.errorCode, "ios_memory_warning")
         diagnostics.record(old)
@@ -256,5 +381,6 @@ private actor DelayedReply {
 
 private actor DiagnosticCapture {
     private(set) var last: LLMDiagnostic?
-    func record(_ report: LLMDiagnostic) { last = report }
+    private(set) var reports: [LLMDiagnostic] = []
+    func record(_ report: LLMDiagnostic) { last = report; reports.append(report) }
 }
