@@ -62,3 +62,25 @@
 [llama-runtime-research.md](llama-runtime-research.md) содержит закреплённые версии, SHA256, исходники qwen35 и особенности no-thinking шаблона. `bash scripts/build-llama.sh` строит dynamic XCFramework для Device+Simulator из проверенного архива с закреплённым CMake4.1.3. Metal Toolchain при необходимости устанавливается штатно через Xcode; версия связана с выбранным Xcode. В runtime используется Metal на устройстве и CPU в Simulator, без второго inference engine. IPA содержит только runtime, notices и приложение/виджет — не GGUF. Нет Python/Ollama/Cloud API.
 
 CI запускает Release Simulator/Device, unit-тесты без скачивания GGUF, проверяет framework/embed/версию0.6.0 build1, ресурсы, URL/privacy и отсутствие *.gguf в .app. По просьбе пользователя агент **не ожидает и не опрашивает пайплайн** после открытия PR. До фактического результата CI сборка не объявляется успешной. Sideloadly должен подписать app, embedded llama.framework и Widget Extension; unsigned CI не является проверкой подписи или установки на iPhone.
+
+## Patch 0.6.0.2 — interpretation diagnostics
+
+Install over 0.6.0.1; keep tasks and the already verified 579,615,840-byte model. Settings must show 0.6.0.2. Do not delete the database or re-download a ready model.
+
+1. In Settings → Offline language model → Developer diagnostics select **Deterministic (greedy)**. Return to voice capture and finish a request. No cloud parsing or automatic fallback should occur after a local-model error.
+2. Test the eight phrases below. Inspect title, day/time precision, alarm, repetition and Calendar before creating anything:
+   - «Поставь будильник на 8 вечера» — title can be «Будильник», nearest future 20:00, alarm on.
+   - «Напомни мне завтра купить молока в 10 утра» — tomorrow 10:00.
+   - «Напомни мне завтра в 10 утра купить хлеб» — tomorrow 10:00, concise title.
+   - «Сходить в магазин» — no deadline, alarm or Calendar.
+   - «Через 45 минут проверить духовку» — relative 45 minutes, alarm on.
+   - «Каждый вторник в 18:00 поливать цветы» — weekly Tuesday 18:00.
+   - «3 декабря купить молока» — December 3 of this year, all-day, no alarm; an already past day must be rejected.
+   - «Завтра купить хлеб, но без будильника» — tomorrow all-day, alarm off.
+3. For each request, return to **Developer diagnostics**. Record engine, stage, error code/reason, cold load, prefill, first-token, generation, total, JSON decode/validation, input/output token counts, sampled resident MB and termination/native status. `load=0` means reused model; unavailable metrics are never invented.
+4. Tap **Show last generated JSON** to inspect the actual output, then **Copy diagnostic report** → confirm **Copy report including JSON**. The report can contain private task text; review it before sharing. Only the latest request is retained in process memory; restart/clear removes it. Copying intentionally writes it to the system clipboard, which has its own lifecycle.
+5. Repeat the same phrases with **Temperature 0.6 (comparison)**, keeping all other settings unchanged. Collect at least three runs per mode, cold versus warm separately. This isolates sampler behavior within the new prompt/contract; comparison with 0.6.0.1 changes prompt/contract too and cannot isolate a single cause.
+6. Verify that a detected temporal omission is reported instead of creating a plain task. Retry or explicitly select manual/rule-based entry; manual parameter edits must remain intact. Check unknown repeat/invalid date/missing time errors and cancellation/backgrounding.
+7. Clear diagnostics, reopen Settings and confirm JSON disappeared. Do not expect reports after process termination or iOS jetsam; an iOS memory warning is reportable only while the process survives.
+
+These are physical acceptance steps, not completed tests. CI uses fixed model outputs; it does not download the GGUF or establish Qwen accuracy, latency, vibration or memory safety on iPhone.
