@@ -1,6 +1,6 @@
 # Nudge
 
-**0.6.0 (4)** — задачи с голосовым вводом, локальным разбором текста и необязательным настойчивым AlarmKit-сигналом. iPhone, iOS 26+, Bundle ID `com.pavlovilya.nudge`. В Settings установленная версия отображается как **0.6.0.4** из фактического Bundle.
+**0.6.0 (5)** — задачи с голосовым вводом, локальным разбором текста и необязательным настойчивым AlarmKit-сигналом. iPhone, iOS 26+, Bundle ID `com.pavlovilya.nudge`. В Settings установленная версия отображается как **0.6.0.5** из фактического Bundle.
 
 ## Создание задач
 
@@ -42,7 +42,7 @@ Runtime — один закреплённый **llama.cpp b12894** с подде
 
 GitHub Actions собирает Release Simulator/Device и unit-тесты с Widget Extension. Перед сборкой `scripts/build-llama.sh` проверяет SHA исходников и CMake, строит Device+Simulator XCFramework. Dynamic framework встроен в приложение; модель не скачивается CI. Локальный современный Xcode не требуется от пользователя.
 
-Артефакты: `Nudge-0.6.0-4-iOS-Simulator`, `Nudge-0.6.0-4-iOS-Device-Unsigned` с `Nudge-0.6.0-4-Unsigned.ipa`, `Nudge-TestResults`, `Apple-SDK-Reference`. Sideloadly должен подписать приложение, llama.framework и виджет; успешный unsigned build не доказывает установку бесплатным Apple ID. Bundle ID не менялся, установка поверх прежнего приложения тем же Apple ID/эффективным ID сохраняет данные.
+Артефакты: `Nudge-0.6.0-5-iOS-Simulator`, `Nudge-0.6.0-5-iOS-Device-Unsigned` с `Nudge-0.6.0-5-Unsigned.ipa`, `Nudge-TestResults`, `Apple-SDK-Reference`. Sideloadly должен подписать приложение, llama.framework и виджет; успешный unsigned build не доказывает установку бесплатным Apple ID. Bundle ID не менялся, установка поверх прежнего приложения тем же Apple ID/эффективным ID сохраняет данные.
 
 [Пошаговая приёмка Local LLM на iPhone 13](docs/local-llm-acceptance.md) — офлайн-режим,15 русских команд, даты/all-day, редактирование, отмена, память/скорость, Calendar и регрессии AlarmKit/Widgets. Реальное устройство этой версии ещё не проверено. PR не мёрджить без решения пользователя. По его указанию CI запускается без ожидания/polling; итоговая успешность не заявляется заранее.
 
@@ -60,3 +60,7 @@ GitHub Actions собирает Release Simulator/Device и unit-тесты с W
 Settings → Offline language model → Developer diagnostics → Attempt history: до 100 попыток за 24 часа с восстановлением после перезапуска, просмотром, копированием и экспортом JSONL. По умолчанию сохраняются только технические данные. Подробный режим требует подтверждения и разрешает запись исходных фраз/JSON; его отключение очищает сохранённые приватные поля и подготовленные экспорты. Данные не отправляются автоматически.
 
 Memory warning больше не отменяет любой разбор. Фиксируются RSS, physical footprint, доступная приложению память и фаза. Контекст освобождается только после завершения native-вызова. Автоматического retry нет: безопасный бюджет нового Metal-контекста пока не установлен. Повторный Analyze после ручных правок запрашивает подтверждение и заменяет параметры только при успехе. [Проверка 0.6.0.4](docs/local-llm-acceptance.md#patch-0604--durable-history-and-memory-pressure).
+
+### Интерпретация 0.6.0.5
+
+Промпт `derived-time-v4-zero-weekdays` запрещает нулевые заглушки и явно задаёт Foundation-нумерацию дней. Грамматика ограничивает семейства полей только при уверенно распознанном временном указании; Swift проверяет результат и отмечает безопасные коррекции в диагностике. Модель, runtime, контекст, пользовательские данные и системные сигналы не изменены. [Проверка патча](docs/local-llm-acceptance.md#patch-0605--zero-placeholders-and-spoken-weekdays).
