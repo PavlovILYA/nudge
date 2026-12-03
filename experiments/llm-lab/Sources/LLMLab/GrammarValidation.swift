@@ -64,7 +64,7 @@ func runGrammarChecks(root: URL) async throws -> GrammarCheckCounts {
     let fixtures = try decoder.decode([String: Fixture].self, from: Data(contentsOf: root.appendingPathComponent("Fixtures/flat.json")))
     try dataset.validate(fixtures: fixtures)
     guard dataset.cases.count == 51 else { throw LabError("Grammar check expects the original 51-case regression dataset") }
-    for name in ["flat", "typed", "spans"] {
+    for name in ["flat", "flat-opt", "typed", "spans"] {
         let contract = try labContract(name)
         counts.parsedByContract[name] = 0
         counts.skippedByContract[name] = 0
@@ -74,7 +74,7 @@ func runGrammarChecks(root: URL) async throws -> GrammarCheckCounts {
             let grammar: String
             do {
                 grammar = try await contract.grammar(source: source, context: context)
-            } catch let error as LLMReminderIntent.IntentError where name == "flat" {
+            } catch let error as LLMReminderIntent.IntentError where name == "flat" || name == "flat-opt" {
                 // Frozen Flat can reject source evidence before grammar creation.
                 // This is neither generated GBNF nor an engine parser pass.
                 counts.skipped += 1

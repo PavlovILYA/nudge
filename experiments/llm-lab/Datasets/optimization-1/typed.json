@@ -1,0 +1,42 @@
+{
+  "undated_shop": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Сходить в магазин\",\"schedule\":{\"type\":\"none\"}}"
+  },
+  "relative_45": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить духовку\",\"schedule\":{\"type\":\"after\",\"minutes\":45}}"
+  },
+  "tomorrow_milk_late_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить молока\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"10:00\"}}"
+  },
+  "heldout_v03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправить чертёж\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"16:25\"},\"alarm\":false,\"calendar\":false}"
+  },
+  "heldout_v06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Разбирать архив\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"thursday\",\"saturday\"],\"time\":\"19:15\"}}"
+  },
+  "heldout_v07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Передавать показания воды\",\"schedule\":{\"type\":\"monthly\",\"day\":17,\"every\":1}}"
+  },
+  "heldout_r01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Оформить страховку\",\"schedule\":{\"type\":\"once\",\"day\":\"2027-04-31\"}}"
+  },
+  "heldout_r02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Встретить курьера\",\"schedule\":{\"type\":\"once\",\"day\":\"day_after_tomorrow\",\"time\":\"24:10\"}}"
+  },
+  "heldout_r08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправлять ведомость\",\"schedule\":{\"type\":\"reject\",\"reason\":\"unsupported\"}}"
+  },
+  "dst_missing_wall_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить хлеб\",\"schedule\":{\"type\":\"once\",\"day\":\"2027-03-14\",\"time\":\"02:30\"}}"
+  }
+}

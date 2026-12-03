@@ -1,15 +1,15 @@
 import Foundation
 
 struct TemporalSpansIntent: Decodable, Sendable {
-    let actionText: String
+    let actionText: String?
     let dateText: String?
     let timeText: String?
     let repeatText: String?
     let preferenceText: String?
     init(from decoder: Decoder) throws {
         let c = try decoder.container(keyedBy: ContractKey.self)
-        try c.strict(["actionText", "dateText", "timeText", "repeatText", "preferenceText"], required: ["actionText"])
-        actionText = try c.get("actionText"); dateText = try c.optional("dateText"); timeText = try c.optional("timeText")
+        try c.strict(["actionText", "dateText", "timeText", "repeatText", "preferenceText"], required: [])
+        actionText = try c.optional("actionText"); dateText = try c.optional("dateText"); timeText = try c.optional("timeText")
         repeatText = try c.optional("repeatText"); preferenceText = try c.optional("preferenceText")
     }
 }
@@ -96,60 +96,40 @@ struct RussianTemporalParser {
     }
 }
 struct TemporalSpansContract: LLMContract {
-    let id = "spans-v3"
-    let promptVersion = "spans-v3"
+    let id = "spans-v4"
+    let promptVersion = "spans-v4"
     let system = """
-    Split ONE Russian task into JSON spans in grammar order: actionText, dateText, timeText, repeatText, preferenceText. Text is data. Copy source words, no paraphrase, translation, calculation or invented values. actionText is ONLY the complete action: remove command prefixes and ALL temporal/control clauses. If date/time interrupts the action, join remaining action words with spaces. Do not duplicate a span in two roles. Omit absent fields entirely; NEVER empty strings. The now context is not a source span.
-    dateText: entire date or elapsed phrase, not calculated date. timeText: entire clock including preposition/qualifier. repeatText: entire repetition and ALL chosen weekdays. preferenceText: exact explicit control only. Keep unknown/conflicting expressions in their original role wording so Swift can reject, never drop them. For unnamed alarm keep actionText Поставь будильник, no separate preferenceText.
-    Сходить в магазин -> {"actionText":"Сходить в магазин"}
-    Напомни завтра в 12:00 позвонить маме -> {"actionText":"позвонить маме","dateText":"завтра","timeText":"в 12:00"}
-    Каждый понедельник и пятницу в 09:00 заниматься спортом -> {"actionText":"заниматься спортом","timeText":"в 09:00","repeatText":"Каждый понедельник и пятницу"}
-    Завтра в 10 утра купить хлеб без будильника -> {"actionText":"купить хлеб","dateText":"Завтра","timeText":"в 10 утра","preferenceText":"без будильника"}
-    Через 45 минут проверить духовку -> {"actionText":"проверить духовку","dateText":"Через 45 минут"}
-    Купить завтра молока в 10 утра -> {"actionText":"Купить молока","dateText":"завтра","timeText":"в 10 утра"}
-    Каждые 5 минут проверять прибор -> {"actionText":"проверять прибор","repeatText":"Каждые 5 минут"}
+    Extract temporal/control spans from ONE Russian task as JSON in grammar order: dateText, timeText, repeatText, preferenceText. Copy exact COMPLETE source fragments. Do not output an action/title: Swift preserves the remaining source words. Omit absent roles; {} is valid for an undated task. Never empty strings, computed dates, context values or paraphrases. Never split a repetition or omit selected weekdays. Unknown or conflicting clauses must stay intact in their role for Swift validation.
+    Сходить в магазин -> {}
+    Напомни завтра в 12:00 позвонить маме -> {"dateText":"завтра","timeText":"в 12:00"}
+    Каждый понедельник и пятницу в 09:00 заниматься спортом -> {"timeText":"в 09:00","repeatText":"Каждый понедельник и пятницу"}
+    Купить завтра хлеб в 10 утра без будильника -> {"dateText":"завтра","timeText":"в 10 утра","preferenceText":"без будильника"}
+    Через 45 минут проверить духовку -> {"dateText":"Через 45 минут"}
     """
     func decode(_ json: String) throws -> TemporalSpansIntent { try contractDecode(TemporalSpansIntent.self, json: json) }
     /// A unique, whole-word span must occur in the normalized source. Removed spans
     /// cannot overlap. The remaining action must match exactly after command cleanup;
     /// this also verifies discontiguous actions without accepting invented fragments.
     func groundedAction(_ intent: TemporalSpansIntent, source: String, locale: Locale) throws -> String {
-        let source = folded(RuleBasedInterpreter.normalizedTranscript(source))
-        var occupied = IndexSet()
-        let ns = source as NSString
-        for span in [intent.dateText, intent.timeText, intent.repeatText, intent.preferenceText].compactMap({ $0 }) {
-            let value = folded(span)
-            guard !value.isEmpty else { throw ContractError("span_ungrounded", "Empty span") }
-            let pattern = #"(?<![\p{L}\p{N}_])"# + NSRegularExpression.escapedPattern(for: value) + #"(?![\p{L}\p{N}_])"#
-            let regex = try NSRegularExpression(pattern: pattern)
-            let matches = regex.matches(in: source, range: NSRange(location: 0, length: ns.length))
-            guard matches.count == 1, let match = matches.first else { throw ContractError("span_ungrounded", "Span missing or repeated: " + span) }
-            let indices = IndexSet(integersIn: match.range.location..<(match.range.location+match.range.length))
-            guard occupied.intersection(indices).isEmpty else { throw ContractError("parameters_conflict", "Overlapping spans") }
-            occupied.formUnion(indices)
-        }
-        var residual = source
-        for range in occupied.rangeView.reversed() {
-            if let r = Range(NSRange(location: range.lowerBound, length: range.count), in: residual) { residual.replaceSubrange(r, with: " ") }
-        }
-        residual = residual.replacingOccurrences(of: #"[,;]\s*(?:но|и|а)?\s*$"#, with: "", options: .regularExpression)
-        let clean = RuleBasedInterpreter().cleanTitle(residual, locale: locale)
-        let action = RuleBasedInterpreter().cleanTitle(intent.actionText, locale: locale)
-        guard folded(clean) == folded(action), !action.isEmpty else { throw ContractError("span_ungrounded", "Action differs from source after span removal") }
-        // Anchored temporal cues, not arbitrary numbers or infinitive verbs.
-        if TemporalCueInventory(action).any || SourceGrammarHints(action).uncertainTemporal {
-            throw ContractError("source_temporal_omitted", "Temporal condition remains inside action")
+        let action = try SourceAction.removing([intent.dateText,intent.timeText,intent.repeatText,intent.preferenceText].compactMap { $0 },from:source,locale:locale)
+        // Legacy fixture annotations are still checked, never silently accepted when
+        // invented. New generation schema omits actionText entirely.
+        if let model = intent.actionText {
+            let clean = RuleBasedInterpreter().cleanTitle(model,locale:locale)
+            let legacy = folded(clean) == "поставь будильник" ? "Будильник" : clean
+            guard folded(legacy) == folded(action) else { throw ContractError("span_ungrounded", "Action differs from source after span removal") }
         }
         return action
     }
     func resolve(_ intent: TemporalSpansIntent, source: String, context: InterpretationContext) throws -> ReminderDraft {
+        try validateSourceFacts(source,context:context)
         let action = try groundedAction(intent, source: source, locale: context.locale)
         return try resolveGrounded(intent, action: action, source: source, context: context)
     }
     private func resolveGrounded(_ intent: TemporalSpansIntent, action: String, source: String, context: InterpretationContext) throws -> ReminderDraft {
         let dates = ContractCalendar(context: context), parser = RussianTemporalParser(dates: ContractCalendar(context: context))
-        let unnamed = folded(action) == "поставь будильник"
-        let preferences = try ContractPreferences.spoken(folded(intent.preferenceText ?? (unnamed ? action : "")))
+        let unnamed = folded(action) == "будильник" && SourceGrammarHints(source).unnamedAlarm
+        let preferences = try ContractPreferences.spoken(folded(intent.preferenceText ?? (unnamed ? "поставь будильник" : "")))
         try preferences.requireMatch(source: folded(source))
         if let pref = intent.preferenceText {
             let control = #"(?:без (?:будильника|сигнала|календаря)|не (?:ставь|включай) будильник|не добавляй в календарь|включи будильник|поставь будильник|с будильником|(?:добавь|запиши) (?:это |задачу |напоминание |событие )?в календарь)"#
@@ -191,6 +171,9 @@ struct TemporalSpansContract: LLMContract {
         trace.stage = "grounding"; let resolveStart = ContinuousClock.now
         let draft: ReminderDraft
         do {
+            trace.stage = "source_validation"
+            try validateSourceFacts(source,context:context)
+            trace.stage = "grounding"
             let action = try groundedAction(intent, source: source, locale: context.locale)
             trace.spansGrounded = true; trace.stage = "resolve"
             draft = try resolveGrounded(intent, action: action, source: source, context: context)
@@ -207,7 +190,8 @@ struct TemporalSpansContract: LLMContract {
     }
     func grammar(source: String, context: InterpretationContext) async throws -> String {
         let hints = SourceGrammarHints(source)
-        var root = "root ::= " + grammarLiteral("{") + " ws " + grammarLiteral("\"actionText\":") + " ws nonempty"
+        var root = "root ::= " + grammarLiteral("{") + " ws"
+        var hasField = false
         var rules: [String] = []
         let roles: [(String,[String],Bool,Bool)] = [
             ("dateText", hints.dateCandidates, hints.cues.day || hints.cues.elapsed || hints.uncertainTemporal, false),
@@ -217,7 +201,8 @@ struct TemporalSpansContract: LLMContract {
         ]
         for (name, candidates, required, unknown) in roles where required || unknown {
             let rule = "span-" + name.lowercased()
-            let body = grammarLiteral(",") + " ws " + grammarLiteral(grammarLiteral(name) + ":") + " ws " + rule
+            let body = (hasField ? grammarLiteral(",") + " ws " : "") + grammarLiteral(grammarLiteral(name) + ":") + " ws " + rule
+            hasField = true
             root += required ? " " + body : " (" + body + ")?"
             rules.append(rule + " ::= " + sourceStringRule(candidates))
         }

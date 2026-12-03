@@ -56,5 +56,37 @@ func runGenerationTests(root: URL) async throws {
         catch { continue }
         throw LabError("Generation check: repeated/overlapping spans accepted")
     }
+    let boundary = SourceGrammarHints("Каждый четверг и субботу в 19:15 разбирать архив")
+    try check(boundary.timeCandidates == ["в 19:15"], "clock boundary must not consume action verbs starting with раз")
+    let compound = try SourceAction.extract(source: "Завтра в 16:25 отправить чертёж без будильника и без календаря", locale: context.locale)
+    try check(compound == "Отправить чертёж", "compound preferences excluded from source action")
+    let nativeTyped = try typed.resolve(typed.decode(#"{"schedule":{"type":"once","day":"tomorrow","time":"10:00"}}"#), source:"Купить завтра молока в 10 утра", context:context)
+    try check(nativeTyped.title == "Купить молока", "typed source action without model title")
+    let nativeSpans = try spans.resolve(spans.decode(#"{"dateText":"завтра","timeText":"в 10 утра"}"#),source:"Купить завтра молока в 10 утра",context:context)
+    try check(nativeSpans.title == "Купить молока", "spans source action without model actionText")
+    var optimizedTrace = ContractTrace()
+    let optimized = try await OptimizedFlatContract().interpret(json:#"{"title":"Заказать чертёж","dayOffset":1,"hour":16,"minute":25,"alarm":false,"calendar":false}"#,source:"Завтра в 16:25 отправить чертёж без будильника и без календаря",context:context,trace:&optimizedTrace)
+    try check(optimized.title == "Отправить чертёж", "experimental Flat corrects compound-preference evidence without changing production")
+    for (source,json) in [
+        ("Послезавтра в 17:35 забрать рукопись",#"{"schedule":{"type":"once","day":"tomorrow","time":"17:35"}}"#),
+        ("31 апреля 2027 года оформить страховку",#"{"schedule":{"type":"once","day":"today"}}"#),
+        ("Завтра в 25:00 забрать рукопись",#"{"schedule":{"type":"once","day":"tomorrow","time":"20:00"}}"#),
+        ("Каждую последнюю пятницу отправлять ведомость",#"{"schedule":{"type":"weekly","days":["friday"]}}"#),
+        ("Через 95 минут достать тесто",#"{"schedule":{"type":"after","minutes":45}}"#)
+    ] {
+        do { _ = try typed.resolve(typed.decode(json),source:source,context:context) }
+        catch { continue }
+        throw LabError("Optimization: wrong model schedule accepted: " + source)
+    }
+    let sourceCases = [
+        ("Купить 3 билета", "Купить 3 билета"),
+        ("Слушай, пожалуйста, напомни мне завтра в 18:00 забрать посылку", "Забрать посылку"),
+        ("Каждый четверг и субботу в 19:15 разбирать архив", "Разбирать архив"),
+        ("Обсудить план на 2027 год завтра в 10:00", "Обсудить план на 2027 год")
+    ]
+    for (source,expected) in sourceCases {
+        let title=try SourceAction.extract(source:source,locale:context.locale)
+        try check(title==expected,"source action preservation: " + source)
+    }
     print("PASS: source-aware generation and grounding regression checks")
 }

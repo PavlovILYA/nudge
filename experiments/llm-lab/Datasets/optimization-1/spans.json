@@ -1,0 +1,42 @@
+{
+  "undated_shop": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"Сходить в магазин\"}"
+  },
+  "relative_45": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить духовку\",\"dateText\":\"Через 45 минут\"}"
+  },
+  "tomorrow_milk_late_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить молока\",\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}"
+  },
+  "heldout_v03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"отправить чертёж\",\"dateText\":\"Завтра\",\"timeText\":\"в 16:25\",\"preferenceText\":\"без будильника и без календаря\"}"
+  },
+  "heldout_v06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"разбирать архив\",\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}"
+  },
+  "heldout_v07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"передавать показания воды\",\"repeatText\":\"17 числа каждого месяца\"}"
+  },
+  "heldout_r01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"оформить страховку\",\"dateText\":\"31 апреля 2027 года\"}"
+  },
+  "heldout_r02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"встретить курьера\",\"dateText\":\"Послезавтра\",\"timeText\":\"в 24:10\"}"
+  },
+  "heldout_r08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"отправлять ведомость\",\"timeText\":\"в 13:45\",\"repeatText\":\"Каждую последнюю пятницу\"}"
+  },
+  "dst_missing_wall_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить хлеб\",\"dateText\":\"14 марта 2027 года\",\"timeText\":\"в 02:30\"}"
+  }
+}

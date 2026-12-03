@@ -34,7 +34,7 @@ struct Options {
         do {
             let options = try Options(Array(CommandLine.arguments.dropFirst()))
             if options.command == "help" {
-                print("./lab self-test\n./lab test --mode fixture\n./lab test --mode native --suite smoke [--model PATH] [--output DIRECTORY]\n./lab test --mode native --case weekly_sunday_noon\n--contract flat|typed|spans (default flat).\n./lab compare --mode native --suite smoke\n./lab compare --saved PATH/results.jsonl (repeat per contract)\n--catalog PATH supplies an independent fixture catalog for an alternate dataset (native validates references only).\n--dataset PATH validates an alternate version-1 oracle dataset.\n./lab grammar-check --mode native (pinned engine, no GGUF)")
+                print("./lab self-test\n./lab test --mode fixture\n./lab test --mode native --suite smoke [--model PATH] [--output DIRECTORY]\n./lab test --mode native --case weekly_sunday_noon\n--contract flat|flat-opt|typed|spans (default flat).\n./lab compare --mode native --suite smoke\n./lab compare --saved PATH/results.jsonl (repeat per contract)\n--catalog PATH supplies an independent fixture catalog for an alternate dataset (native validates references only).\n--dataset PATH validates an alternate version-1 oracle dataset.\n./lab grammar-check --mode native (pinned engine, no GGUF)")
                 return
             }
             guard let rootPath = ProcessInfo.processInfo.environment["LLM_LAB_ROOT"] else { throw LabError("Run through experiments/llm-lab/lab") }
@@ -53,7 +53,7 @@ struct Options {
     static func execute(_ options: Options, root: URL) async throws -> Int32 {
         let decoder = JSONDecoder()
         let contract = try labContract(options.contract)
-        let catalog = options.fixtureCatalog.map { URL(fileURLWithPath:$0) } ?? root.appendingPathComponent("Fixtures/\(options.contract).json")
+        let catalog = options.fixtureCatalog.map { URL(fileURLWithPath:$0) } ?? root.appendingPathComponent("Fixtures/\(options.contract == "flat-opt" ? "flat" : options.contract).json")
         var fixtures = try decoder.decode([String:Fixture].self,from:Data(contentsOf:catalog))
         if let overlay = options.fixtureOverlay {
             guard options.mode == "fixture" else { throw LabError("--fixtures is only allowed in fixture mode; native never substitutes fixture JSON for generation") }
