@@ -121,7 +121,7 @@ struct Options {
                             await capture.generated()
                         } else { generated = LLMGeneration(text:fixture.json) }
                         report.metrics = generated.metrics; report.captureJSON(generated.text)
-                        trace.jsonValid = (try? JSONSerialization.jsonObject(with:Data(generated.text.utf8))) != nil
+                        trace.jsonValid = (try? JSONSerialization.jsonObject(with:Data(generated.text.utf8),options:.fragmentsAllowed)) != nil
                         draft = try await contract.interpret(json:generated.text,source:item.text,context:context,trace:&trace)
                         report.finish(.success)
                     } catch {
@@ -142,8 +142,8 @@ struct Options {
             } catch {
                 failure = (error as? LLMGenerationFailure).map { $0.code + ": " + $0.message } ?? String(describing:error)
                 code = (error as? ContractError)?.code ?? (error as? LLMReminderIntent.IntentError)?.code ?? (error as? LLMGenerationFailure)?.code
-                if error is DecodingError { code = trace.jsonValid ? "json_schema_field" : "json_invalid" }
-                runtimeFailure = error is LLMGenerationFailure || (!(error is ContractError) && !(error is DecodingError) && !(error is LLMReminderIntent.IntentError) && !(error is ReminderDraft.ValidationError) && !(error is Reminder.ValidationError) && !(error is RecurrenceRule.RuleError))
+                if let schema = schemaFailureCode(error,jsonValid:trace.jsonValid) { code = schema }
+                runtimeFailure = error is LLMGenerationFailure || (schemaFailureCode(error,jsonValid:trace.jsonValid) == nil && !(error is ContractError) && !(error is DecodingError) && !(error is LLMReminderIntent.IntentError) && !(error is ReminderDraft.ValidationError) && !(error is Reminder.ValidationError) && !(error is RecurrenceRule.RuleError))
                 if code == nil { code = runtimeFailure ? "runtime_failure" : "draft_validation_failed" }
             }
             let diagnostic = await capture.last

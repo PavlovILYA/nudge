@@ -12,8 +12,8 @@
 
 - [x] 1. Add decoder/resolver safety tests, observe missing implementation; implement independent contracts and shared calendar primitives. Check source spans, unknown/null/incompatible fields, impossible dates, DST, source omissions, literal numbers and settings conflicts.
 - [x] 2. Add contract selection, per-contract fixtures, stage diagnostics, saved-result comparison. Preserve old CLI and all Flat tests. Verify complete fixture suites and negative checks.
-- [ ] 3. Add explicit iOS SDK typecheck CI using production domain source and platform adapters; keep implementations outside shipping target. Pin control source hashes.
-- [ ] 4. Freeze contract version and execute sequential real native smoke (8 cases each), preserving raw JSON, partial results and runtime metrics. Full regression if resources permit; no tuning after measurement.
+- [x] 3. Add explicit iOS SDK typecheck CI using production domain source and platform adapters; keep implementations outside shipping target. Pin control source hashes.
+- [x] 4. Freeze contract version and execute sequential real native smoke (8 cases each), preserving raw JSON, partial results and runtime metrics. Full regression if resources permit; no tuning after measurement.
 - [ ] 5. Generate comparison and architectural report, review diff, commit/push focused feature branch, create PR, inspect Actions. Do not merge.
 
 ## Review focus
@@ -34,3 +34,8 @@
 - Concurrent CLI build regression verified: two starts both pass; exactly one compiler invocation under flock.
 - New schemas/prompts remain v1; resolver/decoder v2 is a safety correction, not native-output-driven tuning. Control source hashes/oracles/inference settings unchanged.
 - Native v2 smoke must use the final frozen source snapshot; no local compilations alongside inference.
+
+- Native v2 complete: 24/24 real calls, Flat 8 PASS, Typed 8 FALSE_REJECTION, Spans 8 FALSE_REJECTION; no runtime failure. No native full regression claimed.
+- Contract sources checked byte-identical to measured build manifests after inference. Shared model/config/context unchanged. Original JSON and manual role/correction annotations retained.
+- Offline report regenerated from saved JSONL without GGUF; decode means correctly include Flat production diagnostics. Invalid new-contract JSON initially reproduced RUNTIME_FAILURE in full CLI, now correctly yields FALSE_REJECTION/json_invalid via harness-only attribution; contract sources unchanged.
+- GitHub Actions run 47109821798 confirms exact arm64 iOS26 compilation and required fixtures; both Release app builds passed. Final HEAD pipeline still needs completion after report commit.

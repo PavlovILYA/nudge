@@ -66,3 +66,11 @@ func failureCategories(_ evaluation: Evaluation, expected: DraftSnapshot?, actua
     }
     return result.sorted()
 }
+
+/// Foundation's JSONSerialization reports Cocoa 3840 rather than DecodingError.
+/// Neither malformed syntax nor a non-object JSON root is a runtime failure.
+func schemaFailureCode(_ error: Error, jsonValid: Bool) -> String? {
+    let cocoa = error as NSError
+    guard error is DecodingError || (cocoa.domain == NSCocoaErrorDomain && cocoa.code == 3840) else { return nil }
+    return jsonValid ? "json_schema_field" : "json_invalid"
+}

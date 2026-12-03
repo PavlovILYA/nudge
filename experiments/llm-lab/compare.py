@@ -25,7 +25,12 @@ def summarize(rows):
     def metrics(key):
         return [r['diagnostic']['metrics'][key] for r in rows if r.get('mode') == 'native' and r.get('diagnostic') and r['diagnostic'].get('metrics',{}).get(key) is not None]
     def stage(key):
-        return [r['trace'][key] for r in rows if r.get('trace') and r['trace'].get(key) is not None]
+        values=[]
+        for r in rows:
+            value=(r.get('trace') or {}).get(key)
+            if r.get('trace') is None and key=='decodeMS': value=(r.get('diagnostic') or {}).get('decodeMS')
+            if value is not None: values.append(value)
+        return values
     counts = Counter(r['classification'] for r in rows)
     codes = Counter(r.get('errorCode') or (r.get('error') or '').split(':')[0] for r in rows if r.get('error'))
     differences = Counter(d.split(':')[0] for r in rows for d in r['differences'])
@@ -135,7 +140,7 @@ def compare(files, output):
     columns=[c for c in CONTRACTS if c in summary]
     md='# Nudge contract comparison\n\nMode: '+payload['mode']+'\n\n'+payload['conditions']+'\n\n'
     md+='| Metric | '+' | '.join(columns)+' |\n|---|'+'---:|'*len(columns)+'\n'
-    keys=CLASSES+['jsonSyntaxRate','schemaRate','meanLatencyMS','medianLatencyMS','p95LatencyMS','meanEndToEndMS','meanLoadMS','meanPrefillMS','meanGenerationMS','meanFirstTokenMS','meanSystemTokens','meanInputTokens','meanOutputTokens','meanResidentMB','meanSwiftMS','meanDecodeMS','meanResolveMS','meanValidationMS','normalizations','groundedButUnsupported','groundedButUnsupportedRate']
+    keys=['attempts']+CLASSES+['jsonSyntaxRate','schemaRate','meanLatencyMS','medianLatencyMS','p95LatencyMS','meanEndToEndMS','meanLoadMS','meanPrefillMS','meanGenerationMS','meanFirstTokenMS','meanSystemTokens','meanInputTokens','meanOutputTokens','meanResidentMB','meanSwiftMS','meanDecodeMS','meanResolveMS','meanValidationMS','normalizations','groundedButUnsupported','groundedButUnsupportedRate']
     def fmt(v): return 'unavailable' if v is None else f'{v:.3f}' if isinstance(v,float) else str(v)
     for key in keys: md+='| '+key+' | '+' | '.join(fmt(summary[c][key]) for c in columns)+' |\n'
     md+='\n'+'\n'.join('- '+v for v in payload['limitations'])+'\n\n## Divergent cases\n'

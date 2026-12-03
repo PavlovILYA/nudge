@@ -1,0 +1,87 @@
+{
+  "method": "Manual review of all 24 original native outputs against unchanged source/oracle; annotations do not alter any oracle or raw JSON. Causal counts are scoped to observed exact-field deviations.",
+  "flat": {
+    "rawTitleDeviationsCorrected": 2,
+    "correctedCaseIDs": [
+      "weekly_multiple",
+      "tomorrow_alarm_off"
+    ],
+    "preInferenceTranscriptRepairs": 1,
+    "observedSwiftSpoiledFullyCorrectRaw": 0,
+    "fullyCorrectRawEligible": 6
+  },
+  "typed": {
+    "rawModelErrorsRepairedIntoCorrectDraft": 0,
+    "observedSwiftSpoiledFullyCorrectRaw": 0,
+    "fullyCorrectRawEligible": 0,
+    "allEightScheduleTypes": "none",
+    "unspokenAlarmFalseCases": 7
+  },
+  "spans": {
+    "completeRoleAnnotationsCorrect": 0,
+    "correctlyLabeledButParserUnsupported": 0,
+    "correctlyLabeledButParserUnsupportedPerAllRequests": 0.0,
+    "conditionalParserUnsupportedRate": null,
+    "observedSwiftSpoiledFullyCorrectRaw": 0,
+    "fullyCorrectRawEligible": 0,
+    "cases": [
+      {
+        "testID": "undated_shop",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      },
+      {
+        "testID": "tomorrow_milk_late_clock",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      },
+      {
+        "testID": "speech_spaced_noon",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      },
+      {
+        "testID": "weekly_sunday_noon",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      },
+      {
+        "testID": "weekly_multiple",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      },
+      {
+        "testID": "tomorrow_alarm_off",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      },
+      {
+        "testID": "relative_45",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      },
+      {
+        "testID": "every_five_minutes",
+        "completeRoleAnnotationCorrect": false,
+        "reason": "Invented/empty spans or full command retained in a temporal/action role; see original JSON.",
+        "parserReached": false
+      }
+    ]
+  },
+  "fixtureSpansCoverage": {
+    "correctlyLabeledButUnsupported": 2,
+    "requests": 51,
+    "rate": 0.0392156862745098,
+    "caseIDs": [
+      "unsupported_ordinal_weekday",
+      "two_clock_ambiguity"
+    ]
+  }
+}

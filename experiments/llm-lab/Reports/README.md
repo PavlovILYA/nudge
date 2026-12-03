@@ -7,3 +7,5 @@ The small checked-in baseline summary describes synthetic development runs and k
 [Baseline 2026-12-03](baseline-2026-12-03.md) includes actual synthetic native generations, final fields, counts and limitations.
 
 [Calendar action fix](calendar-action-fix-2026-12-03.md): the unchanged standard 51-case fixture suite now passes (41 PASS / 10 SAFE_REJECTION) and blocks CI on any future failure. The original baseline above is preserved as historical evidence. Reported bad model JSON still produces five FALSE_REJECTION outcomes and is checked separately by self-tests.
+
+[Three-contract comparison v2](contract-comparison-v2.md): 51-case fixtures for all three formats and 24 actual Qwen smoke generations; complete raw responses, metrics, errors and explicitly superseded v1 evidence are checked in. Full native regression was not run.

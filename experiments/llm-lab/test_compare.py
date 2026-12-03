@@ -55,6 +55,8 @@ class SavedComparisonTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'provenance'): self.run_compare()
     def test_flat_decode_failure_is_schema_failure_even_for_recurrence_code(self):
         file=self.files[0]; row=json.loads(file.read_text()); row['diagnostic']={'stage':'jsonDecoding','status':'failed','decodeMS':0.1,'metrics':{}}; row['errorCode']='recurrence_unsupported'; file.write_text(json.dumps(row)+'\n')
-        self.assertEqual(self.run_compare()['summary']['flat-0.6.0.6']['schemaRate'],0)
+        summary=self.run_compare()['summary']['flat-0.6.0.6']
+        self.assertEqual(summary['schemaRate'],0)
+        self.assertEqual(summary['meanDecodeMS'],0.1)
 
 if __name__=='__main__': unittest.main()

@@ -114,3 +114,15 @@ func runOmissionReviewTests(root: URL) async throws {
     guard valid.date != nil else { throw LabError("Written clock lost") }
     print("PASS: review temporal omission regressions")
 }
+
+func runJSONClassificationTests() throws {
+    for (json, valid) in [("{", false), ("\"hello\"", true), ("[]", true)] {
+        do { _ = try TypedScheduleContract().decode(json) }
+        catch {
+            let code = schemaFailureCode(error, jsonValid: valid)
+            guard code == (valid ? "json_schema_field" : "json_invalid") else { throw LabError("JSON decoder failure incorrectly attributed to runtime: " + String(describing:code)) }
+            continue
+        }
+        throw LabError("Invalid root decoded")
+    }
+}

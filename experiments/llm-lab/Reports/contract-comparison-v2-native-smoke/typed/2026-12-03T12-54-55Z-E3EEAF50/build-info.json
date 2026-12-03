@@ -1,0 +1,30 @@
+{
+  "mode": "native",
+  "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+  "architecture": "x86_64",
+  "sources": {
+    "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+    "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+    "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+    "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+    "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+    "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+    "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+    "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+    "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+    "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "e417c4a287e4ceb5d93ac8da5582611cd62c6ea28b3277098cbc875e50d77252",
+    "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "7d45cfb22a431368d5e8b8a793c45ed5c3a6285c79b9d807020ca71e57147354",
+    "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "897db290acb0c659d5b399ad4fc16013be87bb3a2fa8e919ef5cf59de91a05f5",
+    "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+    "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+    "experiments/llm-lab/Sources/LLMLab/Main.swift": "0e372d2daba51d2a538d8705afd5be64cc1830446fb441865c3b407f5e03f8b6",
+    "experiments/llm-lab/Sources/LLMLab/Report.swift": "27d345ec2d6a4536518b4a5dcb0bf6a49c5958cd7fc492d735144afb4a39195a",
+    "experiments/llm-lab/Tests/ContractTests.swift": "8b299ff1ce63d5c31e9cc2de4b81a5641297cfa39516678ffd176b37c73971d0",
+    "experiments/llm-lab/Tests/SelfTests.swift": "90b2baf92e7cf6ee76f645e1f7ed44efe90fcda741ca788ff8b60dd3edc08876",
+    "experiments/llm-lab/build.py": "8375d4a5732296462cecff12d468f779845e568b0863b9db6cb5689001de6c2f",
+    "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+    "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+  },
+  "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+  "framework": "/Users/pavlov/Projects/nudge/build/llm-lab/vendor/build-apple/llama.xcframework/macos-arm64_x86_64"
+}
