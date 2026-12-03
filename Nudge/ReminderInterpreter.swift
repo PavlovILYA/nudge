@@ -17,10 +17,20 @@ struct ReminderDraft: Sendable, Equatable {
     var warnings: [Warning]
     var alarmEnabled: Bool
     var recurrence: RecurrenceRule?
+    private var precisionOverride: TaskDatePrecision?
+    var datePrecision: TaskDatePrecision {
+        get { date == nil ? .none : (precisionOverride ?? .time) }
+        set { precisionOverride = newValue }
+    }
+    var calendarEnabled: Bool?
+    var alarmPreference: Bool?
+    var calendarPreference: Bool?
+    var dateTimeZoneID: String?
 
-    init(sourceText: String, title: String, date: Date?, warnings: [Warning], alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil) {
+    init(sourceText: String, title: String, date: Date?, warnings: [Warning], alarmEnabled: Bool? = nil, recurrence: RecurrenceRule? = nil, datePrecision: TaskDatePrecision? = nil, calendarEnabled: Bool? = nil, dateTimeZoneID: String? = nil, alarmPreference: Bool? = nil, calendarPreference: Bool? = nil) {
         self.sourceText = sourceText; self.title = title; self.date = date; self.warnings = warnings
-        self.alarmEnabled = alarmEnabled ?? (date != nil); self.recurrence = recurrence
+        self.alarmEnabled = alarmEnabled ?? (date != nil && datePrecision != .day); self.recurrence = recurrence
+        self.precisionOverride = datePrecision; self.calendarEnabled = calendarEnabled; self.dateTimeZoneID = dateTimeZoneID; self.alarmPreference = alarmPreference; self.calendarPreference = calendarPreference
     }
 
     enum Warning: String, Sendable {
@@ -35,6 +45,10 @@ struct ReminderDraft: Sendable, Equatable {
     func validated(now: Date, alarmEnabled: Bool? = nil) throws -> (title: String, date: Date?) {
         let title = title.trimmingCharacters(in: .whitespacesAndNewlines)
         guard !title.isEmpty else { throw ValidationError.title }
+        if precisionOverride != nil {
+            try TaskDateRules.validate(date: date, precision: datePrecision, alarmEnabled: alarmEnabled ?? self.alarmEnabled, now: now, timeZone: dateTimeZoneID.flatMap(TimeZone.init(identifier:)) ?? .current)
+            if datePrecision == .day && recurrence?.isElapsedInterval == true { throw ValidationError.date }
+        }
         if alarmEnabled ?? self.alarmEnabled {
             guard let date, date.timeIntervalSince1970.isFinite, date > now else { throw ValidationError.date }
         } else if let date, !date.timeIntervalSince1970.isFinite { throw ValidationError.date }
@@ -67,9 +81,28 @@ struct RuleBasedInterpreter: ReminderInterpreter {
                 .sorted { $0.count > $1.count }.joined(separator: "|") + ")"
     }
 
+    /// Repair only valid clock notation after a time preposition or as the entire input.
+    /// Numbers inside identifiers, invalid clocks and additional digits are left untouched.
+    static func normalizedTranscript(_ text: String) -> String {
+        let pattern = #"(?<![\p{L}\p{N}_:/.-])((?:в|на)[ \t]+|^)([0-9]{1,2})[ \t]*:[ \t]*([0-9])[ \t]*([0-9])(?![\p{L}\p{N}_:/.-]|[ \t]+[0-9])"#
+        let regex = try! NSRegularExpression(pattern: pattern, options: .caseInsensitive)
+        var result = text
+        for match in regex.matches(in: text, range: NSRange(text.startIndex..., in:text)).reversed() {
+            guard let whole = Range(match.range, in:result), let original = Range(match.range, in:text),
+                  let prefix = Range(match.range(at:1), in:text), let hours = Range(match.range(at:2), in:text),
+                  let tens = Range(match.range(at:3), in:text), let units = Range(match.range(at:4), in:text),
+                  let hour = Int(text[hours]), hour <= 23,
+                  let minute = Int(String(text[tens]) + text[units]), minute <= 59 else { continue }
+            // Without a preposition, accept only an isolated clock, never a numbered label.
+            if text[prefix].isEmpty && !text[original.upperBound...].trimmingCharacters(in:.whitespacesAndNewlines).isEmpty { continue }
+            result.replaceSubrange(whole, with:String(text[prefix]) + String(text[hours]) + ":" + String(text[tens]) + String(text[units]))
+        }
+        return result
+    }
+
     func interpret(text: String, context: InterpretationContext) async throws -> ReminderDraft {
         let source = text.trimmingCharacters(in: .whitespacesAndNewlines)
-        let phrase = replace(#"\s+"#, in: source, with: " ")
+        let phrase = replace(#"\s+"#, in: Self.normalizedTranscript(source), with: " ")
         var warnings: [ReminderDraft.Warning] = []
         var calendar = context.calendar
         calendar.timeZone = context.timeZone
@@ -89,6 +122,7 @@ struct RuleBasedInterpreter: ReminderInterpreter {
         let times = matches(timePattern, phrase)
         let dateCount = relatives.count + days.count + weekdaysFound.count + absolutes.count
         var date: Date?
+        var precision: TaskDatePrecision = .none
         if dateCount > 1 || times.count > 1 || (!relatives.isEmpty && !times.isEmpty) {
             warnings.append(.ambiguous)
         } else if let relative = relatives.first {
@@ -98,9 +132,9 @@ struct RuleBasedInterpreter: ReminderInterpreter {
                 date = context.now.addingTimeInterval(Double(amount) * (unit.lowercased().hasPrefix("час") ? 3600 : 60))
             } else { warnings.append(.invalidDate) }
         } else {
-            if dateCount == 0 { warnings.append(.missingDate) }
+            if dateCount == 0 && times.isEmpty { warnings.append(.missingDate) }
             if times.isEmpty { warnings.append(.missingTime) }
-            if let time = times.first, dateCount == 1 {
+            if let time = times.first, dateCount <= 1 {
                 let hourText = capture(time, 1, phrase) ?? capture(time, 3, phrase) ?? ""
                 var hour = number(hourText)
                 let minute = Int(capture(time, 2, phrase) ?? capture(time, 4, phrase) ?? "0") ?? -1
@@ -118,7 +152,7 @@ struct RuleBasedInterpreter: ReminderInterpreter {
                 if let hour, (0...23).contains(hour), (0...59).contains(minute) {
                     var day = calendar.startOfDay(for: context.now)
                     var rollWeek = false
-                    var rollYear = false
+                    let rollDay = dateCount == 0
                     if let match = days.first {
                         let name = capture(match, 1, phrase)?.lowercased()
                         let offset = name == "послезавтра" ? 2 : (name == "завтра" ? 1 : 0)
@@ -132,23 +166,39 @@ struct RuleBasedInterpreter: ReminderInterpreter {
                         let d = Int(capture(match, 1, phrase) ?? "") ?? 0
                         let month = months.firstIndex(of: capture(match, 2, phrase)?.lowercased() ?? "").map { $0 + 1 } ?? 0
                         let year = Int(capture(match, 3, phrase) ?? "") ?? calendar.component(.year, from: day)
-                        rollYear = capture(match, 3, phrase) == nil
                         if let proposed = calendar.date(from: DateComponents(year: year, month: month, day: d)),
                            calendar.component(.month, from: proposed) == month, calendar.component(.day, from: proposed) == d {
                             day = proposed
                         } else { warnings.append(.invalidDate) }
                     }
                     if !warnings.contains(.invalidDate) {
-                        date = wallTime(on: day, hour: hour, minute: minute, calendar: calendar)
+                        date = TaskDateRules.wallTime(on: day, hour: hour, minute: minute, calendar: calendar)
                         if date == nil { warnings.append(.invalidDate) }
-                        if let candidate = date, candidate <= context.now, rollWeek || rollYear {
-                            day = calendar.date(byAdding: rollWeek ? .day : .year, value: rollWeek ? 7 : 1, to: day) ?? day
-                            date = wallTime(on: day, hour: hour, minute: minute, calendar: calendar)
+                        if let candidate = date, candidate <= context.now, rollWeek || rollDay {
+                            day = calendar.date(byAdding: .day, value: rollWeek ? 7 : 1, to: day) ?? day
+                            date = TaskDateRules.wallTime(on: day, hour: hour, minute: minute, calendar: calendar)
                         }
                     }
                 } else if !warnings.contains(.ambiguous) { warnings.append(.invalidDate) }
             }
         }
+        if times.isEmpty, !matches(#"\d+:"#, phrase).isEmpty { warnings.append(.invalidDate) }
+        if times.isEmpty, relatives.isEmpty, dateCount == 1 {
+            var base = calendar.startOfDay(for: context.now)
+            if let match = days.first {
+                let name = capture(match, 1, phrase)?.lowercased()
+                base = calendar.date(byAdding: .day, value: name == "послезавтра" ? 2 : name == "завтра" ? 1 : 0, to: base) ?? base
+            } else if let match = weekdaysFound.first, let name = capture(match, 1, phrase)?.lowercased(), let i = weekdays.firstIndex(of: name) {
+                base = calendar.date(byAdding: .day, value: (i + 1 - calendar.component(.weekday, from: base) + 7) % 7, to: base) ?? base
+            } else if let match = absolutes.first {
+                let d = Int(capture(match, 1, phrase) ?? "") ?? 0
+                let m = months.firstIndex(of: capture(match, 2, phrase)?.lowercased() ?? "").map { $0 + 1 } ?? 0
+                let y = Int(capture(match, 3, phrase) ?? "") ?? calendar.component(.year, from: base)
+                if let proposed = calendar.date(from: DateComponents(year: y, month: m, day: d)), calendar.component(.day, from: proposed) == d, calendar.component(.month, from: proposed) == m { base = proposed }
+                else { warnings.append(.invalidDate) }
+            }
+            if !warnings.contains(.invalidDate) { date = base; precision = .day; warnings.removeAll { $0 == .missingTime } }
+        } else if date != nil { precision = .time }
         var title = phrase
         for pattern in [relativePattern, absolutePattern, weekdayPattern, dayPattern, timePattern] {
             title = replace(pattern, in: title, with: " ")
@@ -159,17 +209,26 @@ struct RuleBasedInterpreter: ReminderInterpreter {
         }
         title = cleanTitle(title, locale: context.locale)
         if title.isEmpty { title = source; warnings.append(.missingTitle) }
-        if let date, date <= context.now { warnings.append(.pastDate) }
-        return ReminderDraft(sourceText: source, title: title, date: date, warnings: Array(Set(warnings)).sorted { $0.rawValue < $1.rawValue })
+        if date == nil { precision = .none }
+        if let date, precision == .day ? date < calendar.startOfDay(for: context.now) : date <= context.now { warnings.append(.pastDate) }
+        let alarmOverride: Bool? = matches(#"без\s+(?:будильника|сигнала)|не\s+(?:ставь|включай)\s+будильник"#, phrase).isEmpty ? nil : false
+        let calendarOverride: Bool? = matches(#"без\s+календаря|не\s+добавляй\s+в\s+календарь"#, phrase).isEmpty ? nil : false
+        let preferences = TaskDateRules.defaults(date: date, precision: precision, alarm: alarmOverride, calendar: calendarOverride, calendarAvailable: context.calendarEnabled && context.calendarID != nil)
+        return ReminderDraft(sourceText: source, title: title, date: date, warnings: Array(Set(warnings)).sorted { $0.rawValue < $1.rawValue }, alarmEnabled: preferences.alarm, datePrecision: precision, calendarEnabled: preferences.calendar, dateTimeZoneID: context.timeZone.identifier, alarmPreference: alarmOverride, calendarPreference: calendarOverride)
     }
 
-    private func wallTime(on day: Date, hour: Int, minute: Int, calendar: Calendar) -> Date? {
-        let first = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day, matchingPolicy: .strict, repeatedTimePolicy: .first)
-        let last = calendar.date(bySettingHour: hour, minute: minute, second: 0, of: day, matchingPolicy: .strict, repeatedTimePolicy: .last)
-        guard let first, first == last, calendar.isDate(first, inSameDayAs: day),
-              calendar.component(.hour, from: first) == hour, calendar.component(.minute, from: first) == minute else { return nil }
-        return first
+    func containsNamedCalendarDate(_ text: String) -> Bool {
+        let names = months.joined(separator: "|")
+        return text.range(of: #"\b[0-9]{1,2}\s+(?:"# + names + #")\b"#, options: [.regularExpression, .caseInsensitive]) != nil
     }
+
+    /// Conservative exclusion guard, not a second schedule parser. Unknown/mixed language stays unconstrained.
+    func containsTemporalCue(_ text: String) -> Bool {
+        let known = (Array(numbers.keys) + months + weekdays).map(NSRegularExpression.escapedPattern(for:)).joined(separator: "|")
+        let modifiers = #"сегодня|завтра|послезавтра|сейчас|потом|позже|попозже|скоро|когда|если|или|пока|к|до|после|перед|на|через|утр\p{L}*|вечер\p{L}*|ноч\p{L}*|полноч\p{L}*|полден\p{L}*|полдень|минут\p{L}*|час\p{L}*|недел\p{L}*|месяц\p{L}*|год\p{L}*|день|дня|дней|днём|днем|будущ\p{L}*|кажд\p{L}*|еж\p{L}*|срок\p{L}*|дата|время|таймер|раз|дважды|трижды|зим\p{L}*|летом|осен\p{L}*|весной|рождеств\p{L}*|пасх\p{L}*"#
+        return !matches(#"[\dA-Za-z]|\b(?:"# + known + "|" + modifiers + #")\b"#, text).isEmpty
+    }
+
     private func number(_ text: String) -> Int? {
         let text = text.lowercased().replacingOccurrences(of: "ё", with: "е")
         if let n = Int(text) { return n }
@@ -177,7 +236,7 @@ struct RuleBasedInterpreter: ReminderInterpreter {
         guard !parts.isEmpty, parts.allSatisfy({ numbers[$0] != nil }) else { return nil }
         return parts.reduce(0) { $0 + (numbers[$1] ?? 0) }
     }
-    private func cleanTitle(_ text: String, locale: Locale) -> String {
+    func cleanTitle(_ text: String, locale: Locale) -> String {
         var value = replace(#"\s+"#, in: text, with: " ").trimmingCharacters(in: .whitespacesAndNewlines.union(.punctuationCharacters))
         let intro = #"^(?:слушай|пожалуйста|напомни(?:\s+мне)?|поставь\s+напоминание(?:\s+на)?|нужно|надо|не\s+забудь)\b[,\s:]*"#
         while true {

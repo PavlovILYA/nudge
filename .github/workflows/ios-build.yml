@@ -14,7 +14,7 @@ jobs:
   build:
     name: ${{ matrix.name }}
     runs-on: xcode-27
-    timeout-minutes: 30
+    timeout-minutes: 60
     strategy:
       fail-fast: false
       matrix:
@@ -59,6 +59,36 @@ jobs:
           xcrun swift --version
           xcodebuild -showsdks
 
+      - name: LLM Lab harness checks and fixture smoke (no model/runtime download)
+        if: matrix.artifact == 'iOS-Simulator'
+        run: |
+          experiments/llm-lab/lab self-test
+          experiments/llm-lab/lab test --mode fixture --suite smoke
+
+      - name: LLM Lab full fixture regression (required)
+        id: llm_lab_quality
+        if: matrix.artifact == 'iOS-Simulator'
+        run: experiments/llm-lab/lab test --mode fixture
+
+      - name: Explain LLM Lab quality result
+        if: always() && matrix.artifact == 'iOS-Simulator'
+        env:
+          QUALITY_OUTCOME: ${{ steps.llm_lab_quality.outcome }}
+        run: |
+          echo "LLM Lab full fixture quality outcome: $QUALITY_OUTCOME (required; inspect LLM-Lab-Fixtures artifact for field differences)." >> "$GITHUB_STEP_SUMMARY"
+          if [[ "$QUALITY_OUTCOME" != success ]]; then
+            echo "::error::Required LLM Lab full fixture regression did not pass; inspect all classifications in LLM-Lab-Fixtures."
+          fi
+
+      - name: Upload LLM Lab fixture reports
+        if: always() && matrix.artifact == 'iOS-Simulator'
+        uses: actions/upload-artifact@v7
+        with:
+          name: LLM-Lab-Fixtures
+          path: experiments/llm-lab/Reports/runs/
+          if-no-files-found: warn
+          retention-days: 14
+
       - name: Inspect Apple SDK declarations
         if: matrix.artifact == 'iOS-Simulator'
         run: |
@@ -80,6 +110,17 @@ jobs:
           name: Apple-SDK-Reference
           path: sdk-reference
           retention-days: 14
+
+      - name: Cache pinned llama.cpp device and simulator runtime
+        uses: actions/cache@v4
+        with:
+          path: |
+            build/llama
+            build/tools
+          key: llama-ba16f3f8c9ba-device-simulator-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('scripts/build-llama.sh') }}
+
+      - name: Build checksum-pinned native inference runtime
+        run: bash scripts/build-llama.sh
 
       - name: Build Release application
         env:
@@ -111,10 +152,12 @@ jobs:
           with (app / "Info.plist").open("rb") as source:
               info = plistlib.load(source)
           assert info["CFBundleIdentifier"] == "com.pavlovilya.nudge"
-          assert info["CFBundleShortVersionString"] == "0.5.0"
+          assert info["CFBundleShortVersionString"] == "0.6.0"
           expected_builds = set(re.findall(r"CURRENT_PROJECT_VERSION = (\d+);", pathlib.Path("Nudge.xcodeproj/project.pbxproj").read_text()))
           assert expected_builds == {info["CFBundleVersion"]}
           assert info["MinimumOSVersion"] == "26.0"
+          assert (app / "Frameworks/llama.framework/llama").is_file()
+          assert not list(app.rglob("*.gguf")), "Model weights must not be in the app"
           icon = info["CFBundleIcons"]["CFBundlePrimaryIcon"]
           assert icon["CFBundleIconName"] == "AppIcon"
           assert icon["CFBundleIconFiles"]

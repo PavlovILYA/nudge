@@ -1,0 +1,13 @@
+{
+  "schemaVersion": 1,
+  "caseIDs": [
+    "undated_shop",
+    "tomorrow_milk_late_clock",
+    "speech_spaced_noon",
+    "weekly_sunday_noon",
+    "weekly_multiple",
+    "tomorrow_alarm_off",
+    "relative_45",
+    "every_five_minutes"
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "commit": "ba16f3f8c9ba560657c211d507039c3856d38d05",
+  "release": "b12894",
+  "archiveURL": "https://github.com/ggml-org/llama.cpp/releases/download/b12894/llama-b12894-xcframework.zip",
+  "archiveSHA256": "376ab58d60eb5aeaedf0903bde28f310f0ce8b09de04443c831b2a6ddcd830c1",
+  "macBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+  "modelFile": "Qwen_Qwen3.5-0.8B-Q4_K_M.gguf",
+  "modelRevision": "f36b1ea49a332ede8fe5f389bbf5b3575ef71f48",
+  "modelSHA256": "fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526",
+  "modelURL": "https://huggingface.co/bartowski/Qwen_Qwen3.5-0.8B-GGUF/resolve/f36b1ea49a332ede8fe5f389bbf5b3575ef71f48/Qwen_Qwen3.5-0.8B-Q4_K_M.gguf"
+}

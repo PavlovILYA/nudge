@@ -1,0 +1,22 @@
+{
+  "weekly_sunday_noon": {
+    "provenance": "reported iPhone 0.6.0.5 missing clock",
+    "json": "{\"title\":\"Позвонить маме\",\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[1]}"
+  },
+  "weekly_multiple": {
+    "provenance": "reported iPhone 0.6.0.5 missing clock and wrong title/monthDay",
+    "json": "{\"title\":\"Заносить спорт\",\"weekdays\":[2,6],\"monthDay\":1,\"issues\":[]}"
+  },
+  "speech_spaced_noon": {
+    "provenance": "reported iPhone mixed absolute/relative",
+    "json": "{\"title\":\"Позвонить Кире\",\"dayOffset\":1,\"hour\":12,\"relativeMinutes\":12,\"issues\":[]}"
+  },
+  "tomorrow_alarm_off": {
+    "provenance": "reported missing clock with opt-out",
+    "json": "{\"title\":\"Купить хлеб\",\"dayOffset\":1,\"alarm\":false}"
+  },
+  "undated_call": {
+    "provenance": "synthetic malformed JSON robustness probe",
+    "json": "{\"title\":"
+  }
+}

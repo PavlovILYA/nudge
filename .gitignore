@@ -24,3 +24,13 @@ xcuserdata/
 # Generated archives
 *.xcarchive
 *.ipa
+
+# Model weights are installed only inside the iOS app sandbox
+*.gguf
+
+# LLM Lab outputs may contain user-supplied test text and generated JSON
+experiments/llm-lab/Reports/runs/
+
+# Python CLI adapter bytecode
+__pycache__/
+*.pyc

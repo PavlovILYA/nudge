@@ -9,6 +9,7 @@ struct EditReminderView: View {
     @State private var confirmingDelete = false
     @State private var title: String
     @State private var date: Date?
+    @State private var precision: TaskDatePrecision
     @State private var alarmEnabled: Bool
     @State private var recurrence: RecurrenceRule?
     @State private var sound: AlarmSound
@@ -20,18 +21,28 @@ struct EditReminderView: View {
         self.onSnooze = onSnooze
         _title = State(initialValue: reminder.title)
         _recurrence = State(initialValue: reminder.recurrence)
-        _date = State(initialValue: enableAlarmOnOpen && (reminder.scheduledAt.map { $0 <= .now } ?? true) ? Date.now.addingTimeInterval(3600) : reminder.scheduledAt)
+        let needsNewTime = enableAlarmOnOpen && reminder.datePrecision == .time && (reminder.scheduledAt.map { $0 <= .now } ?? true)
+        _date = State(initialValue: needsNewTime ? Date.now.addingTimeInterval(3600) : reminder.scheduledAt)
+        _precision = State(initialValue: reminder.datePrecision)
         _alarmEnabled = State(initialValue: reminder.completedAt == nil && (enableAlarmOnOpen || (reminder.alarmEnabled && (store.activeAlarmDate(for: reminder) != nil || store.isAlerting(reminder) || reminder.alarmNeedsUpdate == true))))
         _sound = State(initialValue: reminder.sound)
         _calendarEnabled = State(initialValue: reminder.calendarEnabled == true)
     }
 
     private var canSave: Bool {
-        let draft = ReminderDraft(sourceText: "", title: title, date: date, warnings: [], alarmEnabled: alarmEnabled, recurrence: recurrence)
-        if draft.canCreate(now: .now, alarmEnabled: alarmEnabled) { return true }
-        // Metadata edits preserve a future Snooze without moving an overdue deadline.
-        return !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty && date != nil
-            && date == reminder.scheduledAt && recurrence == reminder.recurrence && reminder.alarmDisabled != true && reminder.alarmNeedsUpdate != true
+        guard !title.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty,
+              !(precision == .day && recurrence?.isElapsedInterval == true),
+              !alarmEnabled || precision == .time else { return false }
+        if date == reminder.scheduledAt && precision == reminder.datePrecision && recurrence == reminder.recurrence {
+            // Existing overdue deadlines remain editable without changing their date.
+            if !alarmEnabled || reminder.alarmDisabled != true { return true }
+        }
+        do {
+            try TaskDateRules.validate(date: date, precision: precision, alarmEnabled: alarmEnabled, now: .now,
+                timeZone: reminder.dateTimeZoneID.flatMap(TimeZone.init(identifier:)) ?? .current)
+            if let recurrence { guard let date else { return false }; _ = try recurrence.first(anchor: date) }
+            return true
+        } catch { return false }
     }
 
     var body: some View {
@@ -39,7 +50,7 @@ struct EditReminderView: View {
             Form {
                 Section {
                     TextField("Task title", text: $title, axis: .vertical)
-                    TaskScheduleFields(date: $date, alarmEnabled: $alarmEnabled, canEnableAlarm: reminder.completedAt == nil)
+                    TaskScheduleFields(date: $date, alarmEnabled: $alarmEnabled, canEnableAlarm: reminder.completedAt == nil, precision: $precision, enablesAlarmWithTime: alarmEnabled, timeZone: reminder.dateTimeZoneID.flatMap(TimeZone.init(identifier:)) ?? .current)
                     RecurrencePicker(rule: $recurrence, date: $date)
                     if reminder.recurrence != nil, let next = reminder.nextOccurrenceAt {
                         LabeledContent("Next occurrence") { Text(next, format: .dateTime.month().day().hour().minute()) }
@@ -51,7 +62,7 @@ struct EditReminderView: View {
                     Text("Changing the task time updates its Calendar event. Snooze changes only the next alarm.")
                 }
                 SoundDetails(sound: sound)
-                CalendarTaskToggle(enabled: $calendarEnabled, hasExistingLink: reminder.calendarEventID != nil)
+                CalendarTaskToggle(enabled: $calendarEnabled, hasExistingLink: reminder.calendarEventID != nil, hasDate: date != nil)
                 CalendarTaskStatus(reminder: reminder, store: store)
                 if reminder.completedAt == nil {
                     Section {
@@ -95,7 +106,7 @@ struct EditReminderView: View {
                     Button("Save") {
                         Task {
                             if await store.edit(id: reminder.id, title: title, date: date, sound: sound,
-                                calendarEnabled: calendarEnabled, calendarID: destinationID.isEmpty ? nil : destinationID, alarmEnabled: alarmEnabled, recurrence: recurrence) { dismiss() }
+                                calendarEnabled: calendarEnabled, calendarID: destinationID.isEmpty ? nil : destinationID, alarmEnabled: alarmEnabled, recurrence: recurrence, datePrecision: precision) { dismiss() }
                         }
                     }.disabled(!canSave)
                 }
@@ -112,6 +123,9 @@ struct EditReminderView: View {
                 Button("Cancel", role: .cancel) {}
             } message: {
                 Text("The alarm is cancelled in either case. Deleting only the task leaves Calendar unchanged, even if the linked event cannot be found.")
+            }
+            .onChange(of: date) { _, value in
+                if value != nil && precision == .none { precision = .day; date = TaskDateRules.normalized(value, precision: .day) }
             }
             .onChange(of: reminder.completedAt) { _, completed in if completed != nil { alarmEnabled = false } }
             .onChange(of: reminder.alarmDisabled) { _, disabled in if disabled == true { alarmEnabled = false } }

@@ -35,7 +35,7 @@ final class InterpreterTests: XCTestCase {
         }
     }
     func testMissingInvalidAmbiguousAndRecurring() async throws {
-        for phrase in ["Завтра забрать посылку", "Позвонить маме", "В 18:00 позвонить", "Завтра в 9 или в 10 выйти", "Завтра и послезавтра в 9 выйти", "Каждый второй вторник в 15:00 выйти", "31 ноября в 12 выйти", "Завтра в 25:90 выйти", "Через 2 часа 10 минут выйти", "Завтра в 10:5 выйти", "Завтра в 10:100 выйти", "Завтра в 15:30:45 выйти", "Завтра в 10:10:45 выйти", "Завтра в 9 или 10 утра выйти"] {
+        for phrase in ["Позвонить маме", "Завтра в 9 или в 10 выйти", "Завтра и послезавтра в 9 выйти", "Каждый второй вторник в 15:00 выйти", "31 ноября в 12 выйти", "Завтра в 25:90 выйти", "Через 2 часа 10 минут выйти", "Завтра в 10:5 выйти", "Завтра в 10:100 выйти", "Завтра в 15:30:45 выйти", "Завтра в 10:10:45 выйти", "Завтра в 9 или 10 утра выйти"] {
             let draft = try await RuleBasedInterpreter().interpret(text: phrase, context: context())
             XCTAssertNil(draft.date, phrase)
             XCTAssertFalse(draft.warnings.isEmpty, phrase)
@@ -53,7 +53,8 @@ final class InterpreterTests: XCTestCase {
         let fold = try await interpreter.interpret(text: "Завтра в 01:30 выйти", context: context(zone: "America/New_York", now: "2026-10-31T16:00:00Z"))
         XCTAssertNil(fold.date)
         let nextYear = try await interpreter.interpret(text: "1 января в 9 утра выйти", context: context(now: "2026-12-31T09:00:00Z"))
-        XCTAssertEqual(nextYear.date, ISO8601DateFormatter().date(from: "2027-01-01T06:00:00Z"))
+        XCTAssertTrue(nextYear.warnings.contains(.pastDate))
+        XCTAssertThrowsError(try nextYear.validated(now: context(now: "2026-12-31T09:00:00Z").now))
     }
     func testReinterpretationAndDraftValidation() async throws {
         let interpreter = RuleBasedInterpreter()
@@ -144,6 +145,9 @@ final class VoiceCreationTests: XCTestCase {
         XCTAssertNil(saved.occurrenceID)
         XCTAssertNil(saved.completedOccurrencesData)
         XCTAssertNil(saved.alarmWriteStarted)
+        XCTAssertNil(saved.datePrecisionID)
+        XCTAssertNil(saved.dateTimeZoneID)
+        XCTAssertEqual(saved.datePrecision, .time)
         XCTAssertEqual(saved.calendarEnabled, true)
         XCTAssertEqual(saved.calendarIdentifier, "calendar")
         XCTAssertEqual(saved.calendarEventID, "event")

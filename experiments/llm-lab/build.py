@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Compile original core files; generate ONLY platform adapters in ignored build storage."""
+import hashlib
+import json
+import os
+from pathlib import Path
+import platform
+import subprocess
+import sys
+
+def fail(message):
+    print(message, file=sys.stderr)
+    sys.exit(2)
+
+lab = Path(__file__).resolve().parent
+repo = lab.parent.parent
+native = '--mode' in sys.argv and sys.argv[sys.argv.index('--mode') + 1:][:1] == ['native']
+mode = 'native' if native else 'fixture'
+build = repo / 'build/llm-lab' / mode
+build.mkdir(parents=True, exist_ok=True)
+core = [repo / 'Nudge' / name for name in ['LLMReminderIntent.swift', 'ReminderInterpreter.swift', 'RecurrenceRule.swift', 'TaskDateRules.swift']]
+inputs = core + [repo / 'Nudge' / name for name in ['LLMDiagnostics.swift', 'AlarmSound.swift', 'LlamaRuntime.swift']]
+inputs += sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift')) + [Path(__file__), lab / 'runtime.lock.json']
+compiler = subprocess.check_output(['swiftc', '--version'], text=True, stderr=subprocess.STDOUT).strip()
+manifest = {'mode': mode, 'compiler': compiler, 'architecture': platform.machine(), 'sources': {str(p.relative_to(repo)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}}
+flags = []
+if native:
+    pin = json.loads((lab / 'runtime.lock.json').read_text())
+    default = repo / 'build/llm-lab/vendor/build-apple/llama.xcframework/macos-arm64_x86_64'
+    framework = Path(os.environ.get('LLAMA_FRAMEWORK_SLICE', default)).resolve()
+    binary = framework / 'llama.framework/Versions/A/llama'
+    if not binary.is_file() or hashlib.sha256(binary.read_bytes()).hexdigest() != pin['macBinarySHA256']:
+        fail('Pinned Mac llama.framework missing or checksum mismatch. Run ./prepare-runtime.sh (framework only, no GGUF), or set LLAMA_FRAMEWORK_SLICE to its verified macOS slice.')
+    manifest['runtimeBinarySHA256'] = pin['macBinarySHA256']
+    manifest['framework'] = str(framework)
+    flags = ['-D', 'LLM_LAB_NATIVE', '-F', str(framework), '-framework', 'llama', '-Xlinker', '-rpath', '-Xlinker', str(framework)]
+fingerprint = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+marker = build / 'fingerprint'
+executable = build / 'LLMLab'
+if not executable.exists() or not marker.exists() or marker.read_text() != fingerprint:
+    # No algorithm is copied/reimplemented. Core source paths above go directly to swiftc.
+    # CLT-only Macs lack Observation macro plugins; exclude the app's observable UI owner.
+    diagnostics = (repo / 'Nudge/LLMDiagnostics.swift').read_text()
+    boundary = '@MainActor @Observable\nfinal class LLMDiagnostics'
+    if diagnostics.count(boundary) != 1:
+        fail('LLMDiagnostics platform boundary changed; audit the lab adapter before compiling.')
+    (build / 'DiagnosticsPlatform.swift').write_text(diagnostics.split(boundary)[0].replace('import Observation\n', ''))
+    # Keep the actual sound default enum, excluding only ActivityKit-specific properties.
+    sound = (repo / 'Nudge/AlarmSound.swift').read_text()
+    if sound.count('    var alertSound:') != 1:
+        fail('AlarmSound platform boundary changed; audit adapter.')
+    (build / 'SoundPlatform.swift').write_text(sound.split('    var alertSound:')[0].replace('import ActivityKit\n', '') + '}\n')
+    # TaskDateRules needs only this error tag, never the SwiftData Reminder model.
+    (build / 'PersistencePlatform.swift').write_text('enum Reminder { enum ValidationError: Error { case pastDate } }\n')
+    sources = core + [build / name for name in ['DiagnosticsPlatform.swift', 'SoundPlatform.swift', 'PersistencePlatform.swift']]
+    if native:
+        runtime = (repo / 'Nudge/LlamaRuntime.swift').read_text()
+        needle = '#if targetEnvironment(simulator)\n            parameters.n_gpu_layers = 0'
+        if runtime.count(needle) != 1:
+            fail('Runtime offload boundary changed; audit Mac CPU adapter.')
+        runtime = runtime.replace(needle, '#if os(macOS)\n            parameters.n_gpu_layers = 0')
+        (build / 'MacCPURuntime.swift').write_text(runtime)
+        sources.append(build / 'MacCPURuntime.swift')
+    sources += sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift'))
+    command = ['swiftc', '-target', platform.machine() + '-apple-macosx15.0', '-swift-version', '6', '-strict-concurrency=complete', '-parse-as-library']
+    print('Building LLM Lab (' + mode + ') with production sources...', file=sys.stderr, flush=True)
+    compiled = subprocess.run(command + flags + [str(p) for p in sources] + ['-o', str(executable)])
+    if compiled.returncode:
+        fail('Swift build failed; see compiler diagnostics above.')
+    marker.write_text(fingerprint)
+(build / 'build-info.json').write_text(json.dumps(manifest, ensure_ascii=False, indent=2))
+env = dict(os.environ, LLM_LAB_ROOT=str(lab), LLM_LAB_BUILD_MANIFEST=str(build / 'build-info.json'))
+os.execve(str(executable), [str(executable)] + sys.argv[1:], env)

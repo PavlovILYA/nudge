@@ -1,8 +1,9 @@
 import SwiftUI
+import EventKit
 
 struct CalendarSettingsSection: View {
     @Environment(\.scenePhase) private var scenePhase
-    @AppStorage(CalendarService.defaultKey) private var defaultEnabled = false
+    @AppStorage(CalendarService.defaultKey) private var defaultEnabled = true
     @AppStorage(CalendarService.destinationKey) private var destinationID = ""
     @State private var access = false
     @State private var destinations: [CalendarDestination] = []
@@ -42,7 +43,7 @@ struct CalendarSettingsSection: View {
             if busy { ProgressView() }
             if let error { Text(error).foregroundStyle(.orange) }
         } header: { Text("Apple Calendar") } footer: {
-            Text("Calendar access is requested only here. New events last 15 minutes and have no extra alerts. Turning this default off leaves existing tasks and events unchanged.")
+            Text("Calendar access is requested only here. Timed events last 15 minutes; date-only events are all day. There are no extra alerts. Turning this default off keeps existing tasks and events.")
         }
         .disabled(busy)
         .task { refresh() }
@@ -59,9 +60,11 @@ struct CalendarTaskToggle: View {
     @Binding var enabled: Bool
     let hasExistingLink: Bool
     var compact = false
+    var hasDate = true
     @AppStorage(CalendarService.destinationKey) private var destinationID = ""
     @Environment(\.scenePhase) private var scenePhase
     @State private var ready = false
+    @State private var showingSettings = false
     private let calendar = CalendarService.live
 
     var body: some View {
@@ -74,12 +77,19 @@ struct CalendarTaskToggle: View {
             }
         }
         .task { refresh() }
+        .onChange(of: destinationID) { _, _ in refresh() }
+        .onReceive(NotificationCenter.default.publisher(for: .EKEventStoreChanged).receive(on: RunLoop.main)) { _ in refresh() }
+        .sheet(isPresented: $showingSettings, onDismiss: refresh) { SoundSettingsView() }
         .onChange(of: scenePhase) { _, phase in if phase == .active { refresh() } }
     }
 
     @ViewBuilder private var fields: some View {
-        Toggle("Add to Calendar", isOn: $enabled).disabled(!ready && !enabled)
-        if !ready { Text("Connect Calendar and choose a destination in Settings.").font(.footnote).foregroundStyle(.secondary) }
+        Toggle("Add to Calendar", isOn: $enabled).disabled(!hasDate || (!ready && !enabled))
+        if !hasDate { Text("Add a date to use Calendar.").font(.footnote).foregroundStyle(.secondary) }
+        if !ready {
+            Text("Connect Calendar and choose a destination in Settings.").font(.footnote).foregroundStyle(.secondary)
+            Button("Open Calendar settings") { showingSettings = true }
+        }
     }
 
     private func refresh() {
