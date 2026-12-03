@@ -1,0 +1,66 @@
+{
+  "heldout_v01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Заменить фильтр в кувшине\",\"schedule\":{\"type\":\"none\"}}"
+  },
+  "heldout_v02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Продлить абонемент\",\"schedule\":{\"type\":\"once\",\"day\":\"2027-01-12\"},\"calendar\":true}"
+  },
+  "heldout_v03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправить чертёж\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"16:25\"},\"alarm\":false,\"calendar\":false}"
+  },
+  "heldout_v04": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Забрать костюм из ателье\",\"schedule\":{\"type\":\"once\",\"time\":\"07:40\"}}"
+  },
+  "heldout_v05": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Достать тесто\",\"schedule\":{\"type\":\"after\",\"minutes\":95}}"
+  },
+  "heldout_v06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Разбирать архив\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"thursday\",\"saturday\"],\"time\":\"19:15\"}}"
+  },
+  "heldout_v07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Передавать показания воды\",\"schedule\":{\"type\":\"monthly\",\"day\":17,\"every\":1}}"
+  },
+  "heldout_v08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Протирать датчик\",\"schedule\":{\"type\":\"interval\",\"unit\":\"hours\",\"every\":3},\"calendar\":false}"
+  },
+  "heldout_r01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Оформить страховку\",\"schedule\":{\"type\":\"once\",\"day\":\"2027-04-31\"}}"
+  },
+  "heldout_r02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Встретить курьера\",\"schedule\":{\"type\":\"once\",\"day\":\"day_after_tomorrow\",\"time\":\"24:10\"}}"
+  },
+  "heldout_r03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Вернуть ключи\",\"schedule\":{\"type\":\"once\",\"day\":\"today\",\"time\":\"11:20\"}}"
+  },
+  "heldout_r04": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Обновить пропуск\",\"schedule\":{\"type\":\"once\",\"day\":\"2025-06-15\"}}"
+  },
+  "heldout_r05": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отнести книги в библиотеку\",\"schedule\":{\"type\":\"reject\",\"reason\":\"ambiguous\"}}"
+  },
+  "heldout_r06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Полить рассаду\",\"schedule\":{\"type\":\"reject\",\"reason\":\"conflict\"}}"
+  },
+  "heldout_r07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Проверить насос\",\"schedule\":{\"type\":\"reject\",\"reason\":\"conflict\"}}"
+  },
+  "heldout_r08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправлять ведомость\",\"schedule\":{\"type\":\"reject\",\"reason\":\"unsupported\"}}"
+  }
+}

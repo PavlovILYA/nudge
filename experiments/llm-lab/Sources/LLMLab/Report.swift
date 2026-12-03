@@ -27,6 +27,12 @@ struct AttemptResult: Encodable {
     var trace: ContractTrace? = nil
     var errorCode: String? = nil
     var errorCategories: [String] = []
+    var provenance: AttemptProvenance?
+    var preparationMS: Double?
+    var promptBytes: Int?
+    var grammarBytes: Int?
+    var failureStage: String?
+    var nativeCallStarted: Bool?
 }
 func parsedRawFields(_ json: String?) -> [String:String]? {
     guard let json, let value = try? JSONSerialization.jsonObject(with:Data(json.utf8)) as? [String:Any] else { return nil }
@@ -71,4 +77,13 @@ func renderReport(_ rows: [AttemptResult], runID: String) -> String {
 func pretty<T: Encodable>(_ value: T) -> String {
     let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
     return (try? encoder.encode(value)).map { String(decoding:$0,as:UTF8.self) } ?? "unavailable"
+}
+
+struct AttemptProvenance: Encodable {
+    let sourceCommit: String?
+    let promptVersion: String
+    let promptHash: String?
+    let grammarVersion: String
+    let grammarHash: String?
+    let resolverSourceHashes: [String:String]
 }

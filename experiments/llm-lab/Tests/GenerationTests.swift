@@ -1,0 +1,60 @@
+import Foundation
+
+func runGenerationTests(root: URL) async throws {
+    let data = try JSONDecoder().decode(Dataset.self, from: Data(contentsOf: root.appendingPathComponent("Datasets/regression.json")))
+    let context = try data.cases[0].context()
+    func check(_ value: Bool, _ why: String) throws { if !value { throw LabError("Generation check: " + why) } }
+    let weekly = SourceGrammarHints("Каждое воскресенье в 12:00 позвонить маме")
+    try check(weekly.typedAlternatives == ["weekly", "reject"], "weekly must not default to none")
+    try check(weekly.timeCandidates == ["в 12:00"] && weekly.repeatCandidates == ["Каждое воскресенье"], "copy source, not computed values")
+    let typed = TypedScheduleContract(), spans = TemporalSpansContract()
+    let grammar = try await typed.grammar(source: "Каждое воскресенье в 12:00 позвонить маме", context: context)
+    let schedule = grammar.components(separatedBy: "\n").first { $0.hasPrefix("schedule ::=") } ?? ""
+    let rootRule = grammar.components(separatedBy: "\n")[0]
+    try check(!schedule.contains("none") && schedule.contains("weekly") && schedule.contains("reject"), "source-aware discriminant")
+    try check(!rootRule.contains("alarm") && !rootRule.contains("calendar"), "unspoken controls excluded")
+    let undated = try await spans.grammar(source: "Сходить в магазин", context: context)
+    try check(!undated.components(separatedBy: "\n")[0].contains("timeText"), "undated must not invent clock")
+    try check(!undated.components(separatedBy: "\n")[0].contains("preferenceText"), "unspoken preferences excluded")
+    let numberedAction = SourceGrammarHints("Завтра в 10:00 обсудить план на 2027 год")
+    try check(numberedAction.timeCandidates == ["в 10:00"] && numberedAction.timeClauseCount == 1, "year inside action is not a clock")
+    let unknown = try await spans.grammar(source:"Вчера купить хлеб",context:context)
+    try check(!unknown.components(separatedBy:"\n")[0].contains(")?"), "unknown temporal cue must not disappear as an optional field")
+    var rejectedUnknown = false
+    do { _ = try spans.resolve(spans.decode(#"{"actionText":"Вчера купить хлеб"}"#),source:"Вчера купить хлеб",context:context) }
+    catch { rejectedUnknown = true }
+    try check(rejectedUnknown, "unknown temporal phrase cannot become an undated action")
+    let combined = SourceGrammarHints("Каждый понедельник и пятницу в 09:00 заниматься спортом")
+    try check(combined.repeatCandidates == ["Каждый понедельник и пятницу"], "preserve entire repeat clause")
+    let after = SourceGrammarHints("Через сорок пять минут проверить чайник")
+    try check(after.typedAlternatives == ["after", "reject"] && after.dateCandidates == ["Через сорок пять минут"], "relative source phrase")
+    let conflict = SourceGrammarHints("Завтра в 10 или в 12 позвонить маме")
+    try check(conflict.timeCandidates == ["в 10 или в 12"], "keep alternatives for safe parser rejection")
+    let escaped = grammarLiteral("«ёлка» \\\" 😀")
+    try check(escaped.hasPrefix("\"") && !escaped.contains("\n"), "GBNF literal escaping")
+    // Reproducible v2 resolver defects: do not accept positive model amounts for a
+    // source zero, or silently collapse two independent temporal constraints.
+    for (source,json) in [
+        ("Через ноль минут выключить плиту", #"{"title":"Выключить плиту","schedule":{"type":"after","minutes":1}}"#),
+        ("Завтра послезавтра купить хлеб", #"{"title":"Купить хлеб","schedule":{"type":"once","day":"tomorrow"}}"#),
+        ("В 10:00 в 12:00 позвонить маме", #"{"title":"Позвонить маме","schedule":{"type":"once","time":"10:00"}}"#)
+    ] {
+        do { _ = try typed.resolve(typed.decode(json), source:source, context:context) }
+        catch { continue }
+        throw LabError("Generation check: conflicting source accepted: " + source)
+    }
+    // All ranges include UTF16-surrogate and combining characters before spans.
+    let unicode = try spans.resolve(spans.decode(#"{"actionText":"Купить 😀 ёлку","dateText":"Завтра","timeText":"в 12:00"}"#),source:"Купить 😀 ёлку  Завтра\tв 12: 0 0",context:context)
+    try check(unicode.title == "Купить 😀 ёлку", "UTF16 and ё/е action preservation")
+    let disjoint = try spans.resolve(spans.decode(#"{"actionText":"Купить ёлку","dateText":"завтра","timeText":"в 10 утра"}"#),source:"Купить завтра ёлку в 10 утра",context:context)
+    try check(disjoint.title == "Купить ёлку", "interrupted action")
+    for (source,json) in [
+        ("Завтра завтра купить ёлку", #"{"actionText":"Купить ёлку","dateText":"завтра"}"#),
+        ("Завтра в 10 утра купить ёлку", #"{"actionText":"Купить ёлку","dateText":"Завтра в 10 утра","timeText":"в 10 утра"}"#)
+    ] {
+        do { _ = try spans.resolve(spans.decode(json),source:source,context:context) }
+        catch { continue }
+        throw LabError("Generation check: repeated/overlapping spans accepted")
+    }
+    print("PASS: source-aware generation and grounding regression checks")
+}

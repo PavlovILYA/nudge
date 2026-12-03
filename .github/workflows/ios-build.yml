@@ -63,7 +63,7 @@ jobs:
         if: matrix.artifact == 'iOS-Simulator'
         run: |
           experiments/llm-lab/lab self-test
-          python3 experiments/llm-lab/test_compare.py
+          python3 -m unittest discover -s experiments/llm-lab -p 'test_*.py'
           experiments/llm-lab/lab test --mode fixture --suite smoke
 
       - name: LLM Lab full fixture regression (required)
@@ -80,6 +80,22 @@ jobs:
         run: |
           experiments/llm-lab/lab test --mode fixture --contract typed
           experiments/llm-lab/lab test --mode fixture --contract spans
+
+      - name: Cache pinned macOS framework for GBNF parser checks (no GGUF)
+        if: matrix.artifact == 'iOS-Simulator'
+        id: grammar_runtime
+        uses: actions/cache@v4
+        with:
+          path: build/llm-lab/vendor
+          key: llm-lab-gbnf-ba16f3f8c9ba-6f5c4ca3b126-${{ runner.os }}
+
+      - name: Prepare checksum-pinned grammar parser framework
+        if: matrix.artifact == 'iOS-Simulator' && steps.grammar_runtime.outputs.cache-hit != 'true'
+        run: experiments/llm-lab/prepare-runtime.sh
+
+      - name: Validate generated GBNF using pinned llama.cpp (no model loaded)
+        if: matrix.artifact == 'iOS-Simulator'
+        run: experiments/llm-lab/lab grammar-check --mode native
 
       - name: Explain LLM Lab quality result
         if: always() && matrix.artifact == 'iOS-Simulator'

@@ -1,3 +1,19 @@
+# Current experiment: Typed/Spans v3
+
+See [the frozen v3 protocol](Reports/contract-comparison-v3/protocol.md). `--contract typed` / `spans` now selects v3. JSON schema and the production core remain stable; source-aware generation and contrastive examples are versioned separately. Exact request artifacts, source hashes and git SHA are retained per attempt. The v2 implementation remains reproducible at git `2e0c0de` in an isolated worktree; all old reports are immutable.
+
+```bash
+./lab grammar-check --mode native  # actual pinned parser, no GGUF
+python3 -m unittest discover -s . -p 'test_*.py'
+python3 run-v3.py --output Reports/contract-comparison-v3
+./lab compare --history --saved OLD/results.jsonl --saved NEW/results.jsonl --output FRESH
+python3 history.py --saved RUN/results.jsonl --output Reports --experiment-id ID --git-sha SHA --hypothesis TEXT --conclusion TEXT --suite SUITE
+```
+
+`--history` explicitly permits audited version/helper changes while keeping scorer, dataset, domain/runtime, binary, CPU adapter, inference settings and fixed contexts comparable. It lists all source drift; a changed per-case oracle/context is NOT_COMPARABLE. The default comparison remains strict. History entries are immutable; history.json/history.md are derived indexes. Counts distinguish runtime invocation, token-producing generation, and completion; default diagnostics do not prove inference. Performance is split into correct tasks (PASS), all accepted drafts, and rejected attempts.
+
+## v2 architecture reference
+
 # Three-contract experiment v2
 
 This experiment uses the unchanged 51-case `Datasets/regression.json` oracle. A synthetic fixture is a test of Swift, **not evidence of LLM quality**. The baseline, model, runtime, inference settings and app version are unchanged.

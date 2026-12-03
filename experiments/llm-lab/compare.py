@@ -11,7 +11,7 @@ import subprocess
 import sys
 import uuid
 
-CONTRACTS = ['flat-0.6.0.6', 'typed-v1', 'typed-v2', 'spans-v1', 'spans-v2']
+CONTRACTS = ['flat-0.6.0.6', 'typed-v1', 'typed-v2', 'typed-v3', 'spans-v1', 'spans-v2', 'spans-v3']
 CLASSES = ['PASS','SAFE_REJECTION','FALSE_REJECTION','WRONG_ACCEPTANCE','UNEXPECTED_SUCCESS','RUNTIME_FAILURE']
 
 def mean(values):
@@ -21,9 +21,26 @@ def percentile(values):
     import math
     return sorted(values)[math.ceil(len(values)*.95)-1] if values else None
 
+def native_generation_witness(row):
+    return row.get('mode')=='native' and (row.get('nativeInferenceCompleted') is True or ((row.get('diagnostic') or {}).get('metrics',{}).get('outputTokens') or 0)>0)
+
+
+def native_call_witness(row):
+    return row.get('mode')=='native' and (row.get('nativeCallStarted') is True or native_generation_witness(row))
+
+
+def effective_inference_config(build):
+    if build.get('inferenceConfig') is not None:
+        return build['inferenceConfig'], 'recorded in original build-info.json'
+    sources=build.get('sources',{})
+    if sources.get('experiments/llm-lab/build.py')==LEGACY_BUILD and sources.get('Nudge/LlamaRuntime.swift')==LEGACY_RUNTIME:
+        return dict(FIXED_CONFIG), 'derived from audited build.py '+LEGACY_BUILD+' and LlamaRuntime.swift '+LEGACY_RUNTIME+' at pinned git 2e0c0de; original manifest has no inferenceConfig'
+    return None, 'unavailable; original build has no inferenceConfig and audited legacy hashes do not match'
+
+
 def summarize(rows):
     def metrics(key):
-        return [r['diagnostic']['metrics'][key] for r in rows if r.get('mode') == 'native' and r.get('diagnostic') and r['diagnostic'].get('metrics',{}).get(key) is not None]
+        return [r['diagnostic']['metrics'][key] for r in rows if native_call_witness(r) and r.get('diagnostic') and r['diagnostic'].get('metrics',{}).get(key) is not None]
     def stage(key):
         values=[]
         for r in rows:
@@ -56,7 +73,16 @@ def summarize(rows):
         else:
             d=r.get('diagnostic') or {}; vals=[d.get('decodeMS'),d.get('validationMS')]
         if any(v is not None for v in vals): swift.append(sum(v for v in vals if v is not None))
-    return {**{c:counts[c] for c in CLASSES}, 'attempts':len(rows),
+    split={}
+    for label, predicate in [
+        ('Successful',lambda r:r['classification']=='PASS'),
+        ('Accepted',lambda r:r.get('actual') is not None or not r.get('error')),
+        ('Rejected',lambda r:bool(r.get('error')))
+    ]:
+        values=[(r.get('diagnostic') or {}).get('metrics',{}).get('totalMS') for r in rows if native_call_witness(r) and predicate(r)]
+        values=[v for v in values if v is not None]
+        split.update({label.lower()+'NativeCalls':len(values), 'mean'+label+'LatencyMS':mean(values), 'median'+label+'LatencyMS':statistics.median(values) if values else None, 'p95'+label+'LatencyMS':percentile(values)})
+    return {**split, 'nativeCalls':sum(native_call_witness(r) for r in rows), 'attemptedRuntimeCalls':sum(native_call_witness(r) for r in rows), 'nativeGenerationCalls':sum(native_generation_witness(r) for r in rows), 'completedNativeGenerations':sum(r.get('mode')=='native' and r.get('nativeInferenceCompleted') is True for r in rows), 'nativeCountSemantics':'nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.', 'meanPreparationMS':mean([r['preparationMS'] for r in rows if r.get('preparationMS') is not None]), **{c:counts[c] for c in CLASSES}, 'attempts':len(rows),
         'jsonSyntaxRate':syntax/len(json_rows) if json_rows else None,
         'schemaRate':schema/len(json_rows) if json_rows else None,
         'meanLatencyMS':mean(metrics('totalMS')), 'medianLatencyMS':statistics.median(metrics('totalMS')) if metrics('totalMS') else None,
@@ -70,7 +96,115 @@ def summarize(rows):
         'modelErrorsCorrected':None, 'swiftErrorsIntroduced':None,
         'errorCodes':dict(codes), 'fieldDifferences':dict(differences), 'errorCategories':dict(Counter(c for r in rows for c in r.get('errorCategories',[])))}
 
-def compare(files, output):
+
+# Historical defaults are admitted only for these audited archived source hashes.
+LEGACY_BUILD = '8375d4a5732296462cecff12d468f779845e568b0863b9db6cb5689001de6c2f'
+LEGACY_RUNTIME = 'dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b'
+LEGACY_ADAPTER = '5ae5875b3f4424196caee6b98c024c230d6d02534252dfb9c480cab7cfcefb02'
+FIXED_CONFIG = dict(cpu=True, sampling='greedy', context=2048, input=1536, output=512, batch=64, microbatch=64, threads=4)
+
+
+SCORER_PATH = 'experiments/llm-lab/Sources/LLMLab/Comparison.swift'
+SCORING_SHA256 = 'd99fbd7a5d34e55aa3f738632b9732845c2b09028b1e3ad4da900d37820949cb'
+AUDITED_SCORERS = {
+    '897db290acb0c659d5b399ad4fc16013be87bb3a2fa8e919ef5cf59de91a05f5',
+    '62046d1a2998ca78e899e61aa8b10165b2bb75665e8af9633de7f8564e3f520c',
+}
+# Exact v3 experimental changes only. Unknown files remain frozen, including
+# evaluators, dataset definitions, ContractCore, FlatContract, and production.
+HISTORY_SOURCE_DRIFT = {'experiments/llm-lab/'+path for path in [
+    'build.py', 'Sources/Contracts/TypedScheduleContract.swift',
+    'Sources/Contracts/TemporalSpansContract.swift', 'Sources/Contracts/SourceGrammarHints.swift',
+    'Sources/LLMLab/Main.swift', 'Sources/LLMLab/Report.swift',
+    'Sources/LLMLab/RequestCapture.swift', 'Sources/LLMLab/GrammarValidation.swift',
+    'Tests/ContractTests.swift', 'Tests/SelfTests.swift', 'Tests/GenerationTests.swift',
+]}
+
+
+def validate_provenance(manifests, history=False):
+    shared=[]; configs=[]; notes=[]
+    for m in manifests:
+        sources=m.get('sources',{})
+        if 'Nudge/LlamaRuntime.swift' not in sources or 'experiments/llm-lab/build.py' not in sources:
+            raise ValueError('Incomplete runtime provenance')
+        config=m.get('inferenceConfig')
+        adapter=m.get('runtimeAdapterSHA256')
+        adapter_version=m.get('adapterVersion')
+        if history:
+            required=['experiments/llm-lab/runtime.lock.json','experiments/llm-lab/control.lock.json','experiments/llm-lab/Sources/LLMLab/Inference.swift']
+            if any(not sources.get(k) for k in required): raise ValueError('Incomplete runtime provenance')
+            if not config:
+                if sources.get('experiments/llm-lab/build.py')!=LEGACY_BUILD or sources.get('Nudge/LlamaRuntime.swift')!=LEGACY_RUNTIME:
+                    raise ValueError('Unavailable inference configuration provenance')
+                config=FIXED_CONFIG
+                notes.append('Legacy configuration derived from audited build.py '+LEGACY_BUILD+' and LlamaRuntime.swift '+LEGACY_RUNTIME+' at pinned git 2e0c0de; exact prompt/grammar hashes and sourceCommit unavailable unless separately reconstructed.')
+            if not adapter:
+                if sources.get('experiments/llm-lab/build.py')!=LEGACY_BUILD or sources.get('Nudge/LlamaRuntime.swift')!=LEGACY_RUNTIME:
+                    raise ValueError('Unavailable runtime adapter provenance: reconstruct legacy adapter from pinned git 2e0c0de')
+                adapter=LEGACY_ADAPTER; adapter_version='mac-cpu-v1'
+                notes.append('Legacy CPU adapter SHA256 '+LEGACY_ADAPTER+' reconstructed from 2e0c0de:LlamaRuntime.swift using the exact audited build.py simulator-to-macOS CPU substitution; original manifest remains untouched.')
+            if m.get('mode')=='native' and not m.get('runtimeBinarySHA256'): raise ValueError('Incomplete native runtime provenance')
+        configs.append(config)
+        frozen={k:v for k,v in sources.items() if not history or k not in HISTORY_SOURCE_DRIFT}
+        scorer=sources.get(SCORER_PATH)
+        scoring=m.get('scoringSHA256')
+        if history and scorer in AUDITED_SCORERS:
+            if scoring is not None and scoring!=SCORING_SHA256:
+                raise ValueError('Incomparable scoring provenance')
+            scoring=SCORING_SHA256
+            frozen[SCORER_PATH]='audited-scoring-prefix:'+scoring
+            notes.append('Comparison.swift '+scorer+' has audited unchanged evaluate/classification prefix '+scoring+' at pinned git 41d410c/2e0c0de; only descriptive diagnostic categories differ.')
+        shared.append({'sources':frozen, 'scoringSHA256':scoring,
+                       'runtimeAdapterSHA256':adapter,'adapterVersion':adapter_version, **{k:m.get(k) for k in ['mode','compiler','architecture','runtimeBinarySHA256']}})
+    if any(p!=shared[0] for p in shared[1:]) or any(c!=configs[0] for c in configs[1:]):
+        raise ValueError('Incomparable shared runtime/build provenance')
+    drift={}
+    for key in sorted({k for m in manifests for k in m.get('sources',{})}):
+        hashes=[m.get('sources',{}).get(key) for m in manifests]
+        if len(set(hashes))>1: drift[key]=hashes
+    return {'policy':'history' if history else 'strict','sameCode':not bool(drift), 'allowedSourceDrift':drift if history else {}, 'notes':notes,
+            'missingExactArtifacts':'Legacy exact prompt/grammar hashes remain unavailable where absent.'}
+
+
+def case_evidence(row, new_runs):
+    if row is None: return None
+    result={k:row.get(k) for k in ['nativeCallStarted','nativeInferenceCompleted','classification','rawJSON','actual','rawFields','errorCode','error','differences','trace','wallMS','preparationMS','promptBytes','grammarBytes','provenance','runID']}
+    result['metrics']=(row.get('diagnostic') or {}).get('metrics')
+    try: result['scheduleType']=json.loads(row.get('rawJSON') or '{}').get('schedule',{}).get('type')
+    except (ValueError,TypeError,AttributeError): result['scheduleType']=None
+    result['evidenceOrigin']='new' if row.get('runID') in new_runs or row.get('evidenceOrigin')=='new' else 'saved'
+    return result
+
+
+def version_changes(groups, summary, new_runs, incompatible=None):
+    incompatible=incompatible or {}
+    transitions=[]; deltas={}
+    good={'PASS','SAFE_REJECTION'}
+    for family in ['typed','spans']:
+        old,new=family+'-v2',family+'-v3'
+        if old not in groups or new not in groups: continue
+        pair=[]
+        for test in sorted(set(groups[old])|set(groups[new])):
+            before=groups[old].get(test); after=groups[new].get(test)
+            if before is None or after is None or test in incompatible: status='NOT_COMPARABLE'
+            elif (before['classification'] in good)==(after['classification'] in good): status='UNCHANGED'
+            else: status='IMPROVED' if after['classification'] in good else 'REGRESSED'
+            item={'testID':test,'from':old,'to':new,'transition':status,'notComparableReason':incompatible.get(test) if test in incompatible else ('Missing case' if before is None or after is None else None),'before':case_evidence(before,new_runs),'after':case_evidence(after,new_runs)}
+            pair.append(item)
+        transitions.extend(pair)
+        paired=(set(groups[old]) & set(groups[new])) - set(incompatible)
+        matched={c:summarize([groups[c][test] for test in sorted(paired)]) for c in [old,new]}
+        numeric={k:matched[new][k]-matched[old][k] if matched[new].get(k) is not None and matched[old].get(k) is not None else None
+                 for k in matched[old] if isinstance(matched[old][k],(int,float)) or matched[old][k] is None}
+        numeric['oldErrorsFixed']=[p['testID'] for p in pair if p['transition']=='IMPROVED']
+        numeric['newRegressions']=[p['testID'] for p in pair if p['transition']=='REGRESSED']
+        numeric['pairedCases']=sum(p['transition']!='NOT_COMPARABLE' for p in pair)
+        numeric['populationWarning']='Deltas use identical matched IDs only; per-version summary retains all cases. Unmatched IDs are NOT_COMPARABLE.'
+        deltas[old+' -> '+new]=numeric
+    return transitions,deltas
+
+
+def compare(files, output, *, history=False, new_runs=None):
     targets=[(Path(output)/name).resolve() for name in ['results.jsonl','comparison.json','comparison.md']]
     if any(Path(file).resolve() in targets for file in files): raise ValueError('Output would overwrite original evidence')
     if any(path.exists() for path in targets): raise ValueError('Output would overwrite existing comparison; choose a fresh directory')
@@ -98,10 +232,13 @@ def compare(files, output):
         if r['testID'] in group: raise ValueError('Duplicate attempt; compare each repeat separately')
         group[r['testID']]=r
     all_ids=sorted({r['testID'] for r in rows})
+    incompatible={}
     for test in all_ids:
         subset=[g[test] for g in by_contract.values() if test in g]
         for r in subset[1:]:
-            if any(r[k] != subset[0][k] for k in ['source','normalizedText','expected']): raise ValueError('Different oracle/source: '+test)
+            if any(r[k] != subset[0][k] for k in ['source','normalizedText','expected']):
+                if not history: raise ValueError('Different oracle/source: '+test)
+                incompatible[test]='Different oracle/source'
     # Contexts are retained in adjacent dataset snapshots. Validate where present.
     contexts={}
     manifests=[]
@@ -110,20 +247,17 @@ def compare(files, output):
         if not dataset.exists(): raise ValueError('Missing dataset snapshot beside '+str(file))
         for c in json.loads(dataset.read_text())['cases']:
             fingerprint=json.dumps(c,sort_keys=True,ensure_ascii=False)
-            if c['id'] in contexts and contexts[c['id']] != fingerprint: raise ValueError('Different fixed context/oracle: '+c['id'])
+            if c['id'] in contexts and contexts[c['id']] != fingerprint:
+                if not history: raise ValueError('Different fixed context/oracle: '+c['id'])
+                incompatible[c['id']]='Different fixed context/oracle'
             contexts[c['id']]=fingerprint
         manifest=Path(file).parent/'build-info.json'
         if not manifest.exists(): raise ValueError('Missing build provenance beside '+str(file))
         manifests.append(json.loads(manifest.read_text()))
+    provenance_report = validate_provenance(manifests, history)
+    for row in rows:
+        if row['testID'] not in contexts: raise ValueError('Missing fixed context: '+row['testID'])
     # All shared domain/runtime/configuration inputs and CPU/toolchain must agree.
-    provenance=[]
-    for m in manifests:
-        sources=m.get('sources',{})
-        if 'Nudge/LlamaRuntime.swift' not in sources or 'experiments/llm-lab/build.py' not in sources:
-            raise ValueError('Incomplete runtime provenance')
-        shared={k:v for k,v in sources.items() if k.startswith('Nudge/') or k.endswith(('build.py','runtime.lock.json','control.lock.json','Inference.swift'))}
-        provenance.append({'sources':shared, **{k:m.get(k) for k in ['mode','compiler','architecture','runtimeBinarySHA256']}})
-    if any(p!=provenance[0] for p in provenance[1:]): raise ValueError('Incomparable shared runtime/build provenance')
     # Contract-specific source hashes stay visible, but naturally differ across contracts.
     summary={c:summarize(list(g.values())) for c,g in by_contract.items()}
     divergence=[]
@@ -131,7 +265,8 @@ def compare(files, output):
         values={c:{k:g[test].get(k) for k in ['classification','actual','error','differences','trace']} if test in g else {'classification':'NOT_EXECUTED'} for c,g in by_contract.items()}
         fingerprints={json.dumps({k:v.get(k) for k in ['classification','actual']},sort_keys=True) for v in values.values()}
         if len(fingerprints)>1: divergence.append({'testID':test,'contracts':values})
-    payload={'mode':rows[0]['mode'],'files':[str(Path(p).resolve()) for p in files], 'summary':summary, 'divergences':divergence, 'builds':manifests,
+    transitions, deltas = version_changes(by_contract, summary, set(new_runs or []), incompatible)
+    payload={'transitions':transitions, 'versionDeltas':deltas, 'provenance':provenance_report, 'mode':rows[0]['mode'],'files':[str(Path(p).resolve()) for p in files], 'summary':summary, 'divergences':divergence, 'builds':manifests,
         'conditions':'Serial contract blocks, fresh process/cold first load per block; warm model reuse within block; fixed order flat/typed/spans. Compilation excluded. No retries. CPU is not an iPhone benchmark.',
         'limitations':['Causal Swift corrections/harm require independently annotated raw semantic intent; unavailable, never inferred from PASS.', 'Grounded spans are source-consistent annotations, not proof of correct model role classification.', 'Flat production diagnostics combine semantic resolution and validation; split timings unavailable for control.']}
     output=Path(output); output.mkdir(parents=True,exist_ok=True)
@@ -140,9 +275,10 @@ def compare(files, output):
     columns=[c for c in CONTRACTS if c in summary]
     md='# Nudge contract comparison\n\nMode: '+payload['mode']+'\n\n'+payload['conditions']+'\n\n'
     md+='| Metric | '+' | '.join(columns)+' |\n|---|'+'---:|'*len(columns)+'\n'
-    keys=['attempts']+CLASSES+['jsonSyntaxRate','schemaRate','meanLatencyMS','medianLatencyMS','p95LatencyMS','meanEndToEndMS','meanLoadMS','meanPrefillMS','meanGenerationMS','meanFirstTokenMS','meanSystemTokens','meanInputTokens','meanOutputTokens','meanResidentMB','meanSwiftMS','meanDecodeMS','meanResolveMS','meanValidationMS','normalizations','groundedButUnsupported','groundedButUnsupportedRate']
+    keys=['attempts','nativeCalls','attemptedRuntimeCalls','nativeGenerationCalls','completedNativeGenerations','successfulNativeCalls','acceptedNativeCalls','rejectedNativeCalls','meanSuccessfulLatencyMS','medianSuccessfulLatencyMS','p95SuccessfulLatencyMS','meanAcceptedLatencyMS','medianAcceptedLatencyMS','p95AcceptedLatencyMS','meanRejectedLatencyMS','medianRejectedLatencyMS','p95RejectedLatencyMS','meanPreparationMS']+CLASSES+['jsonSyntaxRate','schemaRate','meanLatencyMS','medianLatencyMS','p95LatencyMS','meanEndToEndMS','meanLoadMS','meanPrefillMS','meanGenerationMS','meanFirstTokenMS','meanSystemTokens','meanInputTokens','meanOutputTokens','meanResidentMB','meanSwiftMS','meanDecodeMS','meanResolveMS','meanValidationMS','normalizations','groundedButUnsupported','groundedButUnsupportedRate']
     def fmt(v): return 'unavailable' if v is None else f'{v:.3f}' if isinstance(v,float) else str(v)
     for key in keys: md+='| '+key+' | '+' | '.join(fmt(summary[c][key]) for c in columns)+' |\n'
+    md+='\n## Version transitions\n\n```json\n'+json.dumps({'deltas':deltas,'cases':transitions,'provenance':provenance_report},ensure_ascii=False,indent=2)+'\n```\n'
     md+='\n'+'\n'.join('- '+v for v in payload['limitations'])+'\n\n## Divergent cases\n'
     for d in divergence:
         md+='\n### '+d['testID']+'\n'
@@ -157,6 +293,8 @@ def main():
     p.add_argument('--mode',choices=['fixture','native'],default='fixture')
     p.add_argument('--suite',choices=['smoke','regression'],default='regression')
     p.add_argument('--saved',action='append',help='results.jsonl path; repeat once per contract; no inference')
+    p.add_argument('--history','--cross-version',action='store_true',help='Allow disclosed experiment source changes; require runtime/config parity')
+    p.add_argument('--new-run',action='append',default=[],help='Explicit runID whose evidence was newly executed')
     p.add_argument('--output'); p.add_argument('--model')
     args=p.parse_args()
     root=Path(__file__).resolve().parent
@@ -172,7 +310,7 @@ def main():
             reports=list(directory.glob('*/results.jsonl'))
             if len(reports)!=1: raise RuntimeError('Expected exactly one run directory')
             files.append(str(reports[0]))
-    compare(files,output)
+    compare(files,output,history=args.history,new_runs=args.new_run)
 
 if __name__=='__main__':
     try: main()

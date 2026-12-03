@@ -33,6 +33,21 @@ contracts = sorted((lab / 'Sources/Contracts').glob('*.swift'))
 inputs += contracts + sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift')) + [Path(__file__), lab / 'runtime.lock.json', lab / 'control.lock.json']
 compiler = subprocess.check_output(['swiftc', '--version'], text=True, stderr=subprocess.STDOUT).strip()
 manifest = {'mode': mode, 'compiler': compiler, 'architecture': platform.machine(), 'sources': {str(p.relative_to(repo)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}}
+# Git identity is recorded per invocation; only source/config inputs determine dirty.
+source_commit = subprocess.check_output(['git', 'rev-parse', 'HEAD'], cwd=repo, text=True).strip()
+input_paths = [str(p.relative_to(repo)) for p in inputs]
+source_dirty = bool(subprocess.check_output(['git', 'status', '--porcelain', '--untracked-files=all', '--'] + input_paths, cwd=repo, text=True).strip())
+scoring_source = (lab / 'Sources/LLMLab/Comparison.swift').read_bytes().split(b'\n/// Descriptive failure categories')[0]
+manifest['scoringSHA256'] = hashlib.sha256(scoring_source).hexdigest()
+manifest.update(sourceCommit=source_commit, sourceDirty=source_dirty,
+                inferenceConfig=dict(cpu=True, sampling='greedy', context=2048, input=1536, output=512, batch=64, microbatch=64, threads=4),
+                adapterVersion='mac-cpu-v1')
+runtime_source = (repo / 'Nudge/LlamaRuntime.swift').read_text()
+adapter_needle = '#if targetEnvironment(simulator)\n            parameters.n_gpu_layers = 0'
+if runtime_source.count(adapter_needle) != 1:
+    fail('Runtime offload boundary changed; audit Mac CPU adapter.')
+manifest['runtimeAdapterSHA256'] = hashlib.sha256(runtime_source.replace(adapter_needle, '#if os(macOS)\n            parameters.n_gpu_layers = 0').encode()).hexdigest()
+
 flags = []
 if native:
     pin = json.loads((lab / 'runtime.lock.json').read_text())
@@ -44,7 +59,7 @@ if native:
     manifest['runtimeBinarySHA256'] = pin['macBinarySHA256']
     manifest['framework'] = str(framework)
     flags = ['-D', 'LLM_LAB_NATIVE', '-F', str(framework), '-framework', 'llama', '-Xlinker', '-rpath', '-Xlinker', str(framework)]
-fingerprint = hashlib.sha256(json.dumps(manifest, sort_keys=True).encode()).hexdigest()
+fingerprint = hashlib.sha256(json.dumps({k:v for k,v in manifest.items() if k not in ('sourceCommit','sourceDirty')}, sort_keys=True).encode()).hexdigest()
 marker = build / 'fingerprint'
 executable = build / 'LLMLab'
 if not executable.exists() or not marker.exists() or marker.read_text() != fingerprint:
