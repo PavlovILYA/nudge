@@ -1,0 +1,22 @@
+{
+  "sourceCommit": "166250ab7c363fef2404d557dbb4e71552163d13",
+  "attempts": 30,
+  "completedGenerations": 29,
+  "counts": {
+    "flat-opt-v1": {
+      "RUNTIME_FAILURE": 1,
+      "PASS": 3,
+      "FALSE_REJECTION": 2,
+      "SAFE_REJECTION": 4
+    },
+    "spans-v4": {
+      "PASS": 6,
+      "SAFE_REJECTION": 4
+    },
+    "typed-v4": {
+      "PASS": 6,
+      "SAFE_REJECTION": 4
+    }
+  },
+  "runnerMetadata": "Relaunch overwrote status; original native attempts preserved; no repeated generation"
+}

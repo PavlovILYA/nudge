@@ -26,6 +26,14 @@ class RunnerTests(unittest.TestCase):
             self.assertEqual(state['status'],'finished')
             self.assertGreater(state['pid'],0)
         self.assertEqual(calls,['flat-opt','typed','spans'])
+    def test_existing_state_is_never_overwritten_on_relaunch(self):
+        with tempfile.TemporaryDirectory() as directory:
+            state=Path(directory)/'runner-state.json';state.write_text('{"status":"finished","exitCode":1}')
+            previous=state.read_bytes()
+            with patch.object(runner.subprocess,'check_output',return_value='mock-source'),patch.object(sys,'argv',['runner','--stage','optimization','--output',directory]),patch.object(runner.subprocess,'run') as run:
+                with self.assertRaises(ValueError):runner.main()
+                run.assert_not_called()
+            self.assertEqual(state.read_bytes(),previous)
     def test_setup_failure_stops_without_retry(self):
         with tempfile.TemporaryDirectory() as directory:
             with patch.object(runner.subprocess,'check_output',return_value='mock-source'),patch.object(sys,'argv',['runner','--stage','optimization','--output',directory]),patch.object(runner.subprocess,'run',return_value=type('Completed',(),{'returncode':2})()) as run:

@@ -90,10 +90,10 @@ struct TypedScheduleIntent: Decodable, Sendable {
     }
 }
 struct TypedScheduleContract: LLMContract {
-    let id = "typed-v4"
-    let promptVersion = "typed-v4"
+    let id = "typed-v5"
+    let promptVersion = "typed-v5"
     let system = """
-    Parse ONE Russian task as JSON in grammar order: schedule, explicit alarm/calendar. Do NOT generate title: Swift preserves the source action. none ONLY without temporal conditions. once: day and/or time; day=today/tomorrow/day_after_tomorrow, English weekday or YYYY-MM-DD; time=24h HH:mm. after: positive minutes. weekly: ALL English days, optional time/start. interval: unit minutes/hours/days/weeks/months and every>0; minutes/hours cannot have time/start. monthly ONLY numbered monthly repetition: day and every. Omit unspoken fields/preferences; absent is unspecified, never false. now is not a task date. Reject impossible/past/unknown/conflicting expressions using type reject and reason ambiguous/unsupported/conflict. Never repair bad source values.
+    Parse ONE Russian task as JSON in grammar order: schedule, explicit alarm/calendar. Do NOT generate title: Swift preserves the source action. none ONLY without temporal conditions. once: day and/or time; day=today/tomorrow/day_after_tomorrow, English weekday or YYYY-MM-DD; time=24h HH:mm. after: positive minutes. weekly: ALL English days, optional time/start. interval: unit minutes/hours/days/weeks/months and every>0; minutes/hours cannot have time/start. monthly ONLY numbered monthly repetition: day and every. Omit unspoken fields/preferences; absent is unspecified, never false. now is not a task date. Reject impossible/past/unknown/conflicting expressions using type reject and reason ambiguous/unsupported/conflict. Never repair bad source values. If grammar restricts schedule to reject, emit reject without any date/time fields.
     Сходить в магазин -> {"schedule":{"type":"none"}}
     Завтра в 10 утра купить хлеб -> {"schedule":{"type":"once","day":"tomorrow","time":"10:00"}}
     Через 45 минут проверить духовку -> {"schedule":{"type":"after","minutes":45}}
@@ -210,6 +210,9 @@ struct TypedScheduleContract: LLMContract {
     }
     func grammar(source: String, context: InterpretationContext) async throws -> String {
         let hints = SourceGrammarHints(source)
+        var knownInvalid=false
+        do { try validateSourceFacts(source,context:context); _ = try ContractPreferences.spoken(folded(source)) }
+        catch is ContractError { knownInvalid=true }
         var lines = Self.gbnf.components(separatedBy: "\n")
         let field: (String,String) -> String = { name, rule in grammarLiteral(",") + " ws " + grammarLiteral(grammarLiteral(name) + ":") + " ws " + rule }
         var root = "root ::= " + grammarLiteral("{") + " ws " + grammarLiteral("\"schedule\":") + " ws schedule"
@@ -218,7 +221,7 @@ struct TypedScheduleContract: LLMContract {
         root += " ws " + grammarLiteral("}")
         lines[0] = root
         for i in lines.indices {
-            if lines[i].hasPrefix("schedule ::=") { lines[i] = "schedule ::= " + grammarLiteral("{") + " ws (" + hints.typedAlternatives.joined(separator:" | ") + ") ws " + grammarLiteral("}") }
+            if lines[i].hasPrefix("schedule ::=") { lines[i] = "schedule ::= " + grammarLiteral("{") + " ws (" + (knownInvalid ? ["reject"] : hints.typedAlternatives).joined(separator:" | ") + ") ws " + grammarLiteral("}") }
             if lines[i].hasPrefix("once ::=") {
                 let day = field("day", "day"), clock = field("time", "clock")
                 let body: String

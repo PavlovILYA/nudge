@@ -1,0 +1,11 @@
+{
+  "iterationID": "opt-1-20261203T185037Z-64ca30",
+  "iterationNumber": 1,
+  "pid": 99884,
+  "startedAt": "2026-12-03T19:46:03.153828+00:00",
+  "status": "failed",
+  "exitCode": 2,
+  "sourceCommit": "166250ab7c363fef2404d557dbb4e71552163d13",
+  "finishedAt": "2026-12-03T19:46:03.164747+00:00",
+  "activeContract": null
+}

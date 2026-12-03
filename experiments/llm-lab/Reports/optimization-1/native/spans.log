@@ -1,0 +1,31 @@
+Run 2026-12-03T18-55-52Z-A4F2C708 mode=native contract=spans-v4 cases=10 output=/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-1-20261203T185037Z-64ca30/optimization/spans/2026-12-03T18-55-52Z-A4F2C708
+[PASS] undated_shop
+[PASS] relative_45
+[PASS] tomorrow_milk_late_clock
+[PASS] heldout_v03
+[PASS] heldout_v06
+[PASS] heldout_v07
+[SAFE_REJECTION] heldout_r01
+[SAFE_REJECTION] heldout_r02
+[SAFE_REJECTION] heldout_r08
+[SAFE_REJECTION] dst_missing_wall_clock
+
+# LLM Lab 2026-12-03T18-55-52Z-A4F2C708
+
+Contract: spans-v4. Fixed contexts; exact final draft comparison.
+
+Correct: 10/10 (100.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 6 |
+| SAFE_REJECTION | 4 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 10/10. Runtime mean: 8533.1 ms; median: 8110.0 ms; p95 (nearest rank): 13402.6 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-1-20261203T185037Z-64ca30/optimization/spans/2026-12-03T18-55-52Z-A4F2C708/report.md

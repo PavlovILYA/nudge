@@ -96,15 +96,12 @@ struct RussianTemporalParser {
     }
 }
 struct TemporalSpansContract: LLMContract {
-    let id = "spans-v4"
-    let promptVersion = "spans-v4"
+    let id = "spans-v5"
+    let promptVersion = "spans-v5"
     let system = """
-    Extract temporal/control spans from ONE Russian task as JSON in grammar order: dateText, timeText, repeatText, preferenceText. Copy exact COMPLETE source fragments. Do not output an action/title: Swift preserves the remaining source words. Omit absent roles; {} is valid for an undated task. Never empty strings, computed dates, context values or paraphrases. Never split a repetition or omit selected weekdays. Unknown or conflicting clauses must stay intact in their role for Swift validation.
-    Сходить в магазин -> {}
-    Напомни завтра в 12:00 позвонить маме -> {"dateText":"завтра","timeText":"в 12:00"}
-    Каждый понедельник и пятницу в 09:00 заниматься спортом -> {"timeText":"в 09:00","repeatText":"Каждый понедельник и пятницу"}
+    Copy COMPLETE temporal/control fragments from ONE Russian task into JSON: dateText, timeText, repeatText, preferenceText, in grammar order. No action/title, paraphrase, arithmetic, invented values or empty fields. Omit absent roles; {} for no schedule. Keep invalid dates/clocks, conflicts and unknown repetitions EXACTLY as spoken; Swift validates. Include the whole repetition and ALL weekdays; keep date/time prepositions and qualifiers. now is context, not source text. End after JSON.
     Купить завтра хлеб в 10 утра без будильника -> {"dateText":"завтра","timeText":"в 10 утра","preferenceText":"без будильника"}
-    Через 45 минут проверить духовку -> {"dateText":"Через 45 минут"}
+    Каждую последнюю пятницу в 13:45 отправлять ведомость -> {"timeText":"в 13:45","repeatText":"Каждую последнюю пятницу"}
     """
     func decode(_ json: String) throws -> TemporalSpansIntent { try contractDecode(TemporalSpansIntent.self, json: json) }
     /// A unique, whole-word span must occur in the normalized source. Removed spans

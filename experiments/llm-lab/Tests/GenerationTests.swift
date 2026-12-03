@@ -88,5 +88,15 @@ func runGenerationTests(root: URL) async throws {
         let title=try SourceAction.extract(source:source,locale:context.locale)
         try check(title==expected,"source action preservation: " + source)
     }
+    let optFlatGrammar = try await OptimizedFlatContract().grammar(source:"Завтра в 11:10 обсудить смету без будильника и без календаря",context:context)
+    let optRoot=optFlatGrammar.components(separatedBy:"\n")[0]
+    try check(!optRoot.contains("issues") && !optRoot.contains("weekday"),"supported Flat sources must not invite issues or invented weekday")
+    let invalidTypedGrammar=try await typed.grammar(source:"31 апреля 2027 года оформить страховку",context:context)
+    let invalidSchedule=invalidTypedGrammar.components(separatedBy:"\n").first { $0.hasPrefix("schedule ::=") } ?? ""
+    try check(invalidSchedule.contains("reject") && !invalidSchedule.contains("once"),"impossible source must not generate a repaired typed date")
+    for source in ["Позвонить в компанию А","Завтра в 15:20 позвонить в компанию А без будильника"] {
+        let title=try SourceAction.extract(source:source,locale:context.locale)
+        try check(title=="Позвонить в компанию А","action-final named letter must not be deleted as conjunction")
+    }
     print("PASS: source-aware generation and grounding regression checks")
 }

@@ -31,7 +31,7 @@ enum SourceAction {
         for range in occupied.rangeView.reversed() {
             if let r = Range(NSRange(location:range.lowerBound,length:range.count),in:residual) { residual.replaceSubrange(r,with:" ") }
         }
-        residual = residual.replacingOccurrences(of:#"(?:[,;]\s*(?:но|и|а)?|\s+(?:но|и|а))\s*$"#,with:"",options:[.regularExpression,.caseInsensitive])
+        residual = residual.replacingOccurrences(of:#"[,;]\s*(?:но|и|а)?\s*$"#,with:"",options:[.regularExpression,.caseInsensitive])
         let action = RuleBasedInterpreter().cleanTitle(residual,locale:locale)
         guard !action.isEmpty else { throw ContractError("title_missing", "Missing source action") }
         guard !TemporalCueInventory(action).any, !SourceGrammarHints(action).uncertainTemporal else {

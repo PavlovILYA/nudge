@@ -13,6 +13,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--stage',choices=['all','smoke','heldout','regression','optimization'],default='all')
     parser.add_argument('--output',required=True)
+    parser.add_argument('--iteration',type=int,choices=[1,2,3],default=1,help='Optimization iteration, never an automatic loop')
     args=parser.parse_args()
     root=Path(__file__).resolve().parent
     output=Path(args.output).resolve()
@@ -21,7 +22,9 @@ def main():
     stages=[('smoke',['typed','spans'],8),('heldout',['flat','typed','spans'],16),('regression',['typed','spans'],51)]
     if args.stage=='optimization':
         stages=[('optimization',['flat-opt','typed','spans'],10)]
-    state={'iterationID':output.name,'iterationNumber':1 if args.stage=='optimization' else None,'pid':os.getpid(),'startedAt':datetime.now(timezone.utc).isoformat(),'status':'running','exitCode':None,'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()}
+    statefile=output/'runner-state.json'
+    if statefile.exists(): raise ValueError('Runner state already exists; choose a fresh output directory')
+    state={'iterationID':output.name,'iterationNumber':args.iteration if args.stage=='optimization' else None,'pid':os.getpid(),'startedAt':datetime.now(timezone.utc).isoformat(),'status':'running','exitCode':None,'sourceCommit':subprocess.check_output(['git','rev-parse','HEAD'],cwd=root,text=True).strip()}
     statefile=output/'runner-state.json'
     def save_state():
         temporary=statefile.with_suffix('.tmp');temporary.write_text(json.dumps(state,indent=2)+'\n');temporary.replace(statefile)
@@ -37,7 +40,7 @@ def main():
             for contract in contracts:
                 command=[str(root/'lab'),'test','--mode','native','--contract',contract,'--suite','smoke' if stage=='smoke' else 'regression','--output',str(directory/contract)]
                 if stage=='optimization':
-                    command+=['--dataset',str(root/'Datasets/optimization-1/dataset.json'),'--catalog',str(root/f'Datasets/optimization-1/{"flat" if contract=="flat-opt" else contract}.json')]
+                    command+=['--dataset',str(root/f'Datasets/optimization-{args.iteration}/dataset.json'),'--catalog',str(root/f'Datasets/optimization-{args.iteration}/{"flat" if contract=="flat-opt" else contract}.json')]
                 if stage=='heldout': command+=['--dataset',str(root/'Datasets/heldout-v3.json'),'--catalog',str(root/f'Fixtures/heldout-v3-{contract}.json')]
                 state.update(activeContract=contract,activeStage=stage);save_state()
                 (output/'protocol-progress.json').write_text(json.dumps({'activeContract':contract,'completed':record},indent=2)+'\n')
