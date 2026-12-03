@@ -16,7 +16,7 @@ cd experiments/llm-lab
 
 Fixture mode **does not load or download GGUF or llama.framework**. First compilation takes roughly a minute on the development Intel Mac; subsequent unchanged runs use a content/toolchain-keyed binary under ignored `build/llm-lab/fixture`. Fixture execution itself takes seconds. `Fixtures/flat.json` contains synthetic canonical responses plus explicitly labelled historical errors that current Swift can safely normalize. `Fixtures/reported.json` overlays original bad model responses on the **same unchanged valid-command oracles**. These are expected to produce FALSE_REJECTION; they are not relabelled safe just because a validator notices a missing hour. This second command deliberately exits 1. Its rejection/raw-JSON behavior is asserted by `self-test`.
 
-One known production finding is retained in the default full fixture suite: `explicit_calendar_on` produces a WRONG_ACCEPTANCE title. Consequently the initial full fixture run exits 1, not a fabricated all-green result. See Reports/README.md and the checked-in baseline summary. Do not edit the oracle to include the instruction “добавь в календарь”.
+The original baseline found a production WRONG_ACCEPTANCE in `explicit_calendar_on`. Production source-action extraction now excludes clear trailing Calendar/alarm control clauses, preserving quoted text and literal task words. The unchanged 51-case fixture suite passes with **41 PASS + 10 SAFE_REJECTION**, exit 0. See Reports/README.md for both the original baseline and the subsequent fix report. The oracle was never changed to include “добавь в календарь”.
 
 ### Native setup (explicit, once)
 
@@ -99,6 +99,6 @@ Reports contain full input and generated text, regardless of the app's Settings 
 
 ## CI and limits
 
-The existing Simulator job runs harness checks and fixture smoke as blocking checks, with no framework/model download. Full fixture quality runs separately as **non-blocking**, because the retained production defect is a real WRONG_ACCEPTANCE. Its explicit outcome goes to the Actions summary and reports to `LLM-Lab-Fixtures`; it is not described as passing. No additional runner is required. Native suites are manual on Mac.
+The existing Simulator job runs harness checks, fixture smoke and the **complete standard fixture regression as required checks**, with no framework/model download. The full suite has no continue-on-error: any nonzero exit fails CI. Its outcome goes to the Actions summary and reports to `LLM-Lab-Fixtures`. Historical reported JSON remains a separate self-test input with asserted expected failures, not an all-green quality requirement. No additional runner is required. Native suites are manual on Mac.
 
 This lab tests text extraction and Swift parameters. It cannot prove microphone quality, device Metal performance/memory, AlarmKit delivery/background behavior, EventKit persistence, SwiftData migration, widget launch or Sideloadly installation. Keep physical iPhone acceptance for those system integrations.
