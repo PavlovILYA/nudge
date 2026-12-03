@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Compile original core files; generate ONLY platform adapters in ignored build storage."""
 import hashlib
+import fcntl
 import json
 import os
 from pathlib import Path
@@ -22,6 +23,10 @@ native = '--mode' in sys.argv and sys.argv[sys.argv.index('--mode') + 1:][:1] ==
 mode = 'native' if native else 'fixture'
 build = repo / 'build/llm-lab' / mode
 build.mkdir(parents=True, exist_ok=True)
+# Concurrent CLI starts must not rewrite compiler inputs in the shared cache.
+# CLOEXEC releases this lock when Python execs the completed Swift executable.
+build_lock = (build / 'build.lock').open('w')
+fcntl.flock(build_lock, fcntl.LOCK_EX)
 core = [repo / 'Nudge' / name for name in ['LLMReminderIntent.swift', 'ReminderInterpreter.swift', 'RecurrenceRule.swift', 'TaskDateRules.swift']]
 inputs = core + [repo / 'Nudge' / name for name in ['LLMDiagnostics.swift', 'AlarmSound.swift', 'LlamaRuntime.swift']]
 contracts = sorted((lab / 'Sources/Contracts').glob('*.swift'))

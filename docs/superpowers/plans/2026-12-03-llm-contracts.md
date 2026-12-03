@@ -10,8 +10,8 @@
 
 ## Tasks
 
-- [ ] 1. Add decoder/resolver safety tests, observe missing implementation; implement independent contracts and shared calendar primitives. Check source spans, unknown/null/incompatible fields, impossible dates, DST, source omissions, literal numbers and settings conflicts.
-- [ ] 2. Add contract selection, per-contract fixtures, stage diagnostics, saved-result comparison. Preserve old CLI and all Flat tests. Verify complete fixture suites and negative checks.
+- [x] 1. Add decoder/resolver safety tests, observe missing implementation; implement independent contracts and shared calendar primitives. Check source spans, unknown/null/incompatible fields, impossible dates, DST, source omissions, literal numbers and settings conflicts.
+- [x] 2. Add contract selection, per-contract fixtures, stage diagnostics, saved-result comparison. Preserve old CLI and all Flat tests. Verify complete fixture suites and negative checks.
 - [ ] 3. Add explicit iOS SDK typecheck CI using production domain source and platform adapters; keep implementations outside shipping target. Pin control source hashes.
 - [ ] 4. Freeze contract version and execute sequential real native smoke (8 cases each), preserving raw JSON, partial results and runtime metrics. Full regression if resources permit; no tuning after measurement.
 - [ ] 5. Generate comparison and architectural report, review diff, commit/push focused feature branch, create PR, inspect Actions. Do not merge.
@@ -23,3 +23,14 @@
 - Unknown schema fields and explicit null preferences must not silently disappear.
 - Day-only recurrence, elapsed intervals and DST must preserve production domain semantics.
 - Unavailable metrics and unexecuted native attempts must remain explicit rather than becoming zero/success.
+
+## Review and execution ledger
+
+- V1 self-tests and all three deterministic 51-case fixture suites passed.
+- Independent review reproduced missing noon/midnight/word-clock/weekday cue guards, duplicate-key acceptance, incorrect Flat schema-rate attribution, unsafe saved-output overwrite and insufficient provenance checking.
+- V1 native stopped deliberately after 8 Flat + 2 Typed completed attempts. Original JSONL and build/context snapshots are retained in Reports/contract-comparison-v1-aborted; source state is commit 0499c34. No v1 Spans native attempts, no complete v1 three-way quality conclusion.
+- Review omission tests observed RED (midnight silently accepted), then GREEN after explicitly versioning typed-v2/spans-v2. Duplicate root/nested/escaped-equivalent keys are rejected before Foundation decoding.
+- Offline comparison tests observed four RED failures for stage counting, overwrite, sampler and provenance; all nine now GREEN.
+- Concurrent CLI build regression verified: two starts both pass; exactly one compiler invocation under flock.
+- New schemas/prompts remain v1; resolver/decoder v2 is a safety correction, not native-output-driven tuning. Control source hashes/oracles/inference settings unchanged.
+- Native v2 smoke must use the final frozen source snapshot; no local compilations alongside inference.

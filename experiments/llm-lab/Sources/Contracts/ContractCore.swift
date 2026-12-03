@@ -48,6 +48,21 @@ extension KeyedDecodingContainer where Key == ContractKey {
 }
 func contractDecode<T: Decodable>(_ type: T.Type, json: String) throws -> T {
     guard json.utf8.count <= 16384 else { throw ContractError("json_schema", "Output exceeds 16 KiB") }
+    // Foundation collapses duplicate object keys before Decodable sees them.
+    // Validate syntax first, then inspect raw JSON string tokens to reject ambiguity.
+    _ = try JSONSerialization.jsonObject(with: Data(json.utf8))
+    let regex = try NSRegularExpression(pattern: #""(?:[^"\\]|\\.)*"|[{}\[\]:]"#)
+    let tokens = regex.matches(in: json, range: NSRange(json.startIndex..., in: json)).compactMap { Range($0.range, in: json).map { String(json[$0]) } }
+    var objects: [Set<String>?] = []
+    for (index, token) in tokens.enumerated() {
+        if token == "{" { objects.append([]) }
+        else if token == "[" { objects.append(nil) }
+        else if token == "}" || token == "]" { if !objects.isEmpty { objects.removeLast() } }
+        else if token.hasPrefix("\""), index+1 < tokens.count, tokens[index+1] == ":", !objects.isEmpty, objects[objects.count-1] != nil {
+            let key = try JSONDecoder().decode(String.self, from: Data(token.utf8))
+            guard objects[objects.count-1]!.insert(key).inserted else { throw ContractError("json_schema_field", "Duplicate key: " + key) }
+        }
+    }
     return try JSONDecoder().decode(type, from: Data(json.utf8))
 }
 func contractMS(_ start: ContinuousClock.Instant) -> Double {
@@ -145,3 +160,27 @@ boolean ::= "true" | "false"
 positive ::= [1-9] [0-9]{0,5}
 ws ::= [ \t\n\r]{0,2}
 """#
+
+/// Conservative lexical inventory only: no calendar values, no Flat normalization.
+/// Both independent resolvers must refuse to lose a clearly temporal condition.
+struct TemporalCueInventory {
+    static let weekdayPattern = #"\b(?:в|на) (?:понедельник|вторник|среду|четверг|пятницу|субботу|воскресенье)\b"#
+    static let clockPattern = #"\b(?:в|на) (?:[0-9]{1,2}(?::[0-9]{2})?(?![0-9:]|\s+раз\p{L}*\b)|полночь|полдень|(?:ноль|один|два|две|три|четыре|пять|шесть|семь|восемь|девять|десять|одиннадцать|двенадцать|тринадцать|четырнадцать|пятнадцать|шестнадцать|семнадцать|восемнадцать|девятнадцать|двадцать|тридцать)\b)|\b[0-9]{1,2}:[0-9]{2}\b"#
+    static let dayPattern = #"\b(?:сегодня|завтра|послезавтра)\b|\b[0-9]{1,2} (?:января|февраля|марта|апреля|мая|июня|июля|августа|сентября|октября|ноября|декабря)\b"#
+    static let repeatPattern = #"\b(?:кажд\p{L}*|ежедневно|еженедельно|ежемесячно|по \p{L}+(?:ам|ям))\b"#
+    static let vaguePattern = #"\b(?:позже|попозже|потом|скоро|вечером|утром|ночью)\b|\b(?:на|в) (?:следующ\p{L}*|будущ\p{L}*) (?:недел\p{L}*|месяц\p{L}*|год\p{L}*)\b"#
+    let clock: Bool
+    let day: Bool
+    let elapsed: Bool
+    let repetition: Bool
+    let vague: Bool
+    init(_ text: String) {
+        let source = folded(RuleBasedInterpreter.normalizedTranscript(text))
+        clock = hasPattern(Self.clockPattern, source)
+        day = hasPattern(Self.dayPattern, source) || hasPattern(Self.weekdayPattern, source)
+        elapsed = hasPattern(#"\bчерез\b"#, source)
+        repetition = hasPattern(Self.repeatPattern, source)
+        vague = hasPattern(Self.vaguePattern, source)
+    }
+    var any: Bool { clock || day || elapsed || repetition || vague }
+}

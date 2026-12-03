@@ -26,6 +26,7 @@ struct AttemptResult: Encodable {
     let wallMS: Double
     var trace: ContractTrace? = nil
     var errorCode: String? = nil
+    var errorCategories: [String] = []
 }
 func parsedRawFields(_ json: String?) -> [String:String]? {
     guard let json, let value = try? JSONSerialization.jsonObject(with:Data(json.utf8)) as? [String:Any] else { return nil }

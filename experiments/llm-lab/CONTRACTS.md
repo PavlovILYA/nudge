@@ -1,4 +1,4 @@
-# Three-contract experiment v1
+# Three-contract experiment v2
 
 This experiment uses the unchanged 51-case `Datasets/regression.json` oracle. A synthetic fixture is a test of Swift, **not evidence of LLM quality**. The baseline, model, runtime, inference settings and app version are unchanged.
 
@@ -23,6 +23,10 @@ Portable Swift files to reuse on iPhone, directly:
 - `Sources/Contracts/FlatContract.swift`: control adapter and selection helper; no Flat algorithm copy.
 
 These compile with the existing production domain sources. They import **Foundation only**, implement no persistence, and are outside the Xcode project/synchronized Nudge directory. They are never packaged in the shipping IPA. Future integration consists of including the selected Swift files and domain types, supplying `InterpretationContext`, then choosing the contract around the existing runtime call. `check-ios.py` compiles the **exact files** for arm64 iOS 26 with `swiftc -typecheck`, using the audited platform-only adapters. No fake ReminderDraft or RecurrenceRule is used. Locally a CLT-only installation cannot perform the iOS SDK check; the required Actions step supplies Xcode.
+
+## Versions and review
+
+The JSON schemas and compact prompts remain schema-v1. Resolver/decoder versions are **typed-v2** and **spans-v2** after independent review found missing cue guards and duplicate JSON-key acceptance. The initial incomplete native v1 attempt is preserved under `Reports/contract-comparison-v1-aborted/`; it is not pooled into v2 metrics. V2 rejects duplicate keys, including escaped-equivalent names, at every object depth before decoding. The shared lexical cue inventory computes no dates and does not normalize Flat fields. Each resolver remains independent. Unsupported explicit cues such as later/evening/next week require clarification rather than silently becoming an undated task.
 
 ## Contracts
 
@@ -86,7 +90,7 @@ python3 check-ios.py                         # Xcode with iOS SDK required
   --output /path/offline-comparison
 ```
 
-`test` keeps exit 0 for all correct, 1 for quality failures, 2 for setup failure. `compare` continues on individual quality failures, generates the comparison, and exits 0 when aggregation succeeds; setup/comparability failures exit 2. Compare exit 0 never implies good model quality. Fixture overlays remain fixture-only. Existing fixtures and independent new JSON fixtures go through each actual decoder/resolver; no new-format JSON is converted to Flat. Use explicit `--output` directories to keep runs separated. Saved comparisons require the adjacent original `dataset.json`, refuse duplicate attempts and differing contexts/oracles/model/runtime/mode, and can represent partial case sets explicitly.
+`test` keeps exit 0 for all correct, 1 for quality failures, 2 for setup failure. `compare` continues on individual quality failures, generates the comparison, and exits 0 when aggregation succeeds; setup/comparability failures exit 2. Compare exit 0 never implies good model quality. Fixture overlays remain fixture-only. Existing fixtures and independent new JSON fixtures go through each actual decoder/resolver; no new-format JSON is converted to Flat. Use explicit `--output` directories to keep runs separated. Saved comparisons require the adjacent original `dataset.json`, refuse duplicate attempts and differing contexts/oracles/model/runtime/mode, and can represent partial case sets explicitly. Existing comparison outputs are never overwritten. Shared runtime/domain/config source hashes, compiler/CPU architecture, sampler and prompt versions within each contract must agree.
 
 Each test run flushes original raw output and processing result after every attempt. Timestamp/UUID directories preserve repeats independently. Comparison writes `comparison.md`, `comparison.json` (summaries, divergences, provenance) and a combined `results.jsonl`. It lists cases where either classification **or actual draft** differs. Run-level reports retain each full JSON and final field difference.
 

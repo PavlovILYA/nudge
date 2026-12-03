@@ -11,7 +11,7 @@ import subprocess
 import sys
 import uuid
 
-CONTRACTS = ['flat-0.6.0.6', 'typed-v1', 'spans-v1']
+CONTRACTS = ['flat-0.6.0.6', 'typed-v1', 'typed-v2', 'spans-v1', 'spans-v2']
 CLASSES = ['PASS','SAFE_REJECTION','FALSE_REJECTION','WRONG_ACCEPTANCE','UNEXPECTED_SUCCESS','RUNTIME_FAILURE']
 
 def mean(values):
@@ -38,7 +38,12 @@ def summarize(rows):
         except (ValueError,TypeError): pass
     # Flat's existing decoder timing is set even on a failed decode. The stage and
     # error code determine schema acceptance, not the presence of that timer.
-    schema = sum((r.get('trace') or {}).get('schemaValid', bool((r.get('diagnostic') or {}).get('decodeMS') is not None and not str(r.get('errorCode') or r.get('error','')).startswith(('json_', 'schema')))) for r in json_rows)
+    def schema_accepted(r):
+        trace=r.get('trace')
+        if trace is not None: return bool(trace.get('schemaValid'))
+        d=r.get('diagnostic') or {}
+        return d.get('decodeMS') is not None and not (d.get('status')=='failed' and d.get('stage')=='jsonDecoding')
+    schema = sum(schema_accepted(r) for r in json_rows)
     swift=[]
     for r in rows:
         if r.get('trace'):
@@ -58,9 +63,12 @@ def summarize(rows):
         'groundedSpans':len(grounded), 'groundedButUnsupported':unsupported,
         'groundedButUnsupportedRate':unsupported/len(grounded) if grounded else None,
         'modelErrorsCorrected':None, 'swiftErrorsIntroduced':None,
-        'errorCodes':dict(codes), 'fieldDifferences':dict(differences)}
+        'errorCodes':dict(codes), 'fieldDifferences':dict(differences), 'errorCategories':dict(Counter(c for r in rows for c in r.get('errorCategories',[])))}
 
 def compare(files, output):
+    targets=[(Path(output)/name).resolve() for name in ['results.jsonl','comparison.json','comparison.md']]
+    if any(Path(file).resolve() in targets for file in files): raise ValueError('Output would overwrite original evidence')
+    if any(path.exists() for path in targets): raise ValueError('Output would overwrite existing comparison; choose a fresh directory')
     rows=[]
     for file in files:
         with Path(file).open() as stream:
@@ -71,6 +79,12 @@ def compare(files, output):
     # Never silently pool fixtures/native, retries, or differing model versions.
     for key in ['mode','modelSHA256','runtimeCommit','modelRevision']:
         if len({r[key] for r in rows}) != 1: raise ValueError('Incomparable '+key)
+    samplers={(r.get('diagnostic') or {}).get('metrics',{}).get('sampler','greedy') for r in rows}
+    if len(samplers)!=1: raise ValueError('Incomparable sampler settings')
+    versions={}
+    for r in rows:
+        versions.setdefault(r['contract'],set()).add(r['promptVersion'])
+    if any(len(v)!=1 for v in versions.values()): raise ValueError('Incomparable promptVersion within contract')
     by_contract={}
     for r in rows:
         c=r['contract']
@@ -94,8 +108,18 @@ def compare(files, output):
             if c['id'] in contexts and contexts[c['id']] != fingerprint: raise ValueError('Different fixed context/oracle: '+c['id'])
             contexts[c['id']]=fingerprint
         manifest=Path(file).parent/'build-info.json'
-        if manifest.exists(): manifests.append(json.loads(manifest.read_text()))
-    # Host/build provenance stays visible. Source differences are not erased.
+        if not manifest.exists(): raise ValueError('Missing build provenance beside '+str(file))
+        manifests.append(json.loads(manifest.read_text()))
+    # All shared domain/runtime/configuration inputs and CPU/toolchain must agree.
+    provenance=[]
+    for m in manifests:
+        sources=m.get('sources',{})
+        if 'Nudge/LlamaRuntime.swift' not in sources or 'experiments/llm-lab/build.py' not in sources:
+            raise ValueError('Incomplete runtime provenance')
+        shared={k:v for k,v in sources.items() if k.startswith('Nudge/') or k.endswith(('build.py','runtime.lock.json','control.lock.json','Inference.swift'))}
+        provenance.append({'sources':shared, **{k:m.get(k) for k in ['mode','compiler','architecture','runtimeBinarySHA256']}})
+    if any(p!=provenance[0] for p in provenance[1:]): raise ValueError('Incomparable shared runtime/build provenance')
+    # Contract-specific source hashes stay visible, but naturally differ across contracts.
     summary={c:summarize(list(g.values())) for c,g in by_contract.items()}
     divergence=[]
     for test in all_ids:
@@ -118,7 +142,7 @@ def compare(files, output):
     for d in divergence:
         md+='\n### '+d['testID']+'\n'
         for c,v in d['contracts'].items(): md+='\n- '+c+': '+v['classification']+'; '+str(v.get('error') or '; '.join(v.get('differences') or []) or 'draft differs')+'\n'
-    md+='\n## Error attribution\n\nDecode failures belong to model/schema output. Grounding failures belong to extraction. Parser unsupported is a Swift coverage limit; field mismatches remain visible without automatically attributing them to either stage.\n\n```json\n'+json.dumps({c:{k:summary[c][k] for k in ['errorCodes','fieldDifferences']} for c in columns},ensure_ascii=False,indent=2)+'\n```\n'
+    md+='\n## Error attribution\n\nDecode failures belong to model/schema output. Grounding failures belong to extraction. Parser unsupported is a Swift coverage limit; field mismatches remain visible without automatically attributing them to either stage.\n\n```json\n'+json.dumps({c:{k:summary[c][k] for k in ['errorCodes','fieldDifferences','errorCategories']} for c in columns},ensure_ascii=False,indent=2)+'\n```\n'
     (output/'comparison.md').write_text(md)
     print(md.split('## Divergent')[0]); print('Comparison:', output/'comparison.md')
     return payload

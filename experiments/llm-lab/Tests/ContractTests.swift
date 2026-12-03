@@ -17,6 +17,9 @@ func runContractTests(root: URL) async throws {
         #"{"title":"X","schedule":{"type":"once"}}"#,
         #"{"title":"X","schedule":{"type":"none"},"alarm":null}"#,
         #"{"title":"X","schedule":{"type":"none"},"extra":1}"#,
+        #"{"title":"X","schedule":{"type":"none"},"alarm":false,"alarm":true}"#,
+        #"{"title":"X","schedule":{"type":"none","type":"after","minutes":1}}"#,
+        #"{"title":"X","schedule":{"type":"none"},"alarm":false,"\u0061larm":true}"#,
         #"{"title":"X"}"#, "{"
     ]
     for json in badTyped {
