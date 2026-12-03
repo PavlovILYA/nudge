@@ -175,7 +175,24 @@ struct LLMReminderIntent: Decodable, Sendable {
             // Remove the complete selected-day clause; leaving “и пятницу” contaminates both action and grammar confidence.
             phrase = phrase.replacingOccurrences(of: #"\bкажд(?:ый|ую|ое)\s+(?:"# + names + #")(?:\s*(?:,|и)\s*(?:"# + names + #"))*\b"#, with:" ", options:[.regularExpression,.caseInsensitive])
         }
-        phrase = phrase.replacingOccurrences(of: #"(?:\bно\s+)?\b(?:без\s+(?:будильника|сигнала|календаря)|не\s+(?:ставь|включай)\s+будильник|не\s+добавляй\s+в\s+календарь)\b"#, with:" ", options:[.regularExpression,.caseInsensitive])
+        // Only clear trailing control clauses are excluded from action evidence. Quoted text
+        // and infinitive actions such as “добавить встречу в календарь” are left intact.
+        if !contains(#"[«»\"'“”„‘’]"#, source) {
+            let controls = #"(?:(?:добавь|запиши)\s+(?:(?:это|задачу|напоминание|событие)\s+)?в\s+календарь|(?:включи|поставь)\s+будильник|не\s+(?:ставь|включай)\s+будильник|не\s+добавляй\s+в\s+календарь|без\s+(?:будильника|сигнала|календаря)|с\s+будильником)"#
+            let suffix = #"(?:[,;]\s*(?:(?:и|а|но)\s+)?|\s+(?:и|а|но)\s+)"# + controls + #"[.!?]?\s*$"#
+            let objectWords = #"\b(?:будильник\p{L}*|календар\p{L}*|сигнал\p{L}*)\b"#
+            while let range = phrase.range(of:suffix,options:[.regularExpression,.caseInsensitive]), range.lowerBound != phrase.startIndex {
+                if contains(#"\b(?:без|с)\s+"#, String(phrase[range])), contains(objectWords, String(phrase[..<range.lowerBound])) { break }
+                phrase.removeSubrange(range)
+            }
+            // Bare negative/default modifiers are common in dictation. If a real action
+            // already names an alarm/calendar object, preserve its potentially literal qualifier.
+            let modifier = #"\s+(?:без\s+(?:будильника|сигнала|календаря)|с\s+будильником)[.!?]?\s*$"#
+            if let range = phrase.range(of:modifier,options:[.regularExpression,.caseInsensitive]),
+               !contains(objectWords, String(phrase[..<range.lowerBound])) {
+                phrase.removeSubrange(range)
+            }
+        }
         return try await RuleBasedInterpreter().interpret(text: phrase, context: context)
     }
     private static func contains(_ pattern: String, _ text: String) -> Bool { text.range(of: pattern, options: [.regularExpression, .caseInsensitive]) != nil }
