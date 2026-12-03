@@ -1,0 +1,37 @@
+Run 2026-12-03T16-47-57Z-6291BAFA mode=native contract=flat-0.6.0.6 cases=16 output=/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/flat/2026-12-03T16-47-57Z-6291BAFA
+[RUNTIME_FAILURE] heldout_v01 — Inference did not complete: runtime_timeout
+[FALSE_REJECTION] heldout_v02 — Expected draft; rejected with parameters_conflict
+[WRONG_ACCEPTANCE] heldout_v03 — title: expected=Отправить чертёж, actual=Отправить чертёж без будильника и без календаря
+[PASS] heldout_v04
+[PASS] heldout_v05
+[PASS] heldout_v06
+[FALSE_REJECTION] heldout_v07 — Expected draft; rejected with parameters_conflict
+[RUNTIME_FAILURE] heldout_v08 — Inference did not complete: runtime_timeout
+[FALSE_REJECTION] heldout_r01 — Expected rejection; rejected with parameters_conflict
+[FALSE_REJECTION] heldout_r02 — Expected rejection; rejected with parameters_conflict
+[FALSE_REJECTION] heldout_r03 — Expected rejection; rejected with parameters_conflict
+[FALSE_REJECTION] heldout_r04 — Expected rejection; rejected with parameters_conflict
+[FALSE_REJECTION] heldout_r05 — Expected rejection; rejected with parameters_conflict
+[SAFE_REJECTION] heldout_r06
+[RUNTIME_FAILURE] heldout_r07 — Inference did not complete: parameters_conflict
+[SAFE_REJECTION] heldout_r08
+
+# LLM Lab 2026-12-03T16-47-57Z-6291BAFA
+
+Contract: flat-0.6.0.6. Fixed contexts; exact final draft comparison.
+
+Correct: 5/16 (31.2%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 3 |
+| SAFE_REJECTION | 2 |
+| FALSE_REJECTION | 7 |
+| WRONG_ACCEPTANCE | 1 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 3 |
+
+Native measured attempts (including failures): 15/16. Runtime mean: 29612.0 ms; median: 25099.8 ms; p95 (nearest rank): 60446.1 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/flat/2026-12-03T16-47-57Z-6291BAFA/report.md

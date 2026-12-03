@@ -1,0 +1,50 @@
+{
+  "sourceFreeze": "d5c5165720f35491f233b4be50ce8f27f12b4e6a",
+  "method": "Independent inspection of saved raw JSON, exact request grammar, final draft and canonical fixtures; no oracle or frozen implementation modifications. Non-exhaustive causal annotations.",
+  "cases": [
+    {
+      "stage": "heldout",
+      "testID": "heldout_v06",
+      "contract": "spans-v3",
+      "observedStage": "grounding",
+      "cause": "swift_grammar_preparation",
+      "evidence": "SourceGrammarHints раз\\p{L}* matches разбирать; request forces bare 19:15, leaving в. Canonical full в 19:15 passes resolver.",
+      "futureVersion": "v4"
+    },
+    {
+      "stage": "heldout",
+      "testID": "heldout_v03",
+      "contract": "flat-0.6.0.6",
+      "cause": [
+        "model_action_error",
+        "swift_title_corruption"
+      ],
+      "evidence": "Native Заказать чертёж becomes Отправить чертёж без будильника и без календаря. Correct raw Отправить чертёж in canonical fixture also becomes corrupted.",
+      "nativeRawOriginallyCorrect": false,
+      "canonicalFixtureProvesSwiftIntroducedError": true
+    },
+    {
+      "stage": "native-regression",
+      "testID": "unsupported_ordinal_weekday",
+      "contract": "spans-v3",
+      "cause": "supported_boundary_safe_rejection",
+      "correctlyGroundedButUnsupported": true
+    },
+    {
+      "stage": "native-regression",
+      "testID": "two_clock_ambiguity",
+      "contract": "spans-v3",
+      "cause": "ambiguous_expression_safe_rejection",
+      "correctlyGroundedButUnsupported": true
+    },
+    {
+      "stage": "heldout",
+      "testID": "heldout_r07",
+      "contract": "flat-0.6.0.6",
+      "classification": "RUNTIME_FAILURE",
+      "cause": "source_grammar_preflight_conflict",
+      "nativeCallStarted": false,
+      "note": "Immutable scoring preserves runtime classification; no model/engine call occurred."
+    }
+  ]
+}

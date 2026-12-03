@@ -117,3 +117,7 @@ Swift decode/resolution/validation timings are separate for the new contracts; F
 ## Mandatory checks versus research results
 
 Actions retains the required unchanged Flat self-tests/smoke/full fixtures. New decoder, grounding, omission, conflict, date/DST and final-draft fixture checks plus iOS typechecking are mandatory. Offline report tests verify comparison safety. These checks test deterministic software correctness; they do not demand perfect LLM accuracy. Native generation is explicit/manual and never downloads GGUF in PR CI. Research failures remain in reports and do not modify the oracle or shipping interpreter.
+
+## Frozen v3 results
+
+See [complete v3 experiment](Reports/contract-comparison-v3/comparison.md) and [version history](Reports/history.md). Typed-v3/spans-v3 were frozen at d5c5165 before native. Known grammar-preparation and unsafe-value defects are retained for measurement; fixes require v4. Grounding stages alone do not assign causal blame: inspect saved Requests and manual annotations. Model failures may unload weights; cold/warm counts in actual metrics supersede the usual one-cold-block assumption.

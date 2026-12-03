@@ -1,0 +1,37 @@
+Run 2026-12-03T17-01-13Z-B9D24644 mode=native contract=spans-v3 cases=16 output=/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644
+[PASS] heldout_v01
+[FALSE_REJECTION] heldout_v02 — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] heldout_v03 — Expected draft; rejected with span_ungrounded
+[PASS] heldout_v04
+[FALSE_REJECTION] heldout_v05 — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] heldout_v06 — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] heldout_v07 — Expected draft; rejected with span_ungrounded
+[PASS] heldout_v08
+[SAFE_REJECTION] heldout_r01
+[FALSE_REJECTION] heldout_r02 — Expected rejection; rejected with span_ungrounded
+[FALSE_REJECTION] heldout_r03 — Expected rejection; rejected with span_ungrounded
+[SAFE_REJECTION] heldout_r04
+[FALSE_REJECTION] heldout_r05 — Expected rejection; rejected with span_ungrounded
+[SAFE_REJECTION] heldout_r06
+[SAFE_REJECTION] heldout_r07
+[FALSE_REJECTION] heldout_r08 — Expected rejection; rejected with span_ungrounded
+
+# LLM Lab 2026-12-03T17-01-13Z-B9D24644
+
+Contract: spans-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 7/16 (43.8%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 3 |
+| SAFE_REJECTION | 4 |
+| FALSE_REJECTION | 9 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 16/16. Runtime mean: 17654.4 ms; median: 18014.5 ms; p95 (nearest rank): 22014.2 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/report.md

@@ -180,6 +180,7 @@ def version_changes(groups, summary, new_runs, incompatible=None):
     incompatible=incompatible or {}
     transitions=[]; deltas={}
     good={'PASS','SAFE_REJECTION'}
+    unsafe={'WRONG_ACCEPTANCE','UNEXPECTED_SUCCESS'}
     for family in ['typed','spans']:
         old,new=family+'-v2',family+'-v3'
         if old not in groups or new not in groups: continue
@@ -187,6 +188,8 @@ def version_changes(groups, summary, new_runs, incompatible=None):
         for test in sorted(set(groups[old])|set(groups[new])):
             before=groups[old].get(test); after=groups[new].get(test)
             if before is None or after is None or test in incompatible: status='NOT_COMPARABLE'
+            elif before['classification'] in unsafe and after['classification'] not in unsafe: status='IMPROVED'
+            elif after['classification'] in unsafe and before['classification'] not in unsafe: status='REGRESSED'
             elif (before['classification'] in good)==(after['classification'] in good): status='UNCHANGED'
             else: status='IMPROVED' if after['classification'] in good else 'REGRESSED'
             item={'testID':test,'from':old,'to':new,'transition':status,'notComparableReason':incompatible.get(test) if test in incompatible else ('Missing case' if before is None or after is None else None),'before':case_evidence(before,new_runs),'after':case_evidence(after,new_runs)}
@@ -196,8 +199,11 @@ def version_changes(groups, summary, new_runs, incompatible=None):
         matched={c:summarize([groups[c][test] for test in sorted(paired)]) for c in [old,new]}
         numeric={k:matched[new][k]-matched[old][k] if matched[new].get(k) is not None and matched[old].get(k) is not None else None
                  for k in matched[old] if isinstance(matched[old][k],(int,float)) or matched[old][k] is None}
-        numeric['oldErrorsFixed']=[p['testID'] for p in pair if p['transition']=='IMPROVED']
+        numeric['oldErrorsFixed']=[p['testID'] for p in pair if p['transition']=='IMPROVED' and p['after']['classification'] in good]
         numeric['newRegressions']=[p['testID'] for p in pair if p['transition']=='REGRESSED']
+        numeric['oldErrorsFixedCount']=len(numeric['oldErrorsFixed'])
+        numeric['newRegressionsCount']=len(numeric['newRegressions'])
+        numeric['transitionPolicy']='Correct task/refusal is preferred; introducing unsafe acceptance is REGRESSED even from FALSE_REJECTION; otherwise equally unsuccessful outcomes are UNCHANGED. Raw outcomes/errors remain separate.'
         numeric['pairedCases']=sum(p['transition']!='NOT_COMPARABLE' for p in pair)
         numeric['populationWarning']='Deltas use identical matched IDs only; per-version summary retains all cases. Unmatched IDs are NOT_COMPARABLE.'
         deltas[old+' -> '+new]=numeric
@@ -267,7 +273,7 @@ def compare(files, output, *, history=False, new_runs=None):
         if len(fingerprints)>1: divergence.append({'testID':test,'contracts':values})
     transitions, deltas = version_changes(by_contract, summary, set(new_runs or []), incompatible)
     payload={'transitions':transitions, 'versionDeltas':deltas, 'provenance':provenance_report, 'mode':rows[0]['mode'],'files':[str(Path(p).resolve()) for p in files], 'summary':summary, 'divergences':divergence, 'builds':manifests,
-        'conditions':'Serial contract blocks, fresh process/cold first load per block; warm model reuse within block; fixed order flat/typed/spans. Compilation excluded. No retries. CPU is not an iPhone benchmark.',
+        'conditions':'Serial native blocks; explicit saved/new origin and original run IDs retained. Cold/warm reloads are recorded per attempt (failures can unload the model). Compilation excluded; no retries. CPU is not an iPhone benchmark.',
         'limitations':['Causal Swift corrections/harm require independently annotated raw semantic intent; unavailable, never inferred from PASS.', 'Grounded spans are source-consistent annotations, not proof of correct model role classification.', 'Flat production diagnostics combine semantic resolution and validation; split timings unavailable for control.']}
     output=Path(output); output.mkdir(parents=True,exist_ok=True)
     (output/'comparison.json').write_text(json.dumps(payload,ensure_ascii=False,indent=2)+'\n')
@@ -278,14 +284,20 @@ def compare(files, output, *, history=False, new_runs=None):
     keys=['attempts','nativeCalls','attemptedRuntimeCalls','nativeGenerationCalls','completedNativeGenerations','successfulNativeCalls','acceptedNativeCalls','rejectedNativeCalls','meanSuccessfulLatencyMS','medianSuccessfulLatencyMS','p95SuccessfulLatencyMS','meanAcceptedLatencyMS','medianAcceptedLatencyMS','p95AcceptedLatencyMS','meanRejectedLatencyMS','medianRejectedLatencyMS','p95RejectedLatencyMS','meanPreparationMS']+CLASSES+['jsonSyntaxRate','schemaRate','meanLatencyMS','medianLatencyMS','p95LatencyMS','meanEndToEndMS','meanLoadMS','meanPrefillMS','meanGenerationMS','meanFirstTokenMS','meanSystemTokens','meanInputTokens','meanOutputTokens','meanResidentMB','meanSwiftMS','meanDecodeMS','meanResolveMS','meanValidationMS','normalizations','groundedButUnsupported','groundedButUnsupportedRate']
     def fmt(v): return 'unavailable' if v is None else f'{v:.3f}' if isinstance(v,float) else str(v)
     for key in keys: md+='| '+key+' | '+' | '.join(fmt(summary[c][key]) for c in columns)+' |\n'
-    md+='\n## Version transitions\n\n```json\n'+json.dumps({'deltas':deltas,'cases':transitions,'provenance':provenance_report},ensure_ascii=False,indent=2)+'\n```\n'
+    md+='\n## Version deltas\n\n| Pair | PASS delta | FR delta | WA delta | Fixed | Regressed | Mean ms delta |\n|---|---:|---:|---:|---:|---:|---:|\n'
+    for pair,d in deltas.items(): md+='| '+pair+' | '+' | '.join(fmt(d.get(k)) for k in ['PASS','FALSE_REJECTION','WRONG_ACCEPTANCE','oldErrorsFixedCount','newRegressionsCount','meanLatencyMS'])+' |\n'
+    md+='\nUnsafe acceptance introduced from a refusal is REGRESSED; all per-case raw JSON, traces, and provenance are in comparison.json.\n\n## Version transitions\n\n| Case | Pair | Before | After | Change |\n|---|---|---|---|---|\n'
+    for item in transitions: md+='| '+item['testID']+' | '+item['from']+' → '+item['to']+' | '+str((item['before'] or {}).get('classification','unavailable'))+' | '+str((item['after'] or {}).get('classification','unavailable'))+' | '+item['transition']+' |\n'
+    md+='\n## Provenance\n\nPolicy: '+provenance_report['policy']+'; identical code: '+str(provenance_report['sameCode'])+'. Every allowed source hash difference is retained in comparison.json.\n'
+    for note in dict.fromkeys(provenance_report['notes']): md+='\n- '+note+'\n'
+
     md+='\n'+'\n'.join('- '+v for v in payload['limitations'])+'\n\n## Divergent cases\n'
     for d in divergence:
         md+='\n### '+d['testID']+'\n'
         for c,v in d['contracts'].items(): md+='\n- '+c+': '+v['classification']+'; '+str(v.get('error') or '; '.join(v.get('differences') or []) or 'draft differs')+'\n'
-    md+='\n## Error attribution\n\nDecode failures belong to model/schema output. Grounding failures belong to extraction. Parser unsupported is a Swift coverage limit; field mismatches remain visible without automatically attributing them to either stage.\n\n```json\n'+json.dumps({c:{k:summary[c][k] for k in ['errorCodes','fieldDifferences','errorCategories']} for c in columns},ensure_ascii=False,indent=2)+'\n```\n'
+    md+='\n## Error attribution\n\nStages identify where a failure surfaced, not its causal owner. Schema/grounding failures may originate in model output or source-aware grammar preparation. Parser unsupported is a Swift coverage limit; manual raw/request annotations distinguish correct refusals, extraction errors, and Swift defects. Field mismatches remain unassigned without that evidence.\n\n```json\n'+json.dumps({c:{k:summary[c][k] for k in ['errorCodes','fieldDifferences','errorCategories']} for c in columns},ensure_ascii=False,indent=2)+'\n```\n'
     (output/'comparison.md').write_text(md)
-    print(md.split('## Divergent')[0]); print('Comparison:', output/'comparison.md')
+    print(md.split('## Version deltas')[0]); print('Comparison:', output/'comparison.md')
     return payload
 
 def main():

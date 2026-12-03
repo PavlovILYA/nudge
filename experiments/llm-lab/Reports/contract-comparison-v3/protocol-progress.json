@@ -1,0 +1,58 @@
+[
+  {
+    "stage": "smoke",
+    "contract": "typed",
+    "expectedCases": 8,
+    "completedCases": 8,
+    "exitCode": 1,
+    "results": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/typed/2026-12-03T16-42-43Z-83082E0C/results.jsonl"
+  },
+  {
+    "stage": "smoke",
+    "contract": "spans",
+    "expectedCases": 8,
+    "completedCases": 8,
+    "exitCode": 1,
+    "results": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/spans/2026-12-03T16-45-43Z-2ABCE849/results.jsonl"
+  },
+  {
+    "stage": "heldout",
+    "contract": "flat",
+    "expectedCases": 16,
+    "completedCases": 16,
+    "exitCode": 1,
+    "results": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/flat/2026-12-03T16-47-57Z-6291BAFA/results.jsonl"
+  },
+  {
+    "stage": "heldout",
+    "contract": "typed",
+    "expectedCases": 16,
+    "completedCases": 16,
+    "exitCode": 1,
+    "results": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/typed/2026-12-03T16-55-28Z-3B2E98E4/results.jsonl"
+  },
+  {
+    "stage": "heldout",
+    "contract": "spans",
+    "expectedCases": 16,
+    "completedCases": 16,
+    "exitCode": 1,
+    "results": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/results.jsonl"
+  },
+  {
+    "stage": "regression",
+    "contract": "typed",
+    "expectedCases": 51,
+    "completedCases": 51,
+    "exitCode": 1,
+    "results": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/typed/2026-12-03T17-06-02Z-E5E74536/results.jsonl"
+  },
+  {
+    "stage": "regression",
+    "contract": "spans",
+    "expectedCases": 51,
+    "completedCases": 51,
+    "exitCode": 1,
+    "results": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/spans/2026-12-03T17-23-50Z-6759BA63/results.jsonl"
+  }
+]

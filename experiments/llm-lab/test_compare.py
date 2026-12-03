@@ -174,7 +174,7 @@ class SourceDriftTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError,'provenance'): validate_provenance([first,second],True)
 
 
-if __name__=='__main__': unittest.main()
+
 
 class LatencyAttributionTests(unittest.TestCase):
     def test_wrong_acceptance_is_not_a_successful_task(self):
@@ -185,3 +185,14 @@ class LatencyAttributionTests(unittest.TestCase):
         self.assertEqual(result['acceptedNativeCalls'],1)
         self.assertIsNone(result['meanSuccessfulLatencyMS'])
         self.assertEqual(result['meanAcceptedLatencyMS'],100)
+
+class TransitionSafetyTests(unittest.TestCase):
+    def test_false_rejection_to_wrong_acceptance_is_a_safety_regression(self):
+        from compare import version_changes
+        before={'testID':'same','classification':'FALSE_REJECTION','mode':'fixture','differences':[],'error':'rejected','wallMS':0}
+        after=dict(before,classification='WRONG_ACCEPTANCE',error=None)
+        transitions,deltas=version_changes({'typed-v2':{'same':before},'typed-v3':{'same':after}}, {},set())
+        self.assertEqual(transitions[0]['transition'],'REGRESSED')
+        self.assertEqual(deltas['typed-v2 -> typed-v3']['newRegressionsCount'],1)
+
+if __name__=='__main__': unittest.main()

@@ -11,8 +11,8 @@
 - [x] 3. Preserve exact request artifacts (prompt+dynamic grammar+user), sourceCommit and source hashes, grammar/preparation size/time, inference config and audited CPU adapter hash. Dataset/fixture overrides for new held-out without altering shared51.
 - [x] 4. Independent sealed held-out: 8 valid +8 rejection cases and independently fixed oracles, outside prompt development. Freeze before any generation; never tune to its first output.
 - [x] 5. Strict opt-in historical comparison: transitions/deltas and append-only experiment indexes. Expected contract/build provenance differences explicit; model/runtime/domain/context/oracle mismatches remain refusals.
-- [ ] 6. Run fixture suites, negative tests, actual grammar parser tests and iOS26 CI check; independently review before first native. Commit clean frozen v3 snapshot.
-- [ ] 7. Native original8 for Typed/Spans (Flat v2 saved labelled reuse), then held-out16 for all3, then full51 for Typed/Spans. Preserve every attempt and partial JSONL. No concurrent model/build on 8GB Mac.
+- [x] 6. Run fixture suites, negative tests, actual grammar parser tests and iOS26 CI check; independently review before first native. Commit clean frozen v3 snapshot.
+- [x] 7. Native original8 for Typed/Spans (Flat v2 saved labelled reuse), then held-out16 for all3, then full51 for Typed/Spans. Preserve every attempt and partial JSONL. No concurrent model/build on 8GB Mac.
 - [ ] 8. Publish append-only history and per-case attribution/report, update existing PR#8, wait final Actions and leave PR open/unmerged.
 
 ## Hypotheses frozen before implementation
@@ -30,3 +30,7 @@
 - Independent review found over-broad historical source drift, fixed exact allowlist + immutable scorer prefix; Dataset/Core/Flat/unknown evaluator files remain frozen. 34 Python tests pass including incorrect accepted drafts excluded from success latency.
 - Actual pinned engine parser: 153 generated grammars accepted, five invalid controls rejected, no GGUF loaded. Fixture original51 all three: 41 PASS+10 SAFE_REJECTION, no other classes.
 - Exact old v2 requests reconstructed from isolated pinned2e0c0de worktree; originals untouched, reconstruction labelled no-inference.
+
+- Frozen d5c5165 passed both Actions jobs incl arm64 iOS26. All seven serial native blocks completed:166 attempts/165 runtime calls/163 completed, two Flat timeout partials and one Flat preflight no-call.
+- Native smoke Typed2PASS/6WA, Spans6PASS/2FR. Heldout Typed1PASS/7WA/4SAFE/4UNEXPECTED; Spans3PASS/4SAFE/9FR; Flat3PASS/2SAFE/7FR/1WA/3RUNTIME. Full51 Typed11PASS/6SAFE/30WA/4UNEXPECTED; Spans29PASS/8SAFE/14FR. No post-native semantic changes.
+- Manual attribution proved Spans grammar candidate boundary defect (разбирать) and Flat compound-preference title corruption; retained in v3, future fixes require a new version. Complete reports/history published separately from all unchanged v1/v2 files.
