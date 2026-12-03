@@ -1,0 +1,270 @@
+{
+  "undated_shop": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"Сходить в магазин\"}"
+  },
+  "undated_call": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"Позвонить маме\"}"
+  },
+  "undated_clean": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"Убрать комнату\"}"
+  },
+  "tomorrow_milk_late_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить молока\",\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}"
+  },
+  "tomorrow_bread_early_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить хлеб\",\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}"
+  },
+  "speech_spaced_noon": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить Кире\",\"dateText\":\"завтра\",\"timeText\":\"в 12:00\"}"
+  },
+  "speech_clean_noon": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить Кире\",\"dateText\":\"завтра\",\"timeText\":\"в 12:00\"}"
+  },
+  "speech_spaced_nine_thirty": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить маме\",\"dateText\":\"Завтра\",\"timeText\":\"в 9:30\"}"
+  },
+  "speech_spaced_fourteen": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить почту\",\"dateText\":\"Завтра\",\"timeText\":\"в 14:05\"}"
+  },
+  "day_after_tomorrow": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"забрать посылку\",\"dateText\":\"Послезавтра\",\"timeText\":\"в 18:00\"}"
+  },
+  "today_future": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить маме\",\"dateText\":\"Сегодня\",\"timeText\":\"в 18:00\"}"
+  },
+  "clock_evening_alarm": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"Поставь будильник\",\"timeText\":\"на 8 вечера\"}"
+  },
+  "clock_morning_rollover": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить маме\",\"timeText\":\"В 8 утра\"}"
+  },
+  "midnight_rollover": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить прибор\",\"timeText\":\"В 00:00\"}"
+  },
+  "midnight_tomorrow": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить прибор\",\"dateText\":\"Завтра\",\"timeText\":\"в полночь\"}"
+  },
+  "december_day": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить молока\",\"dateText\":\"3 декабря\"}"
+  },
+  "december_exact": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить подарки\",\"dateText\":\"25 декабря\",\"timeText\":\"в 14:30\"}"
+  },
+  "relative_45": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить духовку\",\"dateText\":\"Через 45 минут\"}"
+  },
+  "relative_ten_words": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить маме\",\"dateText\":\"через десять минут\"}"
+  },
+  "relative_hour": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить почту\",\"dateText\":\"Через час\"}"
+  },
+  "weekly_monday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"надеть штаны\",\"timeText\":\"в 8 утра\",\"repeatText\":\"Каждый понедельник\"}"
+  },
+  "weekly_tuesday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"поливать цветы\",\"timeText\":\"в 14:00\",\"repeatText\":\"Каждый вторник\"}"
+  },
+  "weekly_wednesday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"поливать цветы\",\"timeText\":\"в 20:00\",\"repeatText\":\"Каждую среду\"}"
+  },
+  "weekly_thursday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"поливать цветы\",\"timeText\":\"в 18:00\",\"repeatText\":\"Каждый четверг\"}"
+  },
+  "weekly_friday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"поливать цветы\",\"timeText\":\"в 20:00\",\"repeatText\":\"Каждую пятницу\"}"
+  },
+  "weekly_saturday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"поливать цветы\",\"timeText\":\"в 09:00\",\"repeatText\":\"Каждую субботу\"}"
+  },
+  "weekly_sunday_noon": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить маме\",\"timeText\":\"в 12:00\",\"repeatText\":\"Каждое воскресенье\"}"
+  },
+  "weekly_multiple": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"заниматься спортом\",\"timeText\":\"в 09:00\",\"repeatText\":\"Каждый понедельник и пятницу\"}"
+  },
+  "daily_nine": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"делать зарядку\",\"timeText\":\"в 9 утра\",\"repeatText\":\"Каждый день\"}"
+  },
+  "every_three_days": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"поливать цветы\",\"timeText\":\"в 09:00\",\"repeatText\":\"Каждые 3 дня\"}"
+  },
+  "every_two_weeks": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить отчёт\",\"timeText\":\"в 15:00\",\"repeatText\":\"Каждые 2 недели\"}"
+  },
+  "monthly_fifth": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"оплатить счёт\",\"repeatText\":\"Пятого числа каждого месяца\"}"
+  },
+  "every_two_hours": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверять прибор\",\"repeatText\":\"Каждые 2 часа\"}"
+  },
+  "every_five_minutes": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверять прибор\",\"repeatText\":\"Каждые 5 минут\"}"
+  },
+  "tomorrow_alarm_off": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить хлеб\",\"dateText\":\"Завтра\",\"timeText\":\"в 10 утра\",\"preferenceText\":\"без будильника\"}"
+  },
+  "clock_calendar_off": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить духовку\",\"timeText\":\"В 20:00\",\"preferenceText\":\"не добавляй в календарь\"}"
+  },
+  "day_alarm_off": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить хлеб\",\"dateText\":\"Завтра\",\"preferenceText\":\"но без будильника\"}"
+  },
+  "day_no_calendar_available": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить молока\",\"dateText\":\"3 декабря\"}"
+  },
+  "explicit_calendar_on": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить молока\",\"dateText\":\"3 декабря\",\"preferenceText\":\"добавь в календарь\"}"
+  },
+  "invalid_february": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить билеты\",\"dateText\":\"30 февраля\"}"
+  },
+  "zero_relative": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"выключить плиту\",\"dateText\":\"Через ноль минут\"}"
+  },
+  "zero_repeat": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверять прибор\",\"repeatText\":\"Каждые 0 минут\"}"
+  },
+  "unsupported_ordinal_weekday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"проверить отчёт\",\"timeText\":\"в 10 утра\",\"repeatText\":\"Каждый второй понедельник\"}"
+  },
+  "two_clock_ambiguity": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить маме\",\"dateText\":\"Завтра\",\"timeText\":\"в 10 или в 12\"}"
+  },
+  "today_past_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить хлеб\",\"dateText\":\"Сегодня\",\"timeText\":\"в 10 утра\"}"
+  },
+  "invalid_hour": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить хлеб\",\"dateText\":\"Завтра\",\"timeText\":\"в 25:00\"}"
+  },
+  "absolute_relative_conflict": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"позвонить Кире\",\"dateText\":\"завтра в 12:00 через 45 минут\"}"
+  },
+  "past_named_day": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить молока\",\"dateText\":\"30 ноября\"}"
+  },
+  "dst_missing_wall_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"купить хлеб\",\"dateText\":\"14 марта 2027 года\",\"timeText\":\"в 02:30\"}"
+  },
+  "conversational_prefix": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"забрать посылку\",\"dateText\":\"завтра\",\"timeText\":\"в 18:00\"}"
+  },
+  "clock_middle_action": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"actionText\":\"Купить молока\",\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}"
+  },
+  "heldout_v01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"Заменить фильтр в кувшине\"}"
+  },
+  "heldout_v02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"продлить абонемент\",\"dateText\":\"12 января 2027 года\",\"preferenceText\":\"добавь в календарь\"}"
+  },
+  "heldout_v03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"отправить чертёж\",\"dateText\":\"Завтра\",\"timeText\":\"в 16:25\",\"preferenceText\":\"без будильника и без календаря\"}"
+  },
+  "heldout_v04": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"забрать костюм из ателье\",\"timeText\":\"В 07:40\"}"
+  },
+  "heldout_v05": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"достать тесто\",\"dateText\":\"Через 95 минут\"}"
+  },
+  "heldout_v06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"разбирать архив\",\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}"
+  },
+  "heldout_v07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"передавать показания воды\",\"repeatText\":\"17 числа каждого месяца\"}"
+  },
+  "heldout_v08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"протирать датчик\",\"repeatText\":\"Каждые 3 часа\",\"preferenceText\":\"без календаря\"}"
+  },
+  "heldout_r01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"оформить страховку\",\"dateText\":\"31 апреля 2027 года\"}"
+  },
+  "heldout_r02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"встретить курьера\",\"dateText\":\"Послезавтра\",\"timeText\":\"в 24:10\"}"
+  },
+  "heldout_r03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"вернуть ключи\",\"dateText\":\"Сегодня\",\"timeText\":\"в 11:20\"}"
+  },
+  "heldout_r04": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"обновить пропуск\",\"dateText\":\"15 июня 2025 года\"}"
+  },
+  "heldout_r05": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"отнести книги в библиотеку\",\"dateText\":\"Завтра или послезавтра\"}"
+  },
+  "heldout_r06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"полить рассаду\",\"dateText\":\"Через 20 минут завтра\",\"timeText\":\"в 17:00\"}"
+  },
+  "heldout_r07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"проверить насос\",\"dateText\":\"Завтра\",\"timeText\":\"в 15:10\",\"preferenceText\":\"без будильника и включи будильник\"}"
+  },
+  "heldout_r08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"actionText\":\"отправлять ведомость\",\"timeText\":\"в 13:45\",\"repeatText\":\"Каждую последнюю пятницу\"}"
+  }
+}

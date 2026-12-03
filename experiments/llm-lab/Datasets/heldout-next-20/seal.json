@@ -1,0 +1,14 @@
+{
+  "caseCount": 20,
+  "valid": 12,
+  "rejection": 8,
+  "nativeExecuted": false,
+  "fixtureExecuted": false,
+  "purpose": "Independent evaluation after full regression; no source/prompt tuning using these cases",
+  "sha256": {
+    "dataset.json": "6be1ed83a325fd51140263b8f0d03ab75db2e3955887226f7eb8428094b162a9",
+    "native-catalog.json": "5839512fa0183b3969bec17dd1c1c0042bc4e8dc828b7047e54aeec62dcab359"
+  },
+  "sealedAtUTC": "2026-12-03T21:57:55.703469+00:00",
+  "optimizationUse": "None; only JSON counts/duplicate text checks, no interpreter or model execution"
+}

@@ -1,0 +1,270 @@
+{
+  "undated_shop": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Сходить в магазин\",\"schedule\":{\"type\":\"none\"}}"
+  },
+  "undated_call": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить маме\",\"schedule\":{\"type\":\"none\"}}"
+  },
+  "undated_clean": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Убрать комнату\",\"schedule\":{\"type\":\"none\"}}"
+  },
+  "tomorrow_milk_late_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить молока\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"10:00\"}}"
+  },
+  "tomorrow_bread_early_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить хлеб\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"10:00\"}}"
+  },
+  "speech_spaced_noon": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить Кире\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"12:00\"}}"
+  },
+  "speech_clean_noon": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить Кире\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"12:00\"}}"
+  },
+  "speech_spaced_nine_thirty": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить маме\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"09:30\"}}"
+  },
+  "speech_spaced_fourteen": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить почту\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"14:05\"}}"
+  },
+  "day_after_tomorrow": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Забрать посылку\",\"schedule\":{\"type\":\"once\",\"day\":\"day_after_tomorrow\",\"time\":\"18:00\"}}"
+  },
+  "today_future": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить маме\",\"schedule\":{\"type\":\"once\",\"day\":\"today\",\"time\":\"18:00\"}}"
+  },
+  "clock_evening_alarm": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Будильник\",\"schedule\":{\"type\":\"once\",\"time\":\"20:00\"},\"alarm\":true}"
+  },
+  "clock_morning_rollover": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить маме\",\"schedule\":{\"type\":\"once\",\"time\":\"08:00\"}}"
+  },
+  "midnight_rollover": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить прибор\",\"schedule\":{\"type\":\"once\",\"time\":\"00:00\"}}"
+  },
+  "midnight_tomorrow": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить прибор\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"00:00\"}}"
+  },
+  "december_day": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить молока\",\"schedule\":{\"type\":\"once\",\"day\":\"12-03\"}}"
+  },
+  "december_exact": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить подарки\",\"schedule\":{\"type\":\"once\",\"day\":\"12-25\",\"time\":\"14:30\"}}"
+  },
+  "relative_45": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить духовку\",\"schedule\":{\"type\":\"after\",\"minutes\":45}}"
+  },
+  "relative_ten_words": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить маме\",\"schedule\":{\"type\":\"after\",\"minutes\":10}}"
+  },
+  "relative_hour": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить почту\",\"schedule\":{\"type\":\"after\",\"minutes\":60}}"
+  },
+  "weekly_monday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Надеть штаны\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"monday\"],\"time\":\"08:00\"}}"
+  },
+  "weekly_tuesday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Поливать цветы\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"tuesday\"],\"time\":\"14:00\"}}"
+  },
+  "weekly_wednesday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Поливать цветы\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"wednesday\"],\"time\":\"20:00\"}}"
+  },
+  "weekly_thursday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Поливать цветы\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"thursday\"],\"time\":\"18:00\"}}"
+  },
+  "weekly_friday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Поливать цветы\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"friday\"],\"time\":\"20:00\"}}"
+  },
+  "weekly_saturday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Поливать цветы\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"saturday\"],\"time\":\"09:00\"}}"
+  },
+  "weekly_sunday_noon": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить маме\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"sunday\"],\"time\":\"12:00\"}}"
+  },
+  "weekly_multiple": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Заниматься спортом\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"monday\",\"friday\"],\"time\":\"09:00\"}}"
+  },
+  "daily_nine": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Делать зарядку\",\"schedule\":{\"type\":\"interval\",\"unit\":\"days\",\"every\":1,\"time\":\"09:00\"}}"
+  },
+  "every_three_days": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Поливать цветы\",\"schedule\":{\"type\":\"interval\",\"unit\":\"days\",\"every\":3,\"time\":\"09:00\"}}"
+  },
+  "every_two_weeks": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить отчёт\",\"schedule\":{\"type\":\"interval\",\"unit\":\"weeks\",\"every\":2,\"time\":\"15:00\"}}"
+  },
+  "monthly_fifth": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Оплатить счёт\",\"schedule\":{\"type\":\"monthly\",\"day\":5,\"every\":1}}"
+  },
+  "every_two_hours": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверять прибор\",\"schedule\":{\"type\":\"interval\",\"unit\":\"hours\",\"every\":2}}"
+  },
+  "every_five_minutes": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверять прибор\",\"schedule\":{\"type\":\"interval\",\"unit\":\"minutes\",\"every\":5}}"
+  },
+  "tomorrow_alarm_off": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить хлеб\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"10:00\"},\"alarm\":false}"
+  },
+  "clock_calendar_off": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить духовку\",\"schedule\":{\"type\":\"once\",\"time\":\"20:00\"},\"calendar\":false}"
+  },
+  "day_alarm_off": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить хлеб\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\"},\"alarm\":false}"
+  },
+  "day_no_calendar_available": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить молока\",\"schedule\":{\"type\":\"once\",\"day\":\"12-03\"}}"
+  },
+  "explicit_calendar_on": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить молока\",\"schedule\":{\"type\":\"once\",\"day\":\"12-03\"},\"calendar\":true}"
+  },
+  "invalid_february": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить билеты\",\"schedule\":{\"type\":\"once\",\"day\":\"02-30\"}}"
+  },
+  "zero_relative": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Выключить плиту\",\"schedule\":{\"type\":\"after\",\"minutes\":0}}"
+  },
+  "zero_repeat": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверять прибор\",\"schedule\":{\"type\":\"interval\",\"unit\":\"minutes\",\"every\":0}}"
+  },
+  "unsupported_ordinal_weekday": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Проверить отчёт\",\"schedule\":{\"type\":\"reject\",\"reason\":\"unsupported\"}}"
+  },
+  "two_clock_ambiguity": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить маме\",\"schedule\":{\"type\":\"reject\",\"reason\":\"ambiguous\"}}"
+  },
+  "today_past_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить хлеб\",\"schedule\":{\"type\":\"once\",\"day\":\"today\",\"time\":\"10:00\"}}"
+  },
+  "invalid_hour": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить хлеб\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"25:00\"}}"
+  },
+  "absolute_relative_conflict": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Позвонить Кире\",\"schedule\":{\"type\":\"reject\",\"reason\":\"conflict\"}}"
+  },
+  "past_named_day": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить молока\",\"schedule\":{\"type\":\"once\",\"day\":\"11-30\"}}"
+  },
+  "dst_missing_wall_clock": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить хлеб\",\"schedule\":{\"type\":\"once\",\"day\":\"2027-03-14\",\"time\":\"02:30\"}}"
+  },
+  "conversational_prefix": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Забрать посылку\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"18:00\"}}"
+  },
+  "clock_middle_action": {
+    "provenance": "synthetic contract-v1 source annotation, not model output",
+    "json": "{\"title\":\"Купить молока\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"10:00\"}}"
+  },
+  "heldout_v01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Заменить фильтр в кувшине\",\"schedule\":{\"type\":\"none\"}}"
+  },
+  "heldout_v02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Продлить абонемент\",\"schedule\":{\"type\":\"once\",\"day\":\"2027-01-12\"},\"calendar\":true}"
+  },
+  "heldout_v03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправить чертёж\",\"schedule\":{\"type\":\"once\",\"day\":\"tomorrow\",\"time\":\"16:25\"},\"alarm\":false,\"calendar\":false}"
+  },
+  "heldout_v04": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Забрать костюм из ателье\",\"schedule\":{\"type\":\"once\",\"time\":\"07:40\"}}"
+  },
+  "heldout_v05": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Достать тесто\",\"schedule\":{\"type\":\"after\",\"minutes\":95}}"
+  },
+  "heldout_v06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Разбирать архив\",\"schedule\":{\"type\":\"weekly\",\"days\":[\"thursday\",\"saturday\"],\"time\":\"19:15\"}}"
+  },
+  "heldout_v07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Передавать показания воды\",\"schedule\":{\"type\":\"monthly\",\"day\":17,\"every\":1}}"
+  },
+  "heldout_v08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Протирать датчик\",\"schedule\":{\"type\":\"interval\",\"unit\":\"hours\",\"every\":3},\"calendar\":false}"
+  },
+  "heldout_r01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Оформить страховку\",\"schedule\":{\"type\":\"once\",\"day\":\"2027-04-31\"}}"
+  },
+  "heldout_r02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Встретить курьера\",\"schedule\":{\"type\":\"once\",\"day\":\"day_after_tomorrow\",\"time\":\"24:10\"}}"
+  },
+  "heldout_r03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Вернуть ключи\",\"schedule\":{\"type\":\"once\",\"day\":\"today\",\"time\":\"11:20\"}}"
+  },
+  "heldout_r04": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Обновить пропуск\",\"schedule\":{\"type\":\"once\",\"day\":\"2025-06-15\"}}"
+  },
+  "heldout_r05": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отнести книги в библиотеку\",\"schedule\":{\"type\":\"reject\",\"reason\":\"ambiguous\"}}"
+  },
+  "heldout_r06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Полить рассаду\",\"schedule\":{\"type\":\"reject\",\"reason\":\"conflict\"}}"
+  },
+  "heldout_r07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Проверить насос\",\"schedule\":{\"type\":\"reject\",\"reason\":\"conflict\"}}"
+  },
+  "heldout_r08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправлять ведомость\",\"schedule\":{\"type\":\"reject\",\"reason\":\"unsupported\"}}"
+  }
+}

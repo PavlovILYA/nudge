@@ -115,5 +115,15 @@ func runGenerationTests(root: URL) async throws {
         _ = try await OptimizedFlatContract().interpret(json:#"{"title":"Передавать показания воды","repeatUnit":"months","interval":2,"monthDay":17}"#,source:"17 числа каждого месяца передавать показания воды",context:context,trace:&wrongMonthlyTrace)
         throw LabError("Wrong monthly amount accepted")
     } catch is ContractError { }
+    for source in ["Каждые 2 недели в 15:00 проверить отчёт","Каждые 3 дня в 09:00 поливать цветы"] {
+        let generated=try await typed.grammar(source:source,context:context)
+        let schedule=generated.components(separatedBy:"\n").first { $0.hasPrefix("schedule ::=") } ?? ""
+        try check(schedule.contains("interval") && !schedule.contains("elapsed"),"calendar interval must not use clockless elapsed branch")
+        let elapsed=generated.components(separatedBy:"\n").first { $0.hasPrefix("elapsed ::=") } ?? ""
+        try check(!elapsed.contains(sourceStringRule(["days"])) && !elapsed.contains(sourceStringRule(["weeks"])),"elapsed rule must remain minutes/hours only")
+    }
+    let elapsedGrammar=try await typed.grammar(source:"Каждые 2 часа проверять прибор",context:context)
+    let elapsedSchedule=elapsedGrammar.components(separatedBy:"\n").first { $0.hasPrefix("schedule ::=") } ?? ""
+    try check(elapsedSchedule.contains("elapsed") && !elapsedSchedule.contains("interval"),"elapsed interval must select only its schema branch")
     print("PASS: source-aware generation and grounding regression checks")
 }

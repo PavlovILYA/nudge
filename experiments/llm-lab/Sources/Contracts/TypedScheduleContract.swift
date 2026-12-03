@@ -90,7 +90,7 @@ struct TypedScheduleIntent: Decodable, Sendable {
     }
 }
 struct TypedScheduleContract: LLMContract {
-    let id = "typed-v5"
+    let id = "typed-v6"
     let promptVersion = "typed-v5"
     let system = """
     Parse ONE Russian task as JSON in grammar order: schedule, explicit alarm/calendar. Do NOT generate title: Swift preserves the source action. none ONLY without temporal conditions. once: day and/or time; day=today/tomorrow/day_after_tomorrow, English weekday or YYYY-MM-DD; time=24h HH:mm. after: positive minutes. weekly: ALL English days, optional time/start. interval: unit minutes/hours/days/weeks/months and every>0; minutes/hours cannot have time/start. monthly ONLY numbered monthly repetition: day and every. Omit unspoken fields/preferences; absent is unspecified, never false. now is not a task date. Reject impossible/past/unknown/conflicting expressions using type reject and reason ambiguous/unsupported/conflict. Never repair bad source values. If grammar restricts schedule to reject, emit reject without any date/time fields.
@@ -213,6 +213,16 @@ struct TypedScheduleContract: LLMContract {
         var knownInvalid=false
         do { try validateSourceFacts(source,context:context); _ = try ContractPreferences.spoken(folded(source)) }
         catch is ContractError { knownInvalid=true }
+        let parser=RussianTemporalParser(dates:ContractCalendar(context:context))
+        let sourceRule=hints.repeatCandidates.first.flatMap { try? parser.recurrence($0) }
+        var alternatives=hints.typedAlternatives
+        if let rule=sourceRule {
+            // Unit specialization must select the matching structural production.
+            // Otherwise a rewritten elapsed rule can emit calendar units WITHOUT tail.
+            if rule.unit == .weekdays { alternatives=["weekly","reject"] }
+            else if rule.monthDay != nil { alternatives=["monthly","reject"] }
+            else { alternatives=[rule.isElapsedInterval ? "elapsed" : "interval","reject"] }
+        }
         var lines = Self.gbnf.components(separatedBy: "\n")
         let field: (String,String) -> String = { name, rule in grammarLiteral(",") + " ws " + grammarLiteral(grammarLiteral(name) + ":") + " ws " + rule }
         var root = "root ::= " + grammarLiteral("{") + " ws " + grammarLiteral("\"schedule\":") + " ws schedule"
@@ -221,7 +231,7 @@ struct TypedScheduleContract: LLMContract {
         root += " ws " + grammarLiteral("}")
         lines[0] = root
         for i in lines.indices {
-            if lines[i].hasPrefix("schedule ::=") { lines[i] = "schedule ::= " + grammarLiteral("{") + " ws (" + (knownInvalid ? ["reject"] : hints.typedAlternatives).joined(separator:" | ") + ") ws " + grammarLiteral("}") }
+            if lines[i].hasPrefix("schedule ::=") { lines[i] = "schedule ::= " + grammarLiteral("{") + " ws (" + (knownInvalid ? ["reject"] : alternatives).joined(separator:" | ") + ") ws " + grammarLiteral("}") }
             if lines[i].hasPrefix("once ::=") {
                 let day = field("day", "day"), clock = field("time", "clock")
                 let body: String
@@ -238,7 +248,6 @@ struct TypedScheduleContract: LLMContract {
                 lines[i] = "tail ::= " + (body.isEmpty ? grammarLiteral("") : body)
             }
         }
-        let parser = RussianTemporalParser(dates:ContractCalendar(context:context))
         if let span=hints.timeCandidates.first, let t=try? parser.clock(span) {
             lines = lines.map { $0.hasPrefix("clock ::=") ? "clock ::= " + sourceStringRule([String(format:"%02d:%02d",t.hour,t.minute)]) : $0 }
         }
@@ -262,7 +271,7 @@ struct TypedScheduleContract: LLMContract {
                 lines = lines.map { $0.hasPrefix("weekly ::=") ? "weekly ::= " + grammarLiteral("\"type\":") + " ws " + grammarLiteral("\"weekly\",") + " ws " + grammarLiteral("\"days\":") + " ws " + grammarLiteral(json) + " tail" : $0 }
             } else {
                 lines = lines.map { line in
-                    if line.hasPrefix("elapsed ::=") || line.hasPrefix("interval ::=") {
+                    if (rule.isElapsedInterval && line.hasPrefix("elapsed ::=")) || (!rule.isElapsedInterval && line.hasPrefix("interval ::=")) {
                         return line.replacingOccurrences(of:#"("\"minutes\"" | "\"hours\"")"#,with:sourceStringRule([rule.unit.rawValue])).replacingOccurrences(of:#"("\"days\"" | "\"weeks\"" | "\"months\"")"#,with:sourceStringRule([rule.unit.rawValue]))
                     }
                     if line.hasPrefix("monthday ::="), let d=rule.monthDay { return "monthday ::= " + grammarLiteral(String(d)) }

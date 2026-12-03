@@ -1,0 +1,10 @@
+{
+  "literal_company_letter": {
+    "provenance": "Independent source-action preservation oracle; synthetic fixture, not model output",
+    "json": "{\"schedule\": {\"type\": \"none\"}}"
+  },
+  "dated_company_letter": {
+    "provenance": "Independent source-action preservation oracle; synthetic fixture, not model output",
+    "json": "{\"schedule\": {\"type\": \"once\", \"day\": \"tomorrow\", \"time\": \"15:20\"}, \"alarm\": false}"
+  }
+}

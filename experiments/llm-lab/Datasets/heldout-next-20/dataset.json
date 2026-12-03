@@ -1,0 +1,403 @@
+{
+  "schemaVersion": 1,
+  "contract": "flat-0.6.0.6",
+  "cases": [
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v01",
+      "category": "number_in_action",
+      "text": "Купить четыре открытки для коллег",
+      "fixture": "next_v01",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить четыре открытки для коллег",
+          "precision": "none",
+          "alarm": false,
+          "calendar": false
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v02",
+      "category": "interrupted_action",
+      "text": "Отнести завтра документы в 17:45",
+      "fixture": "next_v02",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Отнести документы",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T14:45:00Z"
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v03",
+      "category": "day_after_tomorrow",
+      "text": "Послезавтра в 07:25 забрать велосипед из мастерской",
+      "fixture": "next_v03",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Забрать велосипед из мастерской",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-03T04:25:00Z"
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v04",
+      "category": "explicit_date_calendar",
+      "text": "9 января 2027 года продлить страховку, добавь в календарь",
+      "fixture": "next_v04",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Продлить страховку",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "date": "2027-01-08T21:00:00Z"
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v05",
+      "category": "relative_words_after_action",
+      "text": "Проверить компрессор через два часа",
+      "fixture": "next_v05",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить компрессор",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-01T11:00:00Z"
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v06",
+      "category": "relative_alarm_off",
+      "text": "Через 75 минут достать форму из печи без будильника",
+      "fixture": "next_v06",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Достать форму из печи",
+          "precision": "time",
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-01T10:15:00Z"
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v07",
+      "category": "speech_clock_rollover",
+      "text": "В 06: 3 5 открыть теплицу",
+      "fixture": "next_v07",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Открыть теплицу",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T03:35:00Z"
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v08",
+      "category": "midnight_calendar_off",
+      "text": "Завтра в 00:00 проверить уровень воды без календаря",
+      "fixture": "next_v08",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить уровень воды",
+          "precision": "time",
+          "alarm": true,
+          "calendar": false,
+          "date": "2026-12-01T21:00:00Z"
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v09",
+      "category": "multiple_weekdays",
+      "text": "Каждую среду и воскресенье в 16:40 проверять резервные копии",
+      "fixture": "next_v09",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверять резервные копии",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T13:40:00Z",
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              1,
+              4
+            ]
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v10",
+      "category": "calendar_interval",
+      "text": "Каждые 4 дня в 14:10 протирать объектив",
+      "fixture": "next_v10",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Протирать объектив",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-01T11:10:00Z",
+          "recurrence": {
+            "unit": "days",
+            "interval": 4,
+            "weekdays": []
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v11",
+      "category": "elapsed_repeat_calendar_off",
+      "text": "Каждые 7 минут сверять показания датчика без календаря",
+      "fixture": "next_v11",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Сверять показания датчика",
+          "precision": "time",
+          "alarm": true,
+          "calendar": false,
+          "date": "2026-12-01T09:07:00Z",
+          "recurrence": {
+            "unit": "minutes",
+            "interval": 7,
+            "weekdays": []
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_v12",
+      "category": "numbered_monthly",
+      "text": "23 числа каждого месяца передавать показания электросчётчика",
+      "fixture": "next_v12",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Передавать показания электросчётчика",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-22T21:00:00Z",
+          "recurrence": {
+            "unit": "months",
+            "interval": 1,
+            "weekdays": [],
+            "monthDay": 23
+          }
+        }
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r01",
+      "category": "impossible_date",
+      "text": "31 июня 2027 года записаться на осмотр",
+      "fixture": "next_r01",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ]
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r02",
+      "category": "invalid_clock",
+      "text": "Завтра в 26:15 забрать костюм",
+      "fixture": "next_r02",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ]
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r03",
+      "category": "past_clock",
+      "text": "Сегодня в 08:40 открыть кассу",
+      "fixture": "next_r03",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_past"
+        ]
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r04",
+      "category": "zero_elapsed_repeat",
+      "text": "Каждые ноль часов проверять термометр",
+      "fixture": "next_r04",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ]
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r05",
+      "category": "competing_dates",
+      "text": "Через 25 минут послезавтра в 19:30 закрыть склад",
+      "fixture": "next_r05",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete"
+        ]
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r06",
+      "category": "alternative_clocks",
+      "text": "Завтра в 14 или в 16 позвонить курьеру",
+      "fixture": "next_r06",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "request_incomplete",
+          "model_reported_issues"
+        ]
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r07",
+      "category": "ordinal_weekday",
+      "text": "Каждую вторую среду в 10:15 отправлять сводку",
+      "fixture": "next_r07",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "recurrence_unsupported",
+          "request_incomplete",
+          "model_reported_issues"
+        ]
+      }
+    },
+    {
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "id": "next_r08",
+      "category": "conflicting_calendar",
+      "text": "Завтра в 13:20 проверить сервер без календаря и добавь в календарь",
+      "fixture": "next_r08",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete",
+          "model_reported_issues"
+        ]
+      }
+    }
+  ]
+}
