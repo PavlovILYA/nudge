@@ -98,5 +98,22 @@ func runGenerationTests(root: URL) async throws {
         let title=try SourceAction.extract(source:source,locale:context.locale)
         try check(title=="Позвонить в компанию А","action-final named letter must not be deleted as conjunction")
     }
+    for (source,field,value) in [
+        ("17 числа каждого месяца передавать показания воды","interval",1),
+        ("Каждые 2 недели проверить отчёт","interval",2),
+        ("Каждый четверг и субботу в 19:15 разбирать архив","interval",1),
+        ("Через десять минут проверить чайник","relativeMinutes",10)
+    ] {
+        let flatGrammar=try await OptimizedFlatContract().grammar(source:source,context:context)
+        let root=flatGrammar.components(separatedBy:"\n")[0]
+        let expected=grammarLiteral(grammarLiteral(field) + ":") + " ws " + grammarLiteral(String(value))
+        try check(root.contains(expected),"Flat spoken amount must constrain generation: " + field)
+    }
+    // Grammar binding is not permission to accept a wrong model amount in decoding.
+    var wrongMonthlyTrace=ContractTrace()
+    do {
+        _ = try await OptimizedFlatContract().interpret(json:#"{"title":"Передавать показания воды","repeatUnit":"months","interval":2,"monthDay":17}"#,source:"17 числа каждого месяца передавать показания воды",context:context,trace:&wrongMonthlyTrace)
+        throw LabError("Wrong monthly amount accepted")
+    } catch is ContractError { }
     print("PASS: source-aware generation and grounding regression checks")
 }

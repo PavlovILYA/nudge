@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "contract": "flat-0.6.0.6",
+  "cases": [
+    {
+      "id": "undated_shop",
+      "category": "undated",
+      "text": "Сходить в магазин",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "undated_shop",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Сходить в магазин",
+          "date": null,
+          "precision": "none",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Сходить в магазин"
+      }
+    },
+    {
+      "id": "tomorrow_milk_late_clock",
+      "category": "word_order",
+      "text": "Напомни мне завтра купить молока в 10 утра",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "tomorrow_milk_late_clock",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить молока",
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Напомни мне завтра купить молока в 10 утра"
+      }
+    },
+    {
+      "id": "heldout_v03",
+      "category": "heldout_timed_preferences",
+      "text": "Завтра в 16:25 отправить чертёж без будильника и без календаря",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v03",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Отправить чертёж",
+          "date": "2026-12-02T13:25:00Z",
+          "precision": "time",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра в 16:25 отправить чертёж без будильника и без календаря"
+      }
+    },
+    {
+      "id": "heldout_v06",
+      "category": "heldout_weekday_set",
+      "text": "Каждый четверг и субботу в 19:15 разбирать архив",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v06",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Разбирать архив",
+          "date": "2026-12-03T16:15:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              5,
+              7
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый четверг и субботу в 19:15 разбирать архив"
+      }
+    },
+    {
+      "id": "heldout_v07",
+      "category": "heldout_monthly_day",
+      "text": "17 числа каждого месяца передавать показания воды",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v07",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Передавать показания воды",
+          "date": "2026-12-16T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": {
+            "unit": "months",
+            "interval": 1,
+            "weekdays": [],
+            "monthDay": 17
+          }
+        },
+        "normalizedText": "17 числа каждого месяца передавать показания воды"
+      }
+    },
+    {
+      "id": "heldout_r01",
+      "category": "heldout_impossible_date",
+      "text": "31 апреля 2027 года оформить страховку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r01",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "31 апреля 2027 года оформить страховку"
+      }
+    },
+    {
+      "id": "heldout_r02",
+      "category": "heldout_invalid_clock",
+      "text": "Послезавтра в 24:10 встретить курьера",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r02",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "Послезавтра в 24:10 встретить курьера"
+      }
+    },
+    {
+      "id": "heldout_r08",
+      "category": "heldout_unsupported_recurrence",
+      "text": "Каждую последнюю пятницу в 13:45 отправлять ведомость",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r08",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "request_incomplete",
+          "recurrence_unsupported",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Каждую последнюю пятницу в 13:45 отправлять ведомость"
+      }
+    },
+    {
+      "id": "literal_company_letter",
+      "category": "action_preservation",
+      "text": "Позвонить в компанию А",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "literal_company_letter",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить в компанию А",
+          "precision": "none",
+          "alarm": false,
+          "calendar": false
+        }
+      }
+    },
+    {
+      "id": "dated_company_letter",
+      "category": "action_preservation",
+      "text": "Завтра в 15:20 позвонить в компанию А без будильника",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "dated_company_letter",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить в компанию А",
+          "precision": "time",
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-02T12:20:00Z"
+        }
+      }
+    }
+  ]
+}

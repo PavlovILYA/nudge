@@ -1,0 +1,27 @@
+{
+  "iterationID": "opt-2-20261203T195633Z-59769f",
+  "iterationNumber": 2,
+  "label": "com.nudge.llmlab.opt-2-20261203T195633Z-59769f",
+  "output": "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f",
+  "sourceCommit": "dda62d9d2cfcf17f369560abd7883e115ab93364",
+  "command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "/usr/local/bin/python3",
+    "-u",
+    "/Users/pavlov/Projects/nudge/experiments/llm-lab/run-v3.py",
+    "--stage",
+    "optimization",
+    "--iteration",
+    "2",
+    "--output",
+    "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f"
+  ],
+  "processOwner": "macOS launchd; explicit RunAtLoad=true,KeepAlive=false,LaunchOnlyOnce=true",
+  "plist": "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/runner.plist",
+  "log": "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/protocol.log",
+  "stderr": "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/stderr.log",
+  "expectedGenerations": 30,
+  "pid": 3961,
+  "startupVerified": true
+}

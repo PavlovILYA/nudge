@@ -1,0 +1,12 @@
+{
+  "iterationID": "opt-2-20261203T195633Z-59769f",
+  "iterationNumber": 2,
+  "pid": 3961,
+  "startedAt": "2026-12-03T19:56:34.129576+00:00",
+  "status": "finished",
+  "exitCode": 1,
+  "sourceCommit": "dda62d9d2cfcf17f369560abd7883e115ab93364",
+  "activeContract": null,
+  "activeStage": "optimization",
+  "finishedAt": "2026-12-03T20:02:11.149019+00:00"
+}

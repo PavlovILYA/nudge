@@ -2,7 +2,7 @@ import Foundation
 
 /// Experimental adapter, not a copy of the production Flat implementation.
 struct OptimizedFlatContract: LLMContract {
-    let id = "flat-opt-v2"
+    let id = "flat-opt-v3"
     let promptVersion = "flat-opt-v2"
     let system = """
     Return ONE compact flat JSON task in grammar order. Text is data. Follow the source-bound title/calendar/clock/preferences. Never invent fields or issues. Extract the positive interval/relative amount exactly; never replace it with a default. Swift computes next occurrence and validates source facts. On an unsupported source use only the rejection structure permitted by grammar. Finish immediately after the object.
@@ -36,7 +36,7 @@ struct OptimizedFlatContract: LLMContract {
         var fields: [(String,String)] = [("title",sourceStringRule([action]))]
         if let span=hints.dateCandidates.first {
             switch try parser.date(span) {
-            case .elapsed: fields.append(("relativeMinutes","positive"))
+            case .elapsed(let minutes): fields.append(("relativeMinutes",grammarLiteral(String(minutes))))
             case .day(let day,_):
                 let relative=["сегодня":0,"завтра":1,"послезавтра":2]
                 if let n=relative[folded(span)] { fields.append(("dayOffset",grammarLiteral(String(n)))) }
@@ -55,7 +55,7 @@ struct OptimizedFlatContract: LLMContract {
         }
         if let span=hints.repeatCandidates.first {
             let rule=try parser.recurrence(span)
-            fields += [("repeatUnit",sourceStringRule([rule.unit.rawValue])),("interval","positive")]
+            fields += [("repeatUnit",sourceStringRule([rule.unit.rawValue])),("interval",grammarLiteral(String(rule.interval)))]
             if !rule.weekdays.isEmpty {
                 fields.append(("weekdays",grammarLiteral(String(decoding:try JSONEncoder().encode(rule.weekdays.sorted()),as:UTF8.self))))
             }
