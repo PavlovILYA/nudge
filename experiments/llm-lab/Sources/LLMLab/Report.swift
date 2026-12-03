@@ -17,13 +17,15 @@ struct AttemptResult: Encodable {
     let runtimeCommit: String
     let modelRevision: String
     let promptVersion: String
-    let contract = "flat-0.6.0.6"
+    var contract = "flat-0.6.0.6"
     let nativeInferenceCompleted: Bool
     let modelVerified: Bool
     let fixtureProvenance: String?
     let classification: Classification
     let differences: [String]
     let wallMS: Double
+    var trace: ContractTrace? = nil
+    var errorCode: String? = nil
 }
 func parsedRawFields(_ json: String?) -> [String:String]? {
     guard let json, let value = try? JSONSerialization.jsonObject(with:Data(json.utf8)) as? [String:Any] else { return nil }
@@ -44,7 +46,7 @@ func renderReport(_ rows: [AttemptResult], runID: String) -> String {
     let times = nativeRows.compactMap { $0.diagnostic?.metrics.totalMS }
     func ms(_ value: Double?) -> String { value.map { String(format:"%.1f ms",$0) } ?? "unavailable" }
     let mean = times.isEmpty ? nil : times.reduce(0,+)/Double(times.count)
-    var report = "# LLM Lab \(runID)\n\nContract: flat-0.6.0.6. Fixed contexts; exact final draft comparison.\n\n"
+    var report = "# LLM Lab \(runID)\n\nContract: \(rows.first?.contract ?? "unavailable"). Fixed contexts; exact final draft comparison.\n\n"
     report += "Correct: \(correct)/\(rows.count) (\(String(format:"%.1f",100*Double(correct)/Double(max(1,rows.count))))%). Safe rejections count only for rejection oracles with matching semantic error codes.\n\n"
     report += "| Classification | Count |\n|---|---:|\n"
     for value in Classification.allCases { report += "| \(value.rawValue) | \(rows.filter { $0.classification == value }.count) |\n" }

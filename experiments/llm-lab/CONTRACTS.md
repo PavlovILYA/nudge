@@ -1,0 +1,99 @@
+# Three-contract experiment v1
+
+This experiment uses the unchanged 51-case `Datasets/regression.json` oracle. A synthetic fixture is a test of Swift, **not evidence of LLM quality**. The baseline, model, runtime, inference settings and app version are unchanged.
+
+## Source inventory and integration
+
+| Responsibility | Existing source | Experiment use |
+|---|---|---|
+| Domain/context/draft | `Nudge/ReminderInterpreter.swift` | Same real InterpretationContext and ReminderDraft; contract-independent transcript spacing repair and command cleanup |
+| Recurrence | `Nudge/RecurrenceRule.swift` | Same Foundation numbering (Sunday 1, Friday 6), recurrence validation and occurrence computation |
+| Date/default rules | `Nudge/TaskDateRules.swift` | Same strict wall-clock/DST checks, date precision, alarm/Calendar defaults and final validation |
+| Flat-specific | `Nudge/LLMReminderIntent.swift` | Unchanged decoder, source evidence, normalization, dynamic grammar, prompt and LocalLLMInterpreter |
+| Runtime | `Nudge/LlamaRuntime.swift`, Lab `Inference.swift`, `build.py`, `runtime.lock.json` | Same production runtime, existing audited macOS CPU adapter and checksum pins |
+| Harness | Lab `Dataset.swift`, `Comparison.swift`, `Report.swift`, `Tests` | Fixed contexts, exact final draft comparison, classification and saved evidence |
+
+`control.lock.json` pins the control code, prompt version, oracle, smoke selection and runtime lock. Changing one requires explicitly versioning a new experiment; build refuses silent control drift. This does not pin the shipping application to old code: the lock applies only to this experiment.
+
+Portable Swift files to reuse on iPhone, directly:
+
+- `Sources/Contracts/ContractCore.swift`: small `LLMContract` boundary, strict decoding helpers, typed clock, calendar primitives, preference/default handling, diagnostic trace.
+- `Sources/Contracts/TypedScheduleContract.swift`: `ScheduleIntent` associated-value enum, strict `TypedScheduleIntent` decoder, `TypedScheduleContract` resolver, prompt and grammar.
+- `Sources/Contracts/TemporalSpansContract.swift`: strict `TemporalSpansIntent` decoder, source grounding, `RussianTemporalParser`, independent `TemporalSpansContract` resolver, prompt and grammar.
+- `Sources/Contracts/FlatContract.swift`: control adapter and selection helper; no Flat algorithm copy.
+
+These compile with the existing production domain sources. They import **Foundation only**, implement no persistence, and are outside the Xcode project/synchronized Nudge directory. They are never packaged in the shipping IPA. Future integration consists of including the selected Swift files and domain types, supplying `InterpretationContext`, then choosing the contract around the existing runtime call. `check-ios.py` compiles the **exact files** for arm64 iOS 26 with `swiftc -typecheck`, using the audited platform-only adapters. No fake ReminderDraft or RecurrenceRule is used. Locally a CLT-only installation cannot perform the iOS SDK check; the required Actions step supplies Xcode.
+
+## Contracts
+
+Flat keeps the production format, including accepted legacy responses:
+
+```json
+{"title":"Поливать цветы","hour":20,"repeatUnit":"weekdays","interval":1,"weekdays":[6]}
+```
+
+Typed classifies the schedule in the model:
+
+```json
+{"title":"Поливать цветы","schedule":{"type":"weekly","days":["friday"],"time":"20:00"}}
+```
+
+Spans extracts text; Swift classifies and computes:
+
+```json
+{"actionText":"поливать цветы","timeText":"в 20:00","repeatText":"Каждую пятницу"}
+```
+
+### Typed schema v1
+
+Every root requires `title` and `schedule`; optional `alarm` / `calendar` are explicit booleans. Missing means unspecified, never false; explicit null is rejected. Unknown fields are rejected at every object boundary.
+
+| schedule.type | Required fields | Optional fields |
+|---|---|---|
+| none | type only | none |
+| once | at least day or time | other of day/time |
+| after | minutes, 1...525600 | none |
+| weekly | days, nonempty unique English weekday array | time, start |
+| interval | unit, every (positive production-bounded integer) | time, start only for days/weeks/months |
+| monthly | day (1...31), every (1...365) | time, start |
+| reject | reason: ambiguous / unsupported / conflict | none |
+
+`time` is exactly `HH:mm`. `day`/`start` accept today/tomorrow/day_after_tomorrow, an English weekday, MM-DD or YYYY-MM-DD. The decoder additionally supports explicit `offset:N` for bounded offsets (-3650...3650); the v1 generation grammar intentionally emits only the smaller day vocabulary. Month days are checked against the real year/calendar; February 30 and strict DST gaps/folds reject. Elapsed intervals cannot carry a clock or calendar start. Monthly recurrence requires recurrence words in source. Swift source inventory guards missing/invented condition classes and contradictory source conditions, but does not replace model calendar values with Flat parsing. Thus wrong weekday/date classifications remain measurable model errors.
+
+### Spans schema v1
+
+Required `actionText`; optional dateText/timeText/repeatText/preferenceText are non-null strings. Temporal/control spans must occur **uniquely as whole-word substrings of the normalized source**, allowing case and ё/е folding. They cannot overlap. After removing them, command-prefix cleanup and whitespace joining must exactly reproduce actionText. This permits `Купить завтра молока` → actionText `Купить молока` without accepting invented or paraphrased actions. A temporal cue left in action rejects. No standalone numeral is searched for as a date.
+
+Supported expressions are deliberately bounded: today/tomorrow/day after tomorrow; numeric Russian named-month dates with optional year; one-off weekdays; `через N минут/часов`, `через час`; clocks with digits, bounded Russian numbers and morning/evening/day/night qualifiers, noon/midnight; all selected weekdays, daily/weekly/monthly, every N minutes/hours/days/weeks/months; numeric monthly day and `пятого числа каждого месяца`. Preference clauses must be consumed completely. Arbitrary ordinal monthly days, ordinal weekdays, ranges, exceptions and unsupported colloquialisms require clarification. Conflicting conditions reject. There is no Flat fallback.
+
+Spans grounding is **not proof that the model assigned the right role**. Diagnostics distinguish schema, grounding, resolver, and final-validation failures. `groundedButUnsupportedRate` measures source-grounded extractions the bounded Swift parser could not consume; manually inspecting the saved JSON is necessary to distinguish a correctly labelled unsupported expression from a model assigning the wrong role. Unsupported does not silently become an undated task.
+
+## Run and compare
+
+```bash
+cd experiments/llm-lab
+./lab self-test
+python3 test_compare.py
+./lab test --mode fixture                    # backwards-compatible Flat
+./lab test --mode fixture --contract typed
+./lab test --mode fixture --contract spans
+python3 check-ios.py                         # Xcode with iOS SDK required
+./lab test --mode native --suite smoke --contract typed
+./lab compare --mode native --suite smoke
+./lab compare --mode native --suite regression
+./lab compare --saved /path/flat/results.jsonl \
+  --saved /path/typed/results.jsonl --saved /path/spans/results.jsonl \
+  --output /path/offline-comparison
+```
+
+`test` keeps exit 0 for all correct, 1 for quality failures, 2 for setup failure. `compare` continues on individual quality failures, generates the comparison, and exits 0 when aggregation succeeds; setup/comparability failures exit 2. Compare exit 0 never implies good model quality. Fixture overlays remain fixture-only. Existing fixtures and independent new JSON fixtures go through each actual decoder/resolver; no new-format JSON is converted to Flat. Use explicit `--output` directories to keep runs separated. Saved comparisons require the adjacent original `dataset.json`, refuse duplicate attempts and differing contexts/oracles/model/runtime/mode, and can represent partial case sets explicitly.
+
+Each test run flushes original raw output and processing result after every attempt. Timestamp/UUID directories preserve repeats independently. Comparison writes `comparison.md`, `comparison.json` (summaries, divergences, provenance) and a combined `results.jsonl`. It lists cases where either classification **or actual draft** differs. Run-level reports retain each full JSON and final field difference.
+
+Native comparison uses fresh serial process blocks in fixed Flat/Typed/Spans order; every block has one cold load and warm sequential reuse thereafter. Runtime metrics retain coldStart, loading, prefill, generation, first-token latency, actual tokenizer counts, RSS/footprint samples. Compilation and model checksum verification occur before attempt timing. There are no hidden retries. Order/thermal/cache effects remain a limitation: repetitions with rotated order would be a separate saved experiment. These Intel CPU measurements do not predict iPhone Metal latency.
+
+Swift decode/resolution/validation timings are separate for the new contracts; Flat's unchanged production diagnostic combines normalization, semantic resolution and consistency validation. The extra harness final-validation check is included in wallMS. Flat split resolver/final-validation times remain unavailable. Correction/harm causal counts are unavailable without an independent annotation of what the raw model output meant before Swift; final PASS alone cannot prove a correction. Normalization notes are counted separately and do not claim model errors were fixed. Missing metrics are null/unavailable, never zero.
+
+## Mandatory checks versus research results
+
+Actions retains the required unchanged Flat self-tests/smoke/full fixtures. New decoder, grounding, omission, conflict, date/DST and final-draft fixture checks plus iOS typechecking are mandatory. Offline report tests verify comparison safety. These checks test deterministic software correctness; they do not demand perfect LLM accuracy. Native generation is explicit/manual and never downloads GGUF in PR CI. Research failures remain in reports and do not modify the oracle or shipping interpreter.

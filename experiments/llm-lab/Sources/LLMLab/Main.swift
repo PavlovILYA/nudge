@@ -1,7 +1,7 @@
 import Foundation
 
 struct Options {
-    var command = "test", mode = "fixture", suite = "regression"
+    var command = "test", mode = "fixture", suite = "regression", contract = "flat"
     var caseID: String?, model: String?, output: String?, dataset: String?, fixtureOverlay: String?
     init(_ arguments: [String]) throws {
         var args = arguments
@@ -12,6 +12,7 @@ struct Options {
             guard !args.isEmpty else { throw LabError("Missing value for \(flag)") }
             let value = args.removeFirst()
             switch flag {
+            case "--contract": contract = value
             case "--mode": mode = value
             case "--suite": suite = value
             case "--case": caseID = value
@@ -22,6 +23,7 @@ struct Options {
             default: throw LabError("Unknown option: \(flag)")
             }
         }
+        _ = try labContract(contract)
         guard ["test","self-test","help"].contains(command), ["fixture","native"].contains(mode), ["regression","smoke"].contains(suite) else { throw LabError("Invalid command/mode/suite. Use ./lab --help") }
     }
 }
@@ -30,7 +32,7 @@ struct Options {
         do {
             let options = try Options(Array(CommandLine.arguments.dropFirst()))
             if options.command == "help" {
-                print("./lab self-test\n./lab test --mode fixture\n./lab test --mode native --suite smoke [--model PATH] [--output DIRECTORY]\n./lab test --mode native --case weekly_sunday_noon\n--dataset PATH validates an alternate version-1 flat-contract dataset.")
+                print("./lab self-test\n./lab test --mode fixture\n./lab test --mode native --suite smoke [--model PATH] [--output DIRECTORY]\n./lab test --mode native --case weekly_sunday_noon\n--contract flat|typed|spans (default flat).\n./lab compare --mode native --suite smoke\n./lab compare --saved PATH/results.jsonl (repeat per contract)\n--dataset PATH validates an alternate version-1 oracle dataset.")
                 return
             }
             guard let rootPath = ProcessInfo.processInfo.environment["LLM_LAB_ROOT"] else { throw LabError("Run through experiments/llm-lab/lab") }
@@ -47,7 +49,8 @@ struct Options {
     }
     static func execute(_ options: Options, root: URL) async throws -> Int32 {
         let decoder = JSONDecoder()
-        var fixtures = try decoder.decode([String:Fixture].self,from:Data(contentsOf:root.appendingPathComponent("Fixtures/flat.json")))
+        let contract = try labContract(options.contract)
+        var fixtures = try decoder.decode([String:Fixture].self,from:Data(contentsOf:root.appendingPathComponent("Fixtures/\(options.contract).json")))
         if let overlay = options.fixtureOverlay {
             guard options.mode == "fixture" else { throw LabError("--fixtures is only allowed in fixture mode; native never substitutes fixture JSON for generation") }
             let overrides = try decoder.decode([String:Fixture].self,from:Data(contentsOf:URL(fileURLWithPath:overlay)))
@@ -82,7 +85,7 @@ struct Options {
         let stream = try FileHandle(forWritingTo:jsonl); defer { try? stream.close() }
         let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys,.withoutEscapingSlashes]
         var results: [AttemptResult] = []
-        print("Run \(runID) mode=\(options.mode) cases=\(cases.count) output=\(output.path)")
+        print("Run \(runID) mode=\(options.mode) contract=\(contract.id) cases=\(cases.count) output=\(output.path)")
         for item in cases {
             let capture = DiagnosticCapture()
             let fixture = fixtures[item.fixture]!
@@ -94,18 +97,53 @@ struct Options {
                 }
                 return LLMGeneration(text:fixture.json)
             },publish:{await capture.record($0)},sampling:.greedy,trigger:"llm_lab_\(options.mode)")
+            var trace = ContractTrace()
             var actual: DraftSnapshot?, failure: String?, code: String?, runtimeFailure = false
             let start = ContinuousClock.now
             do {
                 let context = try item.context()
-                let draft = try await interpreter.interpret(text:item.text,context:context)
+                let draft: ReminderDraft
+                if options.contract == "flat" {
+                    draft = try await interpreter.interpret(text:item.text,context:context)
+                } else {
+                    var report = LLMDiagnostic()
+                    report.captureSource(item.text)
+                    let normalized = RuleBasedInterpreter.normalizedTranscript(item.text)
+                    if normalized != item.text { report.normalizations.append("transcript_clock_spacing_normalized") }
+                    let input = ["now":context.now.ISO8601Format(), "timeZone":context.timeZone.identifier, "locale":context.locale.identifier, "text":normalized]
+                    let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
+                    let user = String(decoding:try encoder.encode(input),as:UTF8.self)
+                    let grammar = try await contract.grammar(source:normalized,context:context)
+                    do {
+                        let generated: LLMGeneration
+                        if native {
+                            generated = try await nativeGeneration(model:model,system:contract.system,user:user,grammar:grammar,id:report.id)
+                            await capture.generated()
+                        } else { generated = LLMGeneration(text:fixture.json) }
+                        report.metrics = generated.metrics; report.captureJSON(generated.text)
+                        trace.jsonValid = (try? JSONSerialization.jsonObject(with:Data(generated.text.utf8))) != nil
+                        draft = try await contract.interpret(json:generated.text,source:item.text,context:context,trace:&trace)
+                        report.finish(.success)
+                    } catch {
+                        if let failure = error as? LLMGenerationFailure {
+                            report.metrics = failure.metrics; report.captureJSON(failure.partialJSON)
+                        }
+                        report.finish(.failed)
+                        report.decodeMS = trace.decodeMS; report.validationMS = trace.resolveMS
+                        await capture.record(report)
+                        throw error
+                    }
+                    report.decodeMS = trace.decodeMS; report.validationMS = trace.resolveMS
+                    await capture.record(report)
+                }
                 _ = try draft.validated(now:context.now)
                 guard draft.sourceText == item.text else { throw LabError("Production path lost original source") }
                 actual = DraftSnapshot(draft)
             } catch {
                 failure = (error as? LLMGenerationFailure).map { $0.code + ": " + $0.message } ?? String(describing:error)
-                code = (error as? LLMReminderIntent.IntentError)?.code ?? (error as? LLMGenerationFailure)?.code
-                runtimeFailure = error is LLMGenerationFailure || (!(error is LLMReminderIntent.IntentError) && !(error is ReminderDraft.ValidationError) && !(error is Reminder.ValidationError) && !(error is RecurrenceRule.RuleError))
+                code = (error as? ContractError)?.code ?? (error as? LLMReminderIntent.IntentError)?.code ?? (error as? LLMGenerationFailure)?.code
+                if error is DecodingError { code = trace.jsonValid ? "json_schema_field" : "json_invalid" }
+                runtimeFailure = error is LLMGenerationFailure || (!(error is ContractError) && !(error is DecodingError) && !(error is LLMReminderIntent.IntentError) && !(error is ReminderDraft.ValidationError) && !(error is Reminder.ValidationError) && !(error is RecurrenceRule.RuleError))
                 if code == nil { code = runtimeFailure ? "runtime_failure" : "draft_validation_failed" }
             }
             let diagnostic = await capture.last
@@ -113,7 +151,7 @@ struct Options {
             // No native run may pass with a draft produced without a completed GGUF call.
             if native, !completed { actual = nil; code = code ?? "native_not_executed"; runtimeFailure = true }
             let evaluation = evaluate(expected:item.expected,actual:actual,errorCode:code,runtimeFailure:runtimeFailure,normalizations:diagnostic?.normalizations ?? [],normalizedText:RuleBasedInterpreter.normalizedTranscript(item.text))
-            let row = AttemptResult(runID:runID,testID:item.id,category:item.category,mode:options.mode,source:item.text,normalizedText:RuleBasedInterpreter.normalizedTranscript(item.text),expected:item.expected,rawJSON:diagnostic?.json,rawFields:parsedRawFields(diagnostic?.json),actual:actual,error:failure ?? code,diagnostic:diagnostic,modelSHA256:pin.modelSHA256,runtimeCommit:pin.commit,modelRevision:pin.modelRevision,promptVersion:LocalLLMInterpreter.promptVersion,nativeInferenceCompleted:completed,modelVerified:native,fixtureProvenance:native ? nil : fixture.provenance,classification:evaluation.classification,differences:evaluation.differences,wallMS:LLMMetrics.milliseconds(since:start))
+            let row = AttemptResult(runID:runID,testID:item.id,category:item.category,mode:options.mode,source:item.text,normalizedText:RuleBasedInterpreter.normalizedTranscript(item.text),expected:item.expected,rawJSON:diagnostic?.json,rawFields:parsedRawFields(diagnostic?.json),actual:actual,error:failure ?? code,diagnostic:diagnostic,modelSHA256:pin.modelSHA256,runtimeCommit:pin.commit,modelRevision:pin.modelRevision,promptVersion:contract.promptVersion,contract:contract.id,nativeInferenceCompleted:completed,modelVerified:native,fixtureProvenance:native ? nil : fixture.provenance,classification:evaluation.classification,differences:evaluation.differences,wallMS:LLMMetrics.milliseconds(since:start),trace:options.contract == "flat" ? nil : trace,errorCode:code)
             results.append(row)
             try stream.write(contentsOf:encoder.encode(row)); try stream.write(contentsOf:Data([10])); try stream.synchronize()
             print("[\(row.classification.rawValue)] \(item.id)\(row.differences.isEmpty ? "" : " — " + row.differences.joined(separator:"; "))")

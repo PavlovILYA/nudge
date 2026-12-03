@@ -14,13 +14,18 @@ def fail(message):
 
 lab = Path(__file__).resolve().parent
 repo = lab.parent.parent
+control = json.loads((lab / 'control.lock.json').read_text())
+for path, expected in control['sources'].items():
+    if hashlib.sha256((repo / path).read_bytes()).hexdigest() != expected:
+        fail('Frozen Flat control/oracle changed: ' + path + '; version a new experiment explicitly.')
 native = '--mode' in sys.argv and sys.argv[sys.argv.index('--mode') + 1:][:1] == ['native']
 mode = 'native' if native else 'fixture'
 build = repo / 'build/llm-lab' / mode
 build.mkdir(parents=True, exist_ok=True)
 core = [repo / 'Nudge' / name for name in ['LLMReminderIntent.swift', 'ReminderInterpreter.swift', 'RecurrenceRule.swift', 'TaskDateRules.swift']]
 inputs = core + [repo / 'Nudge' / name for name in ['LLMDiagnostics.swift', 'AlarmSound.swift', 'LlamaRuntime.swift']]
-inputs += sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift')) + [Path(__file__), lab / 'runtime.lock.json']
+contracts = sorted((lab / 'Sources/Contracts').glob('*.swift'))
+inputs += contracts + sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift')) + [Path(__file__), lab / 'runtime.lock.json', lab / 'control.lock.json']
 compiler = subprocess.check_output(['swiftc', '--version'], text=True, stderr=subprocess.STDOUT).strip()
 manifest = {'mode': mode, 'compiler': compiler, 'architecture': platform.machine(), 'sources': {str(p.relative_to(repo)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}}
 flags = []
@@ -61,7 +66,7 @@ if not executable.exists() or not marker.exists() or marker.read_text() != finge
         runtime = runtime.replace(needle, '#if os(macOS)\n            parameters.n_gpu_layers = 0')
         (build / 'MacCPURuntime.swift').write_text(runtime)
         sources.append(build / 'MacCPURuntime.swift')
-    sources += sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift'))
+    sources += contracts + sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift'))
     command = ['swiftc', '-target', platform.machine() + '-apple-macosx15.0', '-swift-version', '6', '-strict-concurrency=complete', '-parse-as-library']
     print('Building LLM Lab (' + mode + ') with production sources...', file=sys.stderr, flush=True)
     compiled = subprocess.run(command + flags + [str(p) for p in sources] + ['-o', str(executable)])

@@ -1,0 +1,14 @@
+{
+  "control": "flat-0.6.0.6",
+  "baseCommit": "dfb74c4",
+  "promptVersion": "derived-time-v4-zero-weekdays",
+  "sources": {
+    "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+    "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+    "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+    "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+    "experiments/llm-lab/Datasets/regression.json": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+    "experiments/llm-lab/Datasets/smoke.json": "361b630af515bd35bb9208192c81ad9944bb1cf533c89e132ff2e6f389e45223",
+    "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335"
+  }
+}
