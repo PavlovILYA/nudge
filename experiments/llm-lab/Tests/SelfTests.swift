@@ -1,6 +1,7 @@
 import Foundation
 
 func runSelfTests(root: URL) async throws {
+    try runDeterministicFastPathTests(root:root)
     try await runGenerationTests(root: root)
     try await runContractTests(root: root)
     try await runAdditionalContractTests(root: root)

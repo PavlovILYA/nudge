@@ -48,6 +48,22 @@ class RunnerTests(unittest.TestCase):
                 self.assertEqual(run.call_count,1)
                 self.assertIn('grammar-check',run.call_args[0][0])
             self.assertEqual(json.loads((Path(directory)/'runner-state.json').read_text())['exitCode'],2)
+    def test_chat_protocol_runs400_deterministic_then1200_real_slots(self):
+        calls=[]
+        def fake(command,**kwargs):
+            if 'grammar-check' in command:return type('Completed',(),{'returncode':0})()
+            fast='fast-path' in command
+            name='deterministic' if fast else command[command.index('--contract')+1]
+            calls.append(name)
+            out=Path(command[command.index('--output')+1])/'mock-run';out.mkdir(parents=True)
+            row={'nativeCallStarted':not fast,'nativeInferenceCompleted':not fast}
+            (out/'results.jsonl').write_text((json.dumps(row)+'\n')*400)
+            return type('Completed',(),{'returncode':0})()
+        import heldout_summary
+        with tempfile.TemporaryDirectory() as directory:
+            with patch.object(runner,'verify_chat_freeze'),patch.object(runner.subprocess,'check_output',return_value='mock-source'),patch.object(sys,'argv',['runner','--stage','chat-heldout-400','--output',directory]),patch.object(runner.subprocess,'run',fake),patch.object(heldout_summary,'analyze',return_value={'actualNativeCalls':1200,'actualCompletedGenerations':1200}):
+                self.assertEqual(runner.main(),0)
+        self.assertEqual(calls,['deterministic','spans','typed','flat-opt'])
     def test_existing_state_is_never_overwritten_on_relaunch(self):
         with tempfile.TemporaryDirectory() as directory:
             state=Path(directory)/'runner-state.json';state.write_text('{"status":"finished","exitCode":1}')

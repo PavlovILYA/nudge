@@ -26,7 +26,7 @@ struct Options {
             }
         }
         _ = try labContract(contract)
-        guard ["test","self-test","grammar-check","help"].contains(command), ["fixture","native"].contains(mode), ["regression","smoke"].contains(suite) else { throw LabError("Invalid command/mode/suite. Use ./lab --help") }
+        guard ["test","self-test","grammar-check","help","fast-path"].contains(command), ["fixture","native"].contains(mode), ["regression","smoke"].contains(suite) else { throw LabError("Invalid command/mode/suite. Use ./lab --help") }
     }
 }
 @main struct LLMLab {
@@ -39,6 +39,7 @@ struct Options {
             }
             guard let rootPath = ProcessInfo.processInfo.environment["LLM_LAB_ROOT"] else { throw LabError("Run through experiments/llm-lab/lab") }
             let root = URL(fileURLWithPath:rootPath)
+            if options.command == "fast-path" { exit(try runFastPath(options,root:root)) }
             if options.command == "grammar-check" { try await runGrammarChecks(root:root); return }
             if options.command == "self-test" { try await runSelfTests(root:root); print("PASS: lab self-tests"); return }
             let status = try await execute(options,root:root)
