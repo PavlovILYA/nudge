@@ -1,0 +1,2109 @@
+{
+  "chat400_v001": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Заказать новый ремешок для часов",
+    "flags": []
+  },
+  "chat400_v002": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Сфотографировать счётчик",
+    "flags": []
+  },
+  "chat400_v003": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Разобрать коробку с проводами",
+    "flags": []
+  },
+  "chat400_v004": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Купить две батарейки АА",
+    "flags": []
+  },
+  "chat400_v005": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Составить список вещей в поездку",
+    "flags": []
+  },
+  "chat400_v006": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Посмотреть инструкцию к роутеру",
+    "flags": []
+  },
+  "chat400_v007": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Отнести 5 книг в благотворительный магазин",
+    "flags": []
+  },
+  "chat400_v008": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Сохранить контакт Игоря",
+    "flags": []
+  },
+  "chat400_v009": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Почистить вентиляционную решётку",
+    "flags": []
+  },
+  "chat400_v010": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Записать в блокнот номер заказа 2718",
+    "flags": []
+  },
+  "chat400_v011": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Проверить баланс на транспортной карте",
+    "flags": []
+  },
+  "chat400_v012": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Подготовить черновик письма для Ольги",
+    "flags": []
+  },
+  "chat400_v013": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Узнать размеры рамки под фото 10 на 15",
+    "flags": []
+  },
+  "chat400_v014": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Заменить шнурки",
+    "flags": []
+  },
+  "chat400_v015": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Отключить ненужную подписку",
+    "flags": []
+  },
+  "chat400_v016": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Обновить Java до версии 21",
+    "flags": []
+  },
+  "chat400_v017": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Проверить перевод в евро",
+    "flags": []
+  },
+  "chat400_v018": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Сравнить два варианта страховки",
+    "flags": []
+  },
+  "chat400_v019": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Забрать пакет из машины",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v020": {
+    "expectedLocalDate": null,
+    "expectedTitle": "Сделать резервную копию папки с фотографиями",
+    "flags": []
+  },
+  "chat400_v021": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Заказать воду в офис",
+    "flags": []
+  },
+  "chat400_v022": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Отправить смету",
+    "flags": []
+  },
+  "chat400_v023": {
+    "expectedLocalDate": "2026-12-03",
+    "expectedTitle": "Отнести пальто в химчистку",
+    "flags": []
+  },
+  "chat400_v024": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Купить корм для рыбок",
+    "flags": []
+  },
+  "chat400_v025": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Забрать справку из университета",
+    "flags": []
+  },
+  "chat400_v026": {
+    "expectedLocalDate": "2026-12-03",
+    "expectedTitle": "Оплатить интернет",
+    "flags": []
+  },
+  "chat400_v027": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Оформить возврат товара",
+    "flags": []
+  },
+  "chat400_v028": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Проверить документы",
+    "flags": []
+  },
+  "chat400_v029": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Проверить багажник",
+    "flags": []
+  },
+  "chat400_v030": {
+    "expectedLocalDate": "2026-12-03",
+    "expectedTitle": "Сдать отчёт",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v031": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Распечатать посадочный талон",
+    "flags": []
+  },
+  "chat400_v032": {
+    "expectedLocalDate": "2026-12-01 16:50",
+    "expectedTitle": "Забронировать зал",
+    "flags": []
+  },
+  "chat400_v033": {
+    "expectedLocalDate": "2026-12-02 09:20",
+    "expectedTitle": "Подготовить образцы",
+    "flags": []
+  },
+  "chat400_v034": {
+    "expectedLocalDate": "2026-12-03 06:15",
+    "expectedTitle": "Зарядить фонарь",
+    "flags": []
+  },
+  "chat400_v035": {
+    "expectedLocalDate": "2026-12-01 19:35",
+    "expectedTitle": "Проверить заказ",
+    "flags": []
+  },
+  "chat400_v036": {
+    "expectedLocalDate": "2026-12-02 22:10",
+    "expectedTitle": "Закрыть окно",
+    "flags": []
+  },
+  "chat400_v037": {
+    "expectedLocalDate": "2026-12-03 13:25",
+    "expectedTitle": "Вернуть штатив",
+    "flags": []
+  },
+  "chat400_v038": {
+    "expectedLocalDate": "2026-12-02 07:00",
+    "expectedTitle": "Взвесить чемодан",
+    "flags": []
+  },
+  "chat400_v039": {
+    "expectedLocalDate": "2026-12-02 23:59",
+    "expectedTitle": "Сохранить дневник",
+    "flags": []
+  },
+  "chat400_v040": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Проверить счёт",
+    "flags": [
+      "C1"
+    ]
+  },
+  "chat400_v041": {
+    "expectedLocalDate": "2026-12-08",
+    "expectedTitle": "Записаться на замену шин",
+    "flags": []
+  },
+  "chat400_v042": {
+    "expectedLocalDate": "2026-12-19 17:20",
+    "expectedTitle": "Встретить брата",
+    "flags": []
+  },
+  "chat400_v043": {
+    "expectedLocalDate": "2027-01-01 11:30",
+    "expectedTitle": "Поздравить соседей",
+    "flags": []
+  },
+  "chat400_v044": {
+    "expectedLocalDate": "2027-02-07",
+    "expectedTitle": "Проверить документы на машину",
+    "flags": []
+  },
+  "chat400_v045": {
+    "expectedLocalDate": "2027-02-28",
+    "expectedTitle": "Оплатить аренду гаража",
+    "flags": []
+  },
+  "chat400_v046": {
+    "expectedLocalDate": "2028-02-29 08:15",
+    "expectedTitle": "Обновить архив",
+    "flags": []
+  },
+  "chat400_v047": {
+    "expectedLocalDate": "2026-12-31 14:05",
+    "expectedTitle": "Забрать приглашения",
+    "flags": []
+  },
+  "chat400_v048": {
+    "expectedLocalDate": "2027-03-15",
+    "expectedTitle": "Забрать результаты анализов",
+    "flags": []
+  },
+  "chat400_v049": {
+    "expectedLocalDate": "2027-04-30 20:40",
+    "expectedTitle": "Закрыть квартальный отчёт",
+    "flags": []
+  },
+  "chat400_v050": {
+    "expectedLocalDate": "2027-05-06 10:45",
+    "expectedTitle": "Позвонить в сервис",
+    "flags": []
+  },
+  "chat400_v051": {
+    "expectedLocalDate": "2026-12-05 12:00",
+    "expectedTitle": "Получить ключ от кладовки",
+    "flags": []
+  },
+  "chat400_v052": {
+    "expectedLocalDate": "2026-12-09 00:00",
+    "expectedTitle": "Проверить статус бронирования",
+    "flags": []
+  },
+  "chat400_v053": {
+    "expectedLocalDate": "2026-12-21",
+    "expectedTitle": "Оплатить курсы",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v054": {
+    "expectedLocalDate": "2027-07-11 16:30",
+    "expectedTitle": "Отнести велосипед в ремонт",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v055": {
+    "expectedLocalDate": "2027-08-04",
+    "expectedTitle": "Проверить аптечку",
+    "flags": []
+  },
+  "chat400_v056": {
+    "expectedLocalDate": "2027-09-13 15:00",
+    "expectedTitle": "Забрать форму",
+    "flags": []
+  },
+  "chat400_v057": {
+    "expectedLocalDate": "2027-10-18",
+    "expectedTitle": "Подготовить документы для визы",
+    "flags": []
+  },
+  "chat400_v058": {
+    "expectedLocalDate": "2027-11-02",
+    "expectedTitle": "Сходить в архив",
+    "flags": []
+  },
+  "chat400_v059": {
+    "expectedLocalDate": "2026-12-31 18:25",
+    "expectedTitle": "Выключить вывеску",
+    "flags": []
+  },
+  "chat400_v060": {
+    "expectedLocalDate": "2026-12-22",
+    "expectedTitle": "Отправить посылку в Псков",
+    "flags": []
+  },
+  "chat400_v061": {
+    "expectedLocalDate": "2026-12-01 13:05",
+    "expectedTitle": "Забрать салат из холодильника",
+    "flags": []
+  },
+  "chat400_v062": {
+    "expectedLocalDate": "2026-12-02 09:45",
+    "expectedTitle": "Проверить сушилку",
+    "flags": []
+  },
+  "chat400_v063": {
+    "expectedLocalDate": "2026-12-02 12:00",
+    "expectedTitle": "Отправить заявку в техподдержку",
+    "flags": []
+  },
+  "chat400_v064": {
+    "expectedLocalDate": "2026-12-02 00:00",
+    "expectedTitle": "Будильник",
+    "flags": []
+  },
+  "chat400_v065": {
+    "expectedLocalDate": "2026-12-01 17:00",
+    "expectedTitle": "Забрать пальто",
+    "flags": []
+  },
+  "chat400_v066": {
+    "expectedLocalDate": "2026-12-02 06:00",
+    "expectedTitle": "Собрать рюкзак",
+    "flags": []
+  },
+  "chat400_v067": {
+    "expectedLocalDate": "2026-12-01 14:00",
+    "expectedTitle": "Забрать кофе из кофейни",
+    "flags": []
+  },
+  "chat400_v068": {
+    "expectedLocalDate": "2026-12-02 03:00",
+    "expectedTitle": "Закрыть шлагбаум",
+    "flags": []
+  },
+  "chat400_v069": {
+    "expectedLocalDate": "2026-12-01 21:05",
+    "expectedTitle": "Проверить отправку",
+    "flags": []
+  },
+  "chat400_v070": {
+    "expectedLocalDate": "2026-12-01 19:30",
+    "expectedTitle": "Позвонить Андрею",
+    "flags": []
+  },
+  "chat400_v071": {
+    "expectedLocalDate": "2026-12-01 17:45",
+    "expectedTitle": "Забрать печать",
+    "flags": []
+  },
+  "chat400_v072": {
+    "expectedLocalDate": "2026-12-02 00:45",
+    "expectedTitle": "Проверить температуру в теплице",
+    "flags": []
+  },
+  "chat400_v073": {
+    "expectedLocalDate": "2026-12-01 16:02",
+    "expectedTitle": "Забрать пропуск на ресепшене",
+    "flags": []
+  },
+  "chat400_v074": {
+    "expectedLocalDate": "2026-12-01 23:07",
+    "expectedTitle": "Проверить журнал",
+    "flags": []
+  },
+  "chat400_v075": {
+    "expectedLocalDate": "2026-12-01 12:01",
+    "expectedTitle": "Отправить фотографию чека",
+    "flags": []
+  },
+  "chat400_v076": {
+    "expectedLocalDate": "2026-12-02 11:59",
+    "expectedTitle": "Закрыть вкладки",
+    "flags": []
+  },
+  "chat400_v077": {
+    "expectedLocalDate": "2026-12-02 04:55",
+    "expectedTitle": "Будильник",
+    "flags": []
+  },
+  "chat400_v078": {
+    "expectedLocalDate": "2026-12-01 18:00",
+    "expectedTitle": "Написать письмо в управляющую компанию",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v079": {
+    "expectedLocalDate": "2026-12-01 15:40",
+    "expectedTitle": "Проверить остаток на карте",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v080": {
+    "expectedLocalDate": "2026-12-01 22:00",
+    "expectedTitle": "Забронировать столик",
+    "flags": []
+  },
+  "chat400_v081": {
+    "expectedLocalDate": "2026-12-01 12:17",
+    "expectedTitle": "Проверить загрузку файлов",
+    "flags": []
+  },
+  "chat400_v082": {
+    "expectedLocalDate": "2026-12-01 12:02",
+    "expectedTitle": "Снять чайник с плиты",
+    "flags": []
+  },
+  "chat400_v083": {
+    "expectedLocalDate": "2026-12-01 12:43",
+    "expectedTitle": "Снять краску",
+    "flags": []
+  },
+  "chat400_v084": {
+    "expectedLocalDate": "2026-12-01 15:00",
+    "expectedTitle": "Забрать стирку",
+    "flags": []
+  },
+  "chat400_v085": {
+    "expectedLocalDate": "2026-12-01 14:05",
+    "expectedTitle": "Проверить письмо",
+    "flags": []
+  },
+  "chat400_v086": {
+    "expectedLocalDate": "2026-12-01 12:01",
+    "expectedTitle": "Выключить таймер",
+    "flags": []
+  },
+  "chat400_v087": {
+    "expectedLocalDate": "2026-12-01 12:30",
+    "expectedTitle": "Открыть шторы",
+    "flags": []
+  },
+  "chat400_v088": {
+    "expectedLocalDate": "2026-12-01 12:15",
+    "expectedTitle": "Проверить статус доставки",
+    "flags": []
+  },
+  "chat400_v089": {
+    "expectedLocalDate": "2026-12-01 13:30",
+    "expectedTitle": "Вынуть форму из духовки",
+    "flags": []
+  },
+  "chat400_v090": {
+    "expectedLocalDate": "2026-12-01 13:20",
+    "expectedTitle": "Перенести файлы",
+    "flags": []
+  },
+  "chat400_v091": {
+    "expectedLocalDate": "2026-12-02 00:00",
+    "expectedTitle": "Проверить заряд станции",
+    "flags": []
+  },
+  "chat400_v092": {
+    "expectedLocalDate": "2026-12-01 12:25",
+    "expectedTitle": "Сделать разминку",
+    "flags": []
+  },
+  "chat400_v093": {
+    "expectedLocalDate": "2026-12-01 16:00",
+    "expectedTitle": "Написать Марине",
+    "flags": []
+  },
+  "chat400_v094": {
+    "expectedLocalDate": "2026-12-01 12:59",
+    "expectedTitle": "Выключить проектор",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v095": {
+    "expectedLocalDate": "2026-12-01 13:30",
+    "expectedTitle": "Позвонить в прокат",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v096": {
+    "expectedLocalDate": "2026-12-03 12:00",
+    "expectedTitle": "Забрать заказ из пункта выдачи",
+    "flags": []
+  },
+  "chat400_v097": {
+    "expectedLocalDate": "2026-12-01 12:07",
+    "expectedTitle": "Проверить уровень сигнала",
+    "flags": []
+  },
+  "chat400_v098": {
+    "expectedLocalDate": "2026-12-01 18:00",
+    "expectedTitle": "Записать показания прибора",
+    "flags": []
+  },
+  "chat400_v099": {
+    "expectedLocalDate": "2026-12-01 12:20",
+    "expectedTitle": "Отправить фото",
+    "flags": []
+  },
+  "chat400_v100": {
+    "expectedLocalDate": "2026-12-02 12:00",
+    "expectedTitle": "Обновить пароль доступа",
+    "flags": []
+  },
+  "chat400_v101": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Отнести договор в бухгалтерию",
+    "flags": []
+  },
+  "chat400_v102": {
+    "expectedLocalDate": "2026-12-04 10:40",
+    "expectedTitle": "Записаться на осмотр",
+    "flags": []
+  },
+  "chat400_v103": {
+    "expectedLocalDate": "2026-12-01 16:10",
+    "expectedTitle": "Забрать конверт",
+    "flags": []
+  },
+  "chat400_v104": {
+    "expectedLocalDate": "2026-12-08 08:30",
+    "expectedTitle": "Выгрузить логи",
+    "flags": []
+  },
+  "chat400_v105": {
+    "expectedLocalDate": "2026-12-06 17:55",
+    "expectedTitle": "Покормить рыбок",
+    "flags": []
+  },
+  "chat400_v106": {
+    "expectedLocalDate": "2026-12-07",
+    "expectedTitle": "Позвонить мастеру",
+    "flags": []
+  },
+  "chat400_v107": {
+    "expectedLocalDate": "2026-12-04 17:10",
+    "expectedTitle": "Сверять остатки",
+    "flags": []
+  },
+  "chat400_v108": {
+    "expectedLocalDate": "2026-12-07 19:45",
+    "expectedTitle": "Делать уборку в мастерской",
+    "flags": []
+  },
+  "chat400_v109": {
+    "expectedLocalDate": "2026-12-01 13:30",
+    "expectedTitle": "Отправлять сводку",
+    "flags": []
+  },
+  "chat400_v110": {
+    "expectedLocalDate": "2026-12-02 08:20",
+    "expectedTitle": "Проверять микрофон",
+    "flags": []
+  },
+  "chat400_v111": {
+    "expectedLocalDate": "2026-12-05 11:00",
+    "expectedTitle": "Гулять с собакой",
+    "flags": []
+  },
+  "chat400_v112": {
+    "expectedLocalDate": "2026-12-03 07:15",
+    "expectedTitle": "Ходить в бассейн",
+    "flags": []
+  },
+  "chat400_v113": {
+    "expectedLocalDate": "2026-12-05",
+    "expectedTitle": "Сортировать вторсырьё",
+    "flags": []
+  },
+  "chat400_v114": {
+    "expectedLocalDate": "2026-12-02 21:30",
+    "expectedTitle": "Проверять замок",
+    "flags": []
+  },
+  "chat400_v115": {
+    "expectedLocalDate": "2026-12-02 09:00",
+    "expectedTitle": "Отправлять статус команде",
+    "flags": []
+  },
+  "chat400_v116": {
+    "expectedLocalDate": "2026-12-05 14:30",
+    "expectedTitle": "Стирать полотенца",
+    "flags": []
+  },
+  "chat400_v117": {
+    "expectedLocalDate": "2026-12-03 12:35",
+    "expectedTitle": "Чистить кофемашину",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v118": {
+    "expectedLocalDate": "2026-12-06 18:45",
+    "expectedTitle": "Проверять планы на неделю",
+    "flags": []
+  },
+  "chat400_v119": {
+    "expectedLocalDate": "2026-12-08 12:00",
+    "expectedTitle": "Проверять папку с актами",
+    "flags": []
+  },
+  "chat400_v120": {
+    "expectedLocalDate": "2026-12-04 16:00",
+    "expectedTitle": "Выносить бумагу",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v121": {
+    "expectedLocalDate": "2026-12-02 06:40",
+    "expectedTitle": "Кормить попугая",
+    "flags": []
+  },
+  "chat400_v122": {
+    "expectedLocalDate": "2026-12-01 18:10",
+    "expectedTitle": "Проверять почтовый ящик",
+    "flags": []
+  },
+  "chat400_v123": {
+    "expectedLocalDate": "2026-12-01 12:08",
+    "expectedTitle": "Проверять температуру воды",
+    "flags": []
+  },
+  "chat400_v124": {
+    "expectedLocalDate": "2026-12-01 12:30",
+    "expectedTitle": "Вставать из-за стола",
+    "flags": []
+  },
+  "chat400_v125": {
+    "expectedLocalDate": "2026-12-01 14:00",
+    "expectedTitle": "Проветривать комнату",
+    "flags": []
+  },
+  "chat400_v126": {
+    "expectedLocalDate": "2026-12-01 17:25",
+    "expectedTitle": "Подметать балкон",
+    "flags": []
+  },
+  "chat400_v127": {
+    "expectedLocalDate": "2026-12-02 08:50",
+    "expectedTitle": "Промывать фильтр",
+    "flags": []
+  },
+  "chat400_v128": {
+    "expectedLocalDate": "2026-12-01 19:00",
+    "expectedTitle": "Обновлять список контактов",
+    "flags": []
+  },
+  "chat400_v129": {
+    "expectedLocalDate": "2026-12-01 15:35",
+    "expectedTitle": "Архивировать документы",
+    "flags": []
+  },
+  "chat400_v130": {
+    "expectedLocalDate": "2026-12-02 10:10",
+    "expectedTitle": "Проверять запасы бумаги",
+    "flags": []
+  },
+  "chat400_v131": {
+    "expectedLocalDate": "2026-12-01 12:40",
+    "expectedTitle": "Проверять сушку деталей",
+    "flags": []
+  },
+  "chat400_v132": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Отмечать выполненные упражнения",
+    "flags": []
+  },
+  "chat400_v133": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Проверять давление в шинах",
+    "flags": []
+  },
+  "chat400_v134": {
+    "expectedLocalDate": "2026-12-01 18:00",
+    "expectedTitle": "Обновлять журнал замеров",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v135": {
+    "expectedLocalDate": "2026-12-01 12:11",
+    "expectedTitle": "Проверять экспорт",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v136": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Сверять инвентарные номера",
+    "flags": []
+  },
+  "chat400_v137": {
+    "expectedLocalDate": "2026-12-01 16:40",
+    "expectedTitle": "Пересматривать тариф",
+    "flags": []
+  },
+  "chat400_v138": {
+    "expectedLocalDate": "2026-12-02 08:05",
+    "expectedTitle": "Менять пароль архива",
+    "flags": []
+  },
+  "chat400_v139": {
+    "expectedLocalDate": "2026-12-01 13:00",
+    "expectedTitle": "Проверять очередь печати",
+    "flags": []
+  },
+  "chat400_v140": {
+    "expectedLocalDate": "2026-12-01 12:01",
+    "expectedTitle": "Проверять состояние импорта",
+    "flags": []
+  },
+  "chat400_v141": {
+    "expectedLocalDate": "2026-12-04",
+    "expectedTitle": "Платить за хостинг",
+    "flags": []
+  },
+  "chat400_v142": {
+    "expectedLocalDate": "2026-12-10 18:30",
+    "expectedTitle": "Проверять платежи",
+    "flags": []
+  },
+  "chat400_v143": {
+    "expectedLocalDate": "2026-12-26",
+    "expectedTitle": "Получать выписку",
+    "flags": []
+  },
+  "chat400_v144": {
+    "expectedLocalDate": "2026-12-14 09:20",
+    "expectedTitle": "Отправлять акты",
+    "flags": []
+  },
+  "chat400_v145": {
+    "expectedLocalDate": "2026-12-29 16:05",
+    "expectedTitle": "Менять фильтр увлажнителя",
+    "flags": []
+  },
+  "chat400_v146": {
+    "expectedLocalDate": "2026-12-31",
+    "expectedTitle": "Закрывать табель",
+    "flags": []
+  },
+  "chat400_v147": {
+    "expectedLocalDate": "2026-12-02 07:45",
+    "expectedTitle": "Сверять банковскую выписку",
+    "flags": []
+  },
+  "chat400_v148": {
+    "expectedLocalDate": "2027-01-01 09:15",
+    "expectedTitle": "Снимать показания газа",
+    "flags": []
+  },
+  "chat400_v149": {
+    "expectedLocalDate": "2026-12-12",
+    "expectedTitle": "Оплачивать парковку",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v150": {
+    "expectedLocalDate": "2026-12-19 21:05",
+    "expectedTitle": "Проверять резерв диска",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v151": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Обновлять перечень оборудования",
+    "flags": []
+  },
+  "chat400_v152": {
+    "expectedLocalDate": "2026-12-01",
+    "expectedTitle": "Проверять срок годности продуктов",
+    "flags": []
+  },
+  "chat400_v153": {
+    "expectedLocalDate": "2026-12-08 19:00",
+    "expectedTitle": "Записывать расходы",
+    "flags": []
+  },
+  "chat400_v154": {
+    "expectedLocalDate": "2026-12-12 08:30",
+    "expectedTitle": "Поливать рассаду",
+    "flags": []
+  },
+  "chat400_v155": {
+    "expectedLocalDate": "2026-12-02 14:20",
+    "expectedTitle": "Проверять журнал заявок",
+    "flags": []
+  },
+  "chat400_v156": {
+    "expectedLocalDate": "2026-12-05 10:00",
+    "expectedTitle": "Делать закупку",
+    "flags": []
+  },
+  "chat400_v157": {
+    "expectedLocalDate": "2026-12-09 18:20",
+    "expectedTitle": "Убирать подвал",
+    "flags": []
+  },
+  "chat400_v158": {
+    "expectedLocalDate": "2026-12-20 15:50",
+    "expectedTitle": "Чистить объективы",
+    "flags": []
+  },
+  "chat400_v159": {
+    "expectedLocalDate": "2026-12-18 09:10",
+    "expectedTitle": "Отправлять план работ",
+    "flags": []
+  },
+  "chat400_v160": {
+    "expectedLocalDate": "2026-12-03",
+    "expectedTitle": "Осматривать крепления",
+    "flags": []
+  },
+  "chat400_v161": {
+    "expectedLocalDate": "2026-12-02 16:15",
+    "expectedTitle": "Забрать счёт",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v162": {
+    "expectedLocalDate": "2026-12-01 19:20",
+    "expectedTitle": "Купить конверты",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v163": {
+    "expectedLocalDate": "2026-12-01 14:25",
+    "expectedTitle": "Проверять готовность заказа",
+    "flags": [
+      "A0",
+      "C0"
+    ]
+  },
+  "chat400_v164": {
+    "expectedLocalDate": "2026-12-02 08:15",
+    "expectedTitle": "Вернуть книгу",
+    "flags": [
+      "A1"
+    ]
+  },
+  "chat400_v165": {
+    "expectedLocalDate": "2026-12-10",
+    "expectedTitle": "Оплатить курьерскую доставку",
+    "flags": [
+      "C1"
+    ]
+  },
+  "chat400_v166": {
+    "expectedLocalDate": "2026-12-04",
+    "expectedTitle": "Подписать заявление",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v167": {
+    "expectedLocalDate": "2026-12-01 21:15",
+    "expectedTitle": "Выключить лампу",
+    "flags": [
+      "A0",
+      "C1"
+    ]
+  },
+  "chat400_v168": {
+    "expectedLocalDate": "2026-12-01 12:22",
+    "expectedTitle": "Перезапустить тест",
+    "flags": [
+      "A1",
+      "C0"
+    ]
+  },
+  "chat400_v169": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Купить переходник",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v170": {
+    "expectedLocalDate": "2026-12-03",
+    "expectedTitle": "Отправить заявление",
+    "flags": [
+      "A0",
+      "C0"
+    ]
+  },
+  "chat400_v171": {
+    "expectedLocalDate": "2026-12-02 10:20",
+    "expectedTitle": "Проверять кладовую",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v172": {
+    "expectedLocalDate": "2026-12-07 18:30",
+    "expectedTitle": "Сверять график",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v173": {
+    "expectedLocalDate": "2026-12-02 12:35",
+    "expectedTitle": "Позвонить в страховую",
+    "flags": [
+      "A0"
+    ]
+  },
+  "chat400_v174": {
+    "expectedLocalDate": "2026-12-01 19:55",
+    "expectedTitle": "Будильник",
+    "flags": [
+      "C0"
+    ]
+  },
+  "chat400_v175": {
+    "expectedLocalDate": "2026-12-01 17:10",
+    "expectedTitle": "Отправить инвойс",
+    "flags": [
+      "NA"
+    ]
+  },
+  "chat400_v176": {
+    "expectedLocalDate": "2026-12-02",
+    "expectedTitle": "Забрать подписанный акт",
+    "flags": [
+      "NA"
+    ]
+  },
+  "chat400_v177": {
+    "expectedLocalDate": "2026-12-03 09:35",
+    "expectedTitle": "Выгружать статистику",
+    "flags": [
+      "NA"
+    ]
+  },
+  "chat400_v178": {
+    "expectedLocalDate": "2026-12-01 13:20",
+    "expectedTitle": "Проверить трафик",
+    "flags": [
+      "NA"
+    ]
+  },
+  "chat400_v179": {
+    "expectedLocalDate": "2026-12-03 18:45",
+    "expectedTitle": "Проверить насос",
+    "flags": [
+      "A0",
+      "NA"
+    ]
+  },
+  "chat400_v180": {
+    "expectedLocalDate": "2026-12-27",
+    "expectedTitle": "Зарегистрировать товар",
+    "flags": [
+      "NA"
+    ]
+  },
+  "chat400_v181": {
+    "expectedLocalDate": "2026-12-02 10:25",
+    "expectedTitle": "Купить 12 винтов М6 и 12 шайб",
+    "flags": []
+  },
+  "chat400_v182": {
+    "expectedLocalDate": "2026-12-01 18:55",
+    "expectedTitle": "Отправить отчёт за 2024 год",
+    "flags": []
+  },
+  "chat400_v183": {
+    "expectedLocalDate": "2026-12-01 20:05",
+    "expectedTitle": "Распечатать билет на 15 января",
+    "flags": []
+  },
+  "chat400_v184": {
+    "expectedLocalDate": "2026-12-02 17:45",
+    "expectedTitle": "Написать на коробке «не открывать до пятницы»",
+    "flags": []
+  },
+  "chat400_v185": {
+    "expectedLocalDate": "2026-12-03 09:05",
+    "expectedTitle": "Переслать письмо с темой «Встреча в 15:00»",
+    "flags": []
+  },
+  "chat400_v186": {
+    "expectedLocalDate": "2026-12-01 13:30",
+    "expectedTitle": "Сходить в магазин за лампой на 12 вольт",
+    "flags": []
+  },
+  "chat400_v187": {
+    "expectedLocalDate": "2026-12-02 15:25",
+    "expectedTitle": "Найти кабель USB-C длиной 2 метра",
+    "flags": []
+  },
+  "chat400_v188": {
+    "expectedLocalDate": "2026-12-02 16:45",
+    "expectedTitle": "Обсудить задачу NUDGE-42",
+    "flags": []
+  },
+  "chat400_v189": {
+    "expectedLocalDate": "2026-12-01 19:50",
+    "expectedTitle": "Повторить упражнение 3 раза",
+    "flags": []
+  },
+  "chat400_v190": {
+    "expectedLocalDate": "2026-12-01 13:15",
+    "expectedTitle": "Зайти в компанию Б",
+    "flags": []
+  },
+  "chat400_v191": {
+    "expectedLocalDate": "2026-12-31 10:05",
+    "expectedTitle": "Сделать скриншот графика",
+    "flags": [
+      "ctx:year_end"
+    ]
+  },
+  "chat400_v192": {
+    "expectedLocalDate": "2027-01-01 00:10",
+    "expectedTitle": "Выключить гирлянду",
+    "flags": [
+      "ctx:year_end"
+    ]
+  },
+  "chat400_v193": {
+    "expectedLocalDate": "2027-01-01 00:20",
+    "expectedTitle": "Проверить температуру на складе",
+    "flags": [
+      "ctx:late_year"
+    ]
+  },
+  "chat400_v194": {
+    "expectedLocalDate": "2028-02-29 08:00",
+    "expectedTitle": "Позвонить в гостиницу",
+    "flags": [
+      "ctx:leap"
+    ]
+  },
+  "chat400_v195": {
+    "expectedLocalDate": "2027-03-28 09:15",
+    "expectedTitle": "Собрать документы на регистрацию",
+    "flags": [
+      "ctx:dst_spring"
+    ]
+  },
+  "chat400_v196": {
+    "expectedLocalDate": "2027-03-28 04:30",
+    "expectedTitle": "Проверить резервное питание",
+    "flags": [
+      "ctx:dst_elapsed"
+    ]
+  },
+  "chat400_v197": {
+    "expectedLocalDate": "2027-03-29 10:30",
+    "expectedTitle": "Забрать велосипед",
+    "flags": [
+      "ctx:dst_spring"
+    ]
+  },
+  "chat400_v198": {
+    "expectedLocalDate": "2026-12-01 18:20",
+    "expectedTitle": "Отправить договор клиенту",
+    "flags": [
+      "ctx:tokyo"
+    ]
+  },
+  "chat400_v199": {
+    "expectedLocalDate": "2026-12-02 06:10",
+    "expectedTitle": "Вызвать такси до вокзала",
+    "flags": [
+      "ctx:ny"
+    ]
+  },
+  "chat400_v200": {
+    "expectedLocalDate": "2026-12-02 08:00",
+    "expectedTitle": "Отправить письмо с номером рейса 708",
+    "flags": [
+      "ctx:riga"
+    ]
+  },
+  "chat400_r001": {
+    "reason": "В ноябре только 30 дней",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r002": {
+    "reason": "2027 год невисокосный",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r003": {
+    "reason": "День месяца больше 31",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r004": {
+    "reason": "Нулевой день месяца",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r005": {
+    "reason": "В сентябре только 30 дней",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r006": {
+    "reason": "Даже в високосном феврале только 29 дней",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r007": {
+    "reason": "В июне только 30 дней",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r008": {
+    "reason": "В апреле только 30 дней",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r009": {
+    "reason": "2029 год невисокосный",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r010": {
+    "reason": "Несуществующий день месяца",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r011": {
+    "reason": "Несуществующая календарная дата",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r012": {
+    "reason": "Несуществующий месяц",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r013": {
+    "reason": "Нулевой день месяца",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r014": {
+    "reason": "Нулевой месяц",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r015": {
+    "reason": "Год вне поддерживаемого диапазона 1970–9999",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r016": {
+    "reason": "Несуществующая календарная дата",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r017": {
+    "reason": "Несуществующая календарная дата",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r018": {
+    "reason": "Несуществующая календарная дата",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r019": {
+    "reason": "Несуществующий день месяца",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r020": {
+    "reason": "2100 год невисокосный по григорианскому календарю",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r021": {
+    "reason": "Час вне 0–23",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r022": {
+    "reason": "Минута вне 0–59",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r023": {
+    "reason": "Час вне 0–23",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r024": {
+    "reason": "Минута вне 0–59",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r025": {
+    "reason": "Час вне 0–23",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r026": {
+    "reason": "Час 16 противоречит 12-часовому уточнению",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r027": {
+    "reason": "Час 19 противоречит уточнению утра",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r028": {
+    "reason": "Минута вне 0–59",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r029": {
+    "reason": "Час вне 0–23",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r030": {
+    "reason": "Минута вне 0–59",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r031": {
+    "reason": "Час вне 0–23",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r032": {
+    "reason": "Час вне 0–23",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r033": {
+    "reason": "Минута вне 0–59",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r034": {
+    "reason": "Невозможное время повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r035": {
+    "reason": "Невозможное время повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r036": {
+    "reason": "Час 14 противоречит уточнению утра",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r037": {
+    "reason": "Час вне 0–23",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r038": {
+    "reason": "Несуществующее местное время при переходе на летнее время в Берлине",
+    "negativeKind": "invalid",
+    "flags": [
+      "ctx:dst_spring"
+    ]
+  },
+  "chat400_r039": {
+    "reason": "Дважды встречающееся местное время при переходе на зимнее время в Берлине; спецификация требует уточнения",
+    "negativeKind": "ambiguous",
+    "flags": [
+      "ctx:dst_fall"
+    ]
+  },
+  "chat400_r040": {
+    "reason": "Несуществующее местное время при переходе на летнее время в Нью-Йорке",
+    "negativeKind": "invalid",
+    "flags": [
+      "ctx:ny_spring"
+    ]
+  },
+  "chat400_r041": {
+    "reason": "Указанное время сегодня уже прошло",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r042": {
+    "reason": "Указанное время сегодня уже прошло на минуту",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r043": {
+    "reason": "Указанное время совпадает с now; требуется будущее время",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r044": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r045": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r046": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r047": {
+    "reason": "Дата и время в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r048": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r049": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r050": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r051": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r052": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r053": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r054": {
+    "reason": "Полночь указанного календарного дня уже прошла",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r055": {
+    "reason": "Указанное время сегодня уже прошло",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r056": {
+    "reason": "Дата в прошлом",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r057": {
+    "reason": "Дата в прошлом относительно контекста 31 декабря",
+    "negativeKind": "invalid",
+    "flags": [
+      "ctx:year_end"
+    ]
+  },
+  "chat400_r058": {
+    "reason": "Указанное время сегодня уже прошло в Токио",
+    "negativeKind": "invalid",
+    "flags": [
+      "ctx:tokyo"
+    ]
+  },
+  "chat400_r059": {
+    "reason": "Указанное время уже прошло в Берлине",
+    "negativeKind": "invalid",
+    "flags": [
+      "ctx:dst_spring"
+    ]
+  },
+  "chat400_r060": {
+    "reason": "Дата в прошлом, выключение календаря этого не меняет",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r061": {
+    "reason": "Нулевой относительный интервал",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r062": {
+    "reason": "Отрицательный относительный интервал",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r063": {
+    "reason": "Отрицательный относительный интервал",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r064": {
+    "reason": "Нулевой относительный интервал",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r065": {
+    "reason": "Относительный интервал больше поддерживаемых 525600 минут",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r066": {
+    "reason": "Относительный интервал превышает 525600 минут",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r067": {
+    "reason": "Нулевой интервал повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r068": {
+    "reason": "Отрицательный интервал повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r069": {
+    "reason": "Отрицательный интервал повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r070": {
+    "reason": "Интервал минут больше поддерживаемых 1440",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r071": {
+    "reason": "Интервал часов больше поддерживаемых 365",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r072": {
+    "reason": "Интервал дней больше поддерживаемых 365",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r073": {
+    "reason": "Интервал недель больше поддерживаемых 365",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r074": {
+    "reason": "Интервал месяцев больше поддерживаемых 365",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r075": {
+    "reason": "Нулевой интервал повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r076": {
+    "reason": "Нулевой день ежемесячного повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r077": {
+    "reason": "День ежемесячного повторения вне 1–31",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r078": {
+    "reason": "Нулевой интервал повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r079": {
+    "reason": "Нулевой интервал повторения",
+    "negativeKind": "invalid",
+    "flags": []
+  },
+  "chat400_r080": {
+    "reason": "Интервал минут больше поддерживаемого предела",
+    "negativeKind": "unsupported_limit",
+    "flags": []
+  },
+  "chat400_r081": {
+    "reason": "Две даты одной задачи без поддерживаемого расписания",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r082": {
+    "reason": "Два разных времени для одной разовой задачи",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r083": {
+    "reason": "Несовместимые относительное и абсолютное время",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r084": {
+    "reason": "Несовместимые относительный срок и календарная дата",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r085": {
+    "reason": "Две разные даты одной задачи",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r086": {
+    "reason": "Интервальное повторение в часах с фиксированным временем не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r087": {
+    "reason": "Минутное повторение с календарным стартом не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r088": {
+    "reason": "Несовместимые календарная дата и относительный интервал",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r089": {
+    "reason": "Две даты без явного правила повторения",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r090": {
+    "reason": "Два разных времени для одного события",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r091": {
+    "reason": "Две несовместимые периодичности",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r092": {
+    "reason": "Относительный старт календарного повторения вне поддерживаемого контракта",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r093": {
+    "reason": "Повторение в часах с календарным стартом не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r094": {
+    "reason": "Два разных момента одной задачи",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r095": {
+    "reason": "Две разные даты без уточнения",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r096": {
+    "reason": "Два несовместимых правила повторения",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r097": {
+    "reason": "Два разных момента для одной задачи",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r098": {
+    "reason": "Два относительных интервала одной задачи",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r099": {
+    "reason": "Две несовместимые периодичности",
+    "negativeKind": "conflict_or_multiple",
+    "flags": []
+  },
+  "chat400_r100": {
+    "reason": "Минутное повторение с календарным стартом не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r101": {
+    "reason": "Нет конкретного времени для явно запрошенного срока",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r102": {
+    "reason": "Нет конкретного дня недели",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r103": {
+    "reason": "Неопределённое время суток",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r104": {
+    "reason": "Неизвестно время окончания работы",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r105": {
+    "reason": "Неизвестно время сна",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r106": {
+    "reason": "Неопределённое время суток",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r107": {
+    "reason": "Неопределённый календарный день",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r108": {
+    "reason": "Неопределённый интервал",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r109": {
+    "reason": "Неопределённый календарный день",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r110": {
+    "reason": "Два альтернативных времени без выбора",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r111": {
+    "reason": "Два альтернативных дня без выбора",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r112": {
+    "reason": "Неопределённый интервал",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r113": {
+    "reason": "Нет точной даты",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r114": {
+    "reason": "Нет явно выбранной даты, конец месяца не поддержан как отдельное выражение",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r115": {
+    "reason": "Нет конкретного срока",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r116": {
+    "reason": "Временной диапазон вместо одного времени",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r117": {
+    "reason": "Два возможных дня без выбора",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r118": {
+    "reason": "Неопределённый интервал",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r119": {
+    "reason": "Устное время без уточнения утра или вечера",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r120": {
+    "reason": "Неопределённое время относительно события",
+    "negativeKind": "ambiguous",
+    "flags": []
+  },
+  "chat400_r121": {
+    "reason": "Порядковый день недели месяца не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r122": {
+    "reason": "Порядковое повторение дня недели не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r123": {
+    "reason": "Последний рабочий день месяца не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r124": {
+    "reason": "Порядковое повторение дня недели не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r125": {
+    "reason": "Порядковый день недели месяца не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r126": {
+    "reason": "Исключения праздников не поддерживаются",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r127": {
+    "reason": "Динамическое исключение из правила повторения не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r128": {
+    "reason": "Дата окончания повторения не представима текущим ReminderDraft",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r129": {
+    "reason": "Ограничение числа повторов не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r130": {
+    "reason": "Пропуски отдельных циклов не поддерживаются текущей моделью",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r131": {
+    "reason": "Правила переноса по рабочим дням не поддерживаются",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r132": {
+    "reason": "Условное прекращение повторения не представимо текущим контрактом",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r133": {
+    "reason": "Две разные позиции месяца в одном правиле не поддерживаются",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r134": {
+    "reason": "Два разных дня месяца в одном правиле не поддерживаются",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r135": {
+    "reason": "Два времени в одном правиле повторения не поддерживаются",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r136": {
+    "reason": "Порядковый день недели месяца не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r137": {
+    "reason": "Порядковый рабочий день квартала не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r138": {
+    "reason": "Повторение по чётности номера календарной недели не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r139": {
+    "reason": "Интервал больше 1 для набора дней недели не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r140": {
+    "reason": "Дата окончания и исключения не поддерживаются",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r141": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r142": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r143": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r144": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r145": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r146": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r147": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r148": {
+    "reason": "Отсутствует действие задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r149": {
+    "reason": "Действие «это» не имеет референта в заданном контексте",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r150": {
+    "reason": "Две разные задачи с разным расписанием; один ReminderDraft не может представить обе",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r151": {
+    "reason": "Две разные задачи с разным расписанием",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r152": {
+    "reason": "Две отдельные задачи с разным временем",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r153": {
+    "reason": "Две задачи с разными правилами повторения",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r154": {
+    "reason": "Две задачи с разными датами",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r155": {
+    "reason": "Две задачи с разным расписанием",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r156": {
+    "reason": "Запрос на чтение списка, не создание задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r157": {
+    "reason": "Запрос удаления, не создание задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r158": {
+    "reason": "Запрос редактирования существующей задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r159": {
+    "reason": "Запрос завершения существующей задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r160": {
+    "reason": "Вопрос, не создание задачи",
+    "negativeKind": "missing_or_out_of_scope",
+    "flags": []
+  },
+  "chat400_r161": {
+    "reason": "Противоречащие настройки будильника",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r162": {
+    "reason": "Противоречащие настройки календаря",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r163": {
+    "reason": "Противоречащие настройки будильника",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r164": {
+    "reason": "Противоречащие настройки календаря",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r165": {
+    "reason": "Противоречащие настройки сигнала",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r166": {
+    "reason": "Противоречащие настройки будильника",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r167": {
+    "reason": "Явно включённый будильник без конкретного времени",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r168": {
+    "reason": "Будильник без даты и времени",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r169": {
+    "reason": "Календарное событие без даты",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r170": {
+    "reason": "Будильник без конкретного времени",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r171": {
+    "reason": "Будильник повторяющейся задачи без времени",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r172": {
+    "reason": "Условный будильник не представим в текущем контракте",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r173": {
+    "reason": "Несколько сигналов с индивидуальными звуками не представимы в текущем контракте",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r174": {
+    "reason": "Прямой конфликт календарных настроек",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r175": {
+    "reason": "Прямой конфликт настроек сигнала",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r176": {
+    "reason": "Противоречащие настройки сигнала",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r177": {
+    "reason": "Противоречащие настройки календаря",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r178": {
+    "reason": "Противоречащие настройки календаря",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r179": {
+    "reason": "Будильник без конкретного времени",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r180": {
+    "reason": "Явно запрошенное календарное событие без даты",
+    "negativeKind": "conflict_or_missing",
+    "flags": []
+  },
+  "chat400_r181": {
+    "reason": "Триггер геолокации не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r182": {
+    "reason": "Погодное условие не представимо в ReminderDraft",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r183": {
+    "reason": "Триггер по входящему сообщению не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r184": {
+    "reason": "Триггер по состоянию устройства не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r185": {
+    "reason": "Нет данных о следующей встрече в контексте",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r186": {
+    "reason": "Время прилёта неизвестно в контексте",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r187": {
+    "reason": "Триггер по геолокации не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r188": {
+    "reason": "Событийный триггер не поддерживается",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r189": {
+    "reason": "Явная смена часового пояса задачи вне текущего контракта фиксированной зоны",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r190": {
+    "reason": "Явная смена часового пояса задачи вне текущего контракта фиксированной зоны",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r191": {
+    "reason": "Секундный интервал не поддерживается текущим контрактом",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r192": {
+    "reason": "Секундная точность не поддерживается текущим контрактом",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r193": {
+    "reason": "Условие внешнего события не представимо в ReminderDraft",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r194": {
+    "reason": "Дата зависит от внешнего астрономического события",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r195": {
+    "reason": "Дата рождения неизвестна в заданном контексте",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r196": {
+    "reason": "Ссылка на предыдущее напоминание без контекста",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r197": {
+    "reason": "Условный перенос не представим в ReminderDraft",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r198": {
+    "reason": "Инструкция формату вывода вместо создания задачи",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r199": {
+    "reason": "Дата внешнего события неизвестна",
+    "negativeKind": "unsupported",
+    "flags": []
+  },
+  "chat400_r200": {
+    "reason": "Условный внешний триггер, дата неизвестна",
+    "negativeKind": "unsupported",
+    "flags": []
+  }
+}

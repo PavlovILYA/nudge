@@ -1,0 +1,14 @@
+{
+  "name": "chat-heldout-400",
+  "source_reference": "58047f0df5ba7b1b77b02b51deadcf4364fd424b",
+  "cases": 400,
+  "valid": 200,
+  "rejection": 200,
+  "sha256": {
+    "dataset.json": "7fdc711f72e46fe046538b33924818a4e1f6b6a5d920ee533759f7603c66bd39",
+    "native-catalog.json": "a0e6b6662b7da4d08681129f5ca9c8a2694dacbceca9280f9a2ac62367ba9ae8",
+    "oracle-notes.json": "a03cd818009ce0a6be08b9d7164b9eccf9ce017e6643e19125fe04e4fa897440",
+    "valid.tsv": "8f74d909627143b5487b61bb7bac9f633222c4292984c33e5c9d4903ae2f1609",
+    "invalid.tsv": "7c3759eeea876516533c41ca48f4eff956a996cde74252234d504d145e99f936"
+  }
+}

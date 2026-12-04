@@ -1,0 +1,36 @@
+{
+  "sourceFreezeCommit": "b89da18f8f0226bc1f9e21f9f813936600a0f1e8",
+  "sourceFilesMatchFreeze": true,
+  "datasetCases": 400,
+  "valid": 200,
+  "rejection": 200,
+  "originalSealHashesVerified": true,
+  "catalogIDs": 400,
+  "negativeKindIDs": 200,
+  "newCorpusInterpretedBeforeLaunch": false,
+  "originalFilesBytePreserved": true,
+  "generatorExecuted": false,
+  "interpreterOptimizationAfterUnpacking": false,
+  "previousHeldout20Unchanged": true,
+  "developmentFastPath": {
+    "cases": 69,
+    "PASS": 51,
+    "SAFE_REJECTION": 16,
+    "NEEDS_LLM": 2,
+    "errors": 0,
+    "modelCalls": 0
+  },
+  "protocol": {
+    "deterministicChecks": 400,
+    "nativeSlots": 1200,
+    "contracts": [
+      "spans-v5",
+      "typed-v6",
+      "flat-opt-v3"
+    ],
+    "parallelModels": false,
+    "dummyGeneration": false,
+    "automaticRetry": false,
+    "hybridReplay": "same-case saved Spans only for needsLLM;not inference"
+  }
+}

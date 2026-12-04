@@ -30,7 +30,17 @@ def grouped(rows,key):
         rs=[r for r in rows if key(r)==name]
         out[name]={'cases':len(rs),'classifications':dict(Counter(r['classification'] for r in rs)),
                    'falseRejectionValid':sum(r['classification']=='FALSE_REJECTION' and r['expected']['outcome']=='draft' for r in rs),
-                   'wrongRejectionReason':sum(r['classification']=='FALSE_REJECTION' and r['expected']['outcome']=='rejection' for r in rs)}
+                   'wrongRejectionReason':sum(r['classification']=='FALSE_REJECTION' and r['expected']['outcome']=='rejection' for r in rs),
+                   'meanDecisionOrInferenceMS':mean([r.get('decisionMS',(r.get('diagnostic') or {}).get('metrics',{}).get('totalMS')) for r in rs if r.get('decisionMS',(r.get('diagnostic') or {}).get('metrics',{}).get('totalMS')) is not None])}
+    return out
+
+def memory_summary(rows):
+    out={}
+    for key in ['rssBytes','footprintBytes']:
+        peaks=[max([sample[key] for sample in r.get('memory',(r.get('diagnostic') or {}).get('metrics',{}).get('memory',[])) if sample.get(key) is not None],default=None) for r in rows]
+        present=[value/1048576 for value in peaks if value is not None]
+        out[key+'MeanSampledPeakMiB']=mean(present)
+        out[key+'MaxSampledMiB']=max(present) if present else None
     return out
 
 def analyze(root,dataset):
@@ -63,7 +73,8 @@ def analyze(root,dataset):
                  'Hybrid replay uses SAME-CASE saved Spans answers, not additional inference; cold/warm/order would differ in a real routed run.'],
         'negativeKindMetadataCases':len(negative)}
     for c,rs in [('deterministic-spans-v1',fast)]+list(native.items()):
-        if c!='deterministic-spans-v1':summary['native'][c]=summarize(rs)
+        if c!='deterministic-spans-v1':summary['native'][c]={**summarize(rs),**memory_summary(rs)}
+        else:summary['fastPath'].update(memory_summary(rs))
         summary['byCategory'][c]=grouped(rs,lambda r:r['category'])
         summary['byNegativeKind'][c]=grouped([r for r in rs if r['expected']['outcome']=='rejection'],lambda r:negative.get(r['testID'],'UNSPECIFIED'))
     spans={r['testID']:r for r in native['spans-v5']};replay=[]
@@ -75,7 +86,9 @@ def analyze(root,dataset):
                        'analyticalLatencyMS':row['decisionMS']+(chosen['wallMS'] if used else 0)})
     summary['hybridReplay']={'kind':'ANALYTICAL_REPLAY_NOT_NEW_INFERENCE','classifications':dict(Counter(r['classification'] for r in replay)),
         'hypotheticalLLMRequests':len(needed),'additionalActualLLMCalls':0,
-        'analyticalMeanMS':mean([r['analyticalLatencyMS'] for r in replay]),'latencyIsMeasuredHybridBenchmark':False}
+        'analyticalMeanMS':mean([r['analyticalLatencyMS'] for r in replay]),
+        'analyticalMedianMS':statistics.median(r['analyticalLatencyMS'] for r in replay),
+        'analyticalP95MS':p95([r['analyticalLatencyMS'] for r in replay]),'latencyIsMeasuredHybridBenchmark':False}
     summary['actualNativeCalls']=sum(r.get('nativeCallStarted',False) for rs in native.values() for r in rs)
     summary['actualCompletedGenerations']=sum(r.get('nativeInferenceCompleted',False) for rs in native.values() for r in rs)
     output.mkdir()
