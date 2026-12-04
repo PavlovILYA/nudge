@@ -1,0 +1,38 @@
+{
+  "runID": "full67-20261203T215941Z-411024",
+  "stage": "full-regression",
+  "label": "com.nudge.llmlab.full67-20261203T215941Z-411024",
+  "output": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024",
+  "sourceCommit": "b6cf3e262f81a35d5c23677e1ba6c20211e64553",
+  "command": [
+    "/usr/bin/caffeinate",
+    "-i",
+    "/usr/local/bin/python3",
+    "-u",
+    "/Users/pavlov/Projects/nudge/experiments/llm-lab/run-v3.py",
+    "--stage",
+    "full-regression",
+    "--output",
+    "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024"
+  ],
+  "processOwner": "macOS launchd; RunAtLoad=true,KeepAlive=false,LaunchOnlyOnce=true",
+  "plist": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/runner.plist",
+  "log": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/protocol.log",
+  "stderr": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/stderr.log",
+  "expectedGenerations": 207,
+  "mainGenerations": 201,
+  "extraGenerations": 6,
+  "heldoutGenerations": 0,
+  "contracts": [
+    "flat-opt-v3",
+    "typed-v6",
+    "spans-v5"
+  ],
+  "expectedNativeMinutes": [
+    40,
+    90
+  ],
+  "preflight": "Existing pinned GBNF parser/build without GGUF; gate must pass before Native",
+  "pid": 58957,
+  "startupVerified": true
+}

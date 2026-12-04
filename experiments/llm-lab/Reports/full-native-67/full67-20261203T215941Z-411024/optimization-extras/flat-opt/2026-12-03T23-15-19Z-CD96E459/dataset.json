@@ -1,0 +1,45 @@
+{
+  "schemaVersion": 1,
+  "contract": "flat-0.6.0.6",
+  "cases": [
+    {
+      "id": "literal_company_letter",
+      "category": "action_preservation",
+      "text": "Позвонить в компанию А",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "literal_company_letter",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить в компанию А",
+          "precision": "none",
+          "alarm": false,
+          "calendar": false
+        }
+      }
+    },
+    {
+      "id": "dated_company_letter",
+      "category": "action_preservation",
+      "text": "Завтра в 15:20 позвонить в компанию А без будильника",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "dated_company_letter",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить в компанию А",
+          "precision": "time",
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-02T12:20:00Z"
+        }
+      }
+    }
+  ]
+}

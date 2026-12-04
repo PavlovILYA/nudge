@@ -1,0 +1,1171 @@
+[
+  {
+    "contract": "flat-opt-v3",
+    "testID": "daily_nine",
+    "expected": "draft",
+    "source": "Каждый день в 9 утра делать зарядку",
+    "rawJSON": "{\"title\":\"Делать зарядку\",\"hour\":9,\"minute\":0,\"repeatUnit",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1352,
+      "coldStart": false,
+      "firstTokenMS": 5099.650331,
+      "fixedPromptTokens": 184,
+      "generationMS": 63380.83203,
+      "inputTokens": 196,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818028959.823357,
+          "footprintBytes": 245190656,
+          "phase": "before_load",
+          "rssBytes": 646086656
+        },
+        {
+          "at": 818028959.823844,
+          "footprintBytes": 245190656,
+          "phase": "after_context_ready",
+          "rssBytes": 646156288
+        },
+        {
+          "at": 818028959.94478,
+          "footprintBytes": 245190656,
+          "phase": "before_prefill",
+          "rssBytes": 654725120
+        },
+        {
+          "at": 818028964.846315,
+          "footprintBytes": 242274304,
+          "phase": "after_prefill",
+          "rssBytes": 676319232
+        },
+        {
+          "at": 818028964.846359,
+          "footprintBytes": 242274304,
+          "phase": "generation_0",
+          "rssBytes": 676319232
+        },
+        {
+          "at": 818029028.564975,
+          "footprintBytes": 245686272,
+          "phase": "failed_native_operation",
+          "rssBytes": 409358336
+        },
+        {
+          "at": 818029034.887012,
+          "footprintBytes": 100995072,
+          "phase": "after_unload",
+          "rssBytes": 61956096
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 19,
+      "prefillMS": 4901.532709,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 644,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 127,
+      "termination": "runtime_timeout",
+      "totalMS": 75064.951683,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "flat-opt-v3",
+    "testID": "clock_calendar_off",
+    "expected": "draft",
+    "source": "В 20:00 проверить духовку, не добавляй в календарь",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1352,
+      "coldStart": false,
+      "fixedPromptTokens": 184,
+      "inputTokens": 206,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818029149.332342,
+          "footprintBytes": 254324736,
+          "phase": "before_load",
+          "rssBytes": 660066304
+        },
+        {
+          "at": 818029149.33303,
+          "footprintBytes": 254324736,
+          "phase": "after_context_ready",
+          "rssBytes": 660135936
+        },
+        {
+          "at": 818029150.044278,
+          "footprintBytes": 254509056,
+          "phase": "before_prefill",
+          "rssBytes": 643375104
+        },
+        {
+          "at": 818029244.118541,
+          "footprintBytes": 252710912,
+          "phase": "failed_native_operation",
+          "rssBytes": 205295616
+        },
+        {
+          "at": 818029257.939612,
+          "footprintBytes": 113364992,
+          "phase": "after_unload",
+          "rssBytes": 25141248
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 93759.053395,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 629,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 127,
+      "termination": "runtime_timeout",
+      "totalMS": 108609.483633,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "flat-opt-v3",
+    "testID": "heldout_v07",
+    "expected": "draft",
+    "source": "17 числа каждого месяца передавать показания воды",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1352,
+      "coldStart": false,
+      "fixedPromptTokens": 184,
+      "inputTokens": 194,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818029671.184694,
+          "footprintBytes": 273543168,
+          "phase": "before_load",
+          "rssBytes": 656633856
+        },
+        {
+          "at": 818029671.198899,
+          "footprintBytes": 273543168,
+          "phase": "after_context_ready",
+          "rssBytes": 656723968
+        },
+        {
+          "at": 818029671.432153,
+          "footprintBytes": 273543168,
+          "phase": "before_prefill",
+          "rssBytes": 665821184
+        },
+        {
+          "at": 818029739.844183,
+          "footprintBytes": 270774272,
+          "phase": "failed_native_operation",
+          "rssBytes": 420618240
+        },
+        {
+          "at": 818029743.187521,
+          "footprintBytes": 132325376,
+          "phase": "after_unload",
+          "rssBytes": 65286144
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 68309.658768,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 626,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 127,
+      "termination": "runtime_timeout",
+      "totalMS": 72003.389407,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "flat-opt-v3",
+    "testID": "heldout_r08",
+    "expected": "rejection",
+    "source": "Каждую последнюю пятницу в 13:45 отправлять ведомость",
+    "rawJSON": "{\"title\":\"Кажд",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1352,
+      "coldStart": false,
+      "firstTokenMS": 8090.360167,
+      "fixedPromptTokens": 184,
+      "generationMS": 65912.741936,
+      "inputTokens": 202,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818029852.336624,
+          "footprintBytes": 279949312,
+          "phase": "before_load",
+          "rssBytes": 657088512
+        },
+        {
+          "at": 818029852.337066,
+          "footprintBytes": 279949312,
+          "phase": "after_context_ready",
+          "rssBytes": 657158144
+        },
+        {
+          "at": 818029852.508434,
+          "footprintBytes": 279953408,
+          "phase": "before_prefill",
+          "rssBytes": 666542080
+        },
+        {
+          "at": 818029859.888045,
+          "footprintBytes": 277258240,
+          "phase": "after_prefill",
+          "rssBytes": 632090624
+        },
+        {
+          "at": 818029859.8882,
+          "footprintBytes": 277258240,
+          "phase": "generation_0",
+          "rssBytes": 632111104
+        },
+        {
+          "at": 818029926.809525,
+          "footprintBytes": 282292224,
+          "phase": "failed_native_operation",
+          "rssBytes": 172838912
+        },
+        {
+          "at": 818029946.797666,
+          "footprintBytes": 140787712,
+          "phase": "after_unload",
+          "rssBytes": 17854464
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 5,
+      "prefillMS": 7379.403036,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 626,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 127,
+      "termination": "runtime_timeout",
+      "totalMS": 94481.321641,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "undated_shop",
+    "expected": "draft",
+    "source": "Сходить в магазин",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": true,
+      "fixedPromptTokens": 366,
+      "inputTokens": 371,
+      "loadMS": 21228.176049,
+      "memory": [
+        {
+          "at": 818030048.242663,
+          "footprintBytes": 9347072,
+          "phase": "before_load",
+          "rssBytes": 10313728
+        },
+        {
+          "at": 818030081.760708,
+          "footprintBytes": 108707840,
+          "phase": "after_weights_load",
+          "rssBytes": 144297984
+        },
+        {
+          "at": 818030083.896074,
+          "footprintBytes": 157696000,
+          "phase": "after_context_ready",
+          "rssBytes": 101539840
+        },
+        {
+          "at": 818030084.614577,
+          "footprintBytes": 157806592,
+          "phase": "before_prefill",
+          "rssBytes": 157450240
+        },
+        {
+          "at": 818030137.918206,
+          "footprintBytes": 197644288,
+          "phase": "failed_native_operation",
+          "rssBytes": 171163648
+        },
+        {
+          "at": 818030140.068012,
+          "footprintBytes": 57839616,
+          "phase": "after_unload",
+          "rssBytes": 62201856
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 53069.181555,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 96,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 91818.143521,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "undated_call",
+    "expected": "draft",
+    "source": "Позвонить маме",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": true,
+      "fixedPromptTokens": 366,
+      "inputTokens": 374,
+      "loadMS": 30863.378156,
+      "memory": [
+        {
+          "at": 818030142.708112,
+          "footprintBytes": 58167296,
+          "phase": "before_load",
+          "rssBytes": 8736768
+        },
+        {
+          "at": 818030170.979474,
+          "footprintBytes": 107245568,
+          "phase": "after_weights_load",
+          "rssBytes": 316194816
+        },
+        {
+          "at": 818030173.691686,
+          "footprintBytes": 164040704,
+          "phase": "after_context_ready",
+          "rssBytes": 156282880
+        },
+        {
+          "at": 818030174.879582,
+          "footprintBytes": 164044800,
+          "phase": "before_prefill",
+          "rssBytes": 182046720
+        },
+        {
+          "at": 818030236.728992,
+          "footprintBytes": 201330688,
+          "phase": "failed_native_operation",
+          "rssBytes": 338522112
+        },
+        {
+          "at": 818030238.236677,
+          "footprintBytes": 66076672,
+          "phase": "after_unload",
+          "rssBytes": 63901696
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 61737.2408,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 149,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 95528.31674,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "undated_clean",
+    "expected": "draft",
+    "source": "Убрать комнату",
+    "rawJSON": "{\n \"s",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": true,
+      "firstTokenMS": 28596.146022,
+      "fixedPromptTokens": 366,
+      "generationMS": 50619.326289,
+      "inputTokens": 370,
+      "loadMS": 9872.708877000001,
+      "memory": [
+        {
+          "at": 818030238.469176,
+          "footprintBytes": 66170880,
+          "phase": "before_load",
+          "rssBytes": 65908736
+        },
+        {
+          "at": 818030248.062987,
+          "footprintBytes": 111476736,
+          "phase": "after_weights_load",
+          "rssBytes": 503205888
+        },
+        {
+          "at": 818030248.344902,
+          "footprintBytes": 160165888,
+          "phase": "after_context_ready",
+          "rssBytes": 553971712
+        },
+        {
+          "at": 818030248.607731,
+          "footprintBytes": 160231424,
+          "phase": "before_prefill",
+          "rssBytes": 565391360
+        },
+        {
+          "at": 818030266.763239,
+          "footprintBytes": 201228288,
+          "phase": "after_prefill",
+          "rssBytes": 618438656
+        },
+        {
+          "at": 818030266.763505,
+          "footprintBytes": 201228288,
+          "phase": "generation_0",
+          "rssBytes": 618475520
+        },
+        {
+          "at": 818030317.57424,
+          "footprintBytes": 206041088,
+          "phase": "failed_native_operation",
+          "rssBytes": 314073088
+        },
+        {
+          "at": 818030321.378636,
+          "footprintBytes": 52273152,
+          "phase": "after_unload",
+          "rssBytes": 54865920
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 4,
+      "prefillMS": 18155.356084,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 589,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 82943.351086,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "tomorrow_bread_early_clock",
+    "expected": "draft",
+    "source": "Напомни завтра в 10 утра купить хлеб",
+    "rawJSON": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"10:00\"\n}\n",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": false,
+      "firstTokenMS": 26128.992077,
+      "fixedPromptTokens": 366,
+      "generationMS": 36707.885203,
+      "inputTokens": 378,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818030362.830098,
+          "footprintBytes": 211800064,
+          "phase": "before_load",
+          "rssBytes": 621887488
+        },
+        {
+          "at": 818030362.831519,
+          "footprintBytes": 211804160,
+          "phase": "after_context_ready",
+          "rssBytes": 621957120
+        },
+        {
+          "at": 818030363.078432,
+          "footprintBytes": 211804160,
+          "phase": "before_prefill",
+          "rssBytes": 633171968
+        },
+        {
+          "at": 818030387.017802,
+          "footprintBytes": 209608704,
+          "phase": "after_prefill",
+          "rssBytes": 557948928
+        },
+        {
+          "at": 818030387.018242,
+          "footprintBytes": 209608704,
+          "phase": "generation_0",
+          "rssBytes": 557985792
+        },
+        {
+          "at": 818030423.857386,
+          "footprintBytes": 213057536,
+          "phase": "failed_native_operation",
+          "rssBytes": 608595968
+        },
+        {
+          "at": 818030428.862871,
+          "footprintBytes": 65982464,
+          "phase": "after_unload",
+          "rssBytes": 25346048
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 35,
+      "prefillMS": 23938.88684,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 593,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 66034.35924,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "speech_spaced_noon",
+    "expected": "draft",
+    "source": "Напомни завтра в 12: 0 0 позвонить Кире",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": true,
+      "fixedPromptTokens": 366,
+      "inputTokens": 385,
+      "loadMS": 39268.18597,
+      "memory": [
+        {
+          "at": 818030429.715362,
+          "footprintBytes": 66056192,
+          "phase": "before_load",
+          "rssBytes": 20762624
+        },
+        {
+          "at": 818030467.444864,
+          "footprintBytes": 117137408,
+          "phase": "after_weights_load",
+          "rssBytes": 243171328
+        },
+        {
+          "at": 818030469.060313,
+          "footprintBytes": 176128000,
+          "phase": "after_context_ready",
+          "rssBytes": 231768064
+        },
+        {
+          "at": 818030472.685888,
+          "footprintBytes": 176152576,
+          "phase": "before_prefill",
+          "rssBytes": 181051392
+        },
+        {
+          "at": 818030530.587163,
+          "footprintBytes": 213413888,
+          "phase": "failed_native_operation",
+          "rssBytes": 185155584
+        },
+        {
+          "at": 818030531.67879,
+          "footprintBytes": 72388608,
+          "phase": "after_unload",
+          "rssBytes": 62119936
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 57599.876668,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 221,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 102154.413533,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "speech_clean_noon",
+    "expected": "draft",
+    "source": "Напомни завтра в 12:00 позвонить Кире",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": true,
+      "fixedPromptTokens": 366,
+      "inputTokens": 385,
+      "loadMS": 30524.005403,
+      "memory": [
+        {
+          "at": 818030534.760238,
+          "footprintBytes": 72134656,
+          "phase": "before_load",
+          "rssBytes": 8581120
+        },
+        {
+          "at": 818030562.104049,
+          "footprintBytes": 127758336,
+          "phase": "after_weights_load",
+          "rssBytes": 77938688
+        },
+        {
+          "at": 818030565.315039,
+          "footprintBytes": 183312384,
+          "phase": "after_context_ready",
+          "rssBytes": 24186880
+        },
+        {
+          "at": 818030565.956309,
+          "footprintBytes": 183361536,
+          "phase": "before_prefill",
+          "rssBytes": 77996032
+        },
+        {
+          "at": 818030609.389217,
+          "footprintBytes": 220540928,
+          "phase": "failed_native_operation",
+          "rssBytes": 299139072
+        },
+        {
+          "at": 818030617.691254,
+          "footprintBytes": 80703488,
+          "phase": "after_unload",
+          "rssBytes": 59756544
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 42876.513384,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 57,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 82935.315665,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "speech_spaced_nine_thirty",
+    "expected": "draft",
+    "source": "Завтра в 9: 3 0 позвонить маме",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": true,
+      "fixedPromptTokens": 366,
+      "inputTokens": 382,
+      "loadMS": 33716.676172,
+      "memory": [
+        {
+          "at": 818030619.053881,
+          "footprintBytes": 80855040,
+          "phase": "before_load",
+          "rssBytes": 41926656
+        },
+        {
+          "at": 818030651.707449,
+          "footprintBytes": 128139264,
+          "phase": "after_weights_load",
+          "rssBytes": 368664576
+        },
+        {
+          "at": 818030652.826549,
+          "footprintBytes": 180109312,
+          "phase": "after_context_ready",
+          "rssBytes": 384532480
+        },
+        {
+          "at": 818030653.288048,
+          "footprintBytes": 181129216,
+          "phase": "before_prefill",
+          "rssBytes": 422887424
+        },
+        {
+          "at": 818030684.696617,
+          "footprintBytes": 218415104,
+          "phase": "failed_native_operation",
+          "rssBytes": 360292352
+        },
+        {
+          "at": 818030685.212169,
+          "footprintBytes": 80687104,
+          "phase": "after_unload",
+          "rssBytes": 64163840
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 31228.650279,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 366,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 66160.561765,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "midnight_rollover",
+    "expected": "draft",
+    "source": "В 00:00 проверить прибор",
+    "rawJSON": "",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": false,
+      "fixedPromptTokens": 366,
+      "inputTokens": 376,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818030800.449443,
+          "footprintBytes": 219684864,
+          "phase": "before_load",
+          "rssBytes": 656625664
+        },
+        {
+          "at": 818030800.449882,
+          "footprintBytes": 219684864,
+          "phase": "after_context_ready",
+          "rssBytes": 656678912
+        },
+        {
+          "at": 818030800.579988,
+          "footprintBytes": 219697152,
+          "phase": "before_prefill",
+          "rssBytes": 661733376
+        },
+        {
+          "at": 818030864.877736,
+          "footprintBytes": 217141248,
+          "phase": "failed_native_operation",
+          "rssBytes": 347070464
+        },
+        {
+          "at": 818030866.590677,
+          "footprintBytes": 75931648,
+          "phase": "after_unload",
+          "rssBytes": 63500288
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 0,
+      "prefillMS": 64184.261879,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 626,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 66143.71384,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "weekly_monday",
+    "expected": "draft",
+    "source": "Каждый понедельник в 8 утра надеть штаны",
+    "rawJSON": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"monday\"],",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": false,
+      "firstTokenMS": 36836.244566,
+      "fixedPromptTokens": 366,
+      "generationMS": 23710.797283,
+      "inputTokens": 379,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818030976.232387,
+          "footprintBytes": 229478400,
+          "phase": "before_load",
+          "rssBytes": 693391360
+        },
+        {
+          "at": 818030976.232785,
+          "footprintBytes": 229478400,
+          "phase": "after_context_ready",
+          "rssBytes": 693432320
+        },
+        {
+          "at": 818030976.364603,
+          "footprintBytes": 229478400,
+          "phase": "before_prefill",
+          "rssBytes": 704798720
+        },
+        {
+          "at": 818031012.805693,
+          "footprintBytes": 227594240,
+          "phase": "after_prefill",
+          "rssBytes": 166580224
+        },
+        {
+          "at": 818031012.815809,
+          "footprintBytes": 227594240,
+          "phase": "generation_0",
+          "rssBytes": 166649856
+        },
+        {
+          "at": 818031036.717777,
+          "footprintBytes": 230883328,
+          "phase": "failed_native_operation",
+          "rssBytes": 649424896
+        },
+        {
+          "at": 818031037.675416,
+          "footprintBytes": 85266432,
+          "phase": "after_unload",
+          "rssBytes": 74629120
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 23,
+      "prefillMS": 36440.277804,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 661,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 61445.634948,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "weekly_sunday_noon",
+    "expected": "draft",
+    "source": "Каждое воскресенье в 12:00 позвонить маме",
+    "rawJSON": "{\n \"schedule\": {\n\"type\": \"weekly\",\n",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": false,
+      "firstTokenMS": 8662.979519,
+      "fixedPromptTokens": 366,
+      "generationMS": 64800.009979,
+      "inputTokens": 384,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818031143.982886,
+          "footprintBytes": 234897408,
+          "phase": "before_load",
+          "rssBytes": 669806592
+        },
+        {
+          "at": 818031143.983247,
+          "footprintBytes": 234897408,
+          "phase": "after_context_ready",
+          "rssBytes": 669868032
+        },
+        {
+          "at": 818031144.092846,
+          "footprintBytes": 234901504,
+          "phase": "before_prefill",
+          "rssBytes": 681492480
+        },
+        {
+          "at": 818031152.553763,
+          "footprintBytes": 232230912,
+          "phase": "after_prefill",
+          "rssBytes": 682053632
+        },
+        {
+          "at": 818031152.553895,
+          "footprintBytes": 232230912,
+          "phase": "generation_0",
+          "rssBytes": 682065920
+        },
+        {
+          "at": 818031217.552555,
+          "footprintBytes": 235585536,
+          "phase": "failed_native_operation",
+          "rssBytes": 384344064
+        },
+        {
+          "at": 818031220.879468,
+          "footprintBytes": 90910720,
+          "phase": "after_unload",
+          "rssBytes": 53239808
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 15,
+      "prefillMS": 8461.145354,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 650,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 76943.219978,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  },
+  {
+    "contract": "typed-v6",
+    "testID": "heldout_r06",
+    "expected": "rejection",
+    "source": "Через 20 минут завтра в 17:00 полить рассаду",
+    "rawJSON": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason",
+    "errorCode": "runtime_timeout",
+    "failureStage": "runtime",
+    "metrics": {
+      "availableTextTokens": 1170,
+      "coldStart": false,
+      "firstTokenMS": 8395.805736,
+      "fixedPromptTokens": 366,
+      "generationMS": 55222.418612,
+      "inputTokens": 385,
+      "loadMS": 0,
+      "memory": [
+        {
+          "at": 818031846.252112,
+          "footprintBytes": 256045056,
+          "phase": "before_load",
+          "rssBytes": 705826816
+        },
+        {
+          "at": 818031846.252421,
+          "footprintBytes": 256045056,
+          "phase": "after_context_ready",
+          "rssBytes": 705826816
+        },
+        {
+          "at": 818031846.278928,
+          "footprintBytes": 256049152,
+          "phase": "before_prefill",
+          "rssBytes": 706199552
+        },
+        {
+          "at": 818031854.568911,
+          "footprintBytes": 252674048,
+          "phase": "after_prefill",
+          "rssBytes": 687742976
+        },
+        {
+          "at": 818031854.568969,
+          "footprintBytes": 252674048,
+          "phase": "generation_0",
+          "rssBytes": 687742976
+        },
+        {
+          "at": 818031909.98484,
+          "footprintBytes": 256446464,
+          "phase": "failed_native_operation",
+          "rssBytes": 557654016
+        },
+        {
+          "at": 818031910.977418,
+          "footprintBytes": 112386048,
+          "phase": "after_unload",
+          "rssBytes": 62992384
+        }
+      ],
+      "memoryWarningCount": 0,
+      "modelRetained": false,
+      "nativeStatus": 0,
+      "outputTokens": 18,
+      "prefillMS": 8289.900305,
+      "recovery": "unloaded_after_failure_no_retry",
+      "residentMB": 673,
+      "runtimeState": "idle",
+      "sampler": "greedy",
+      "stage": "generation",
+      "systemTokens": 309,
+      "termination": "runtime_timeout",
+      "totalMS": 64724.988022,
+      "warnings": []
+    },
+    "trace": {
+      "jsonValid": false,
+      "normalizations": [],
+      "parserUnsupported": false,
+      "schemaValid": false,
+      "stage": "decode"
+    }
+  }
+]

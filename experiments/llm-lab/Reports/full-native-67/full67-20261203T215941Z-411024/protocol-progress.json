@@ -1,0 +1,53 @@
+{
+  "activeContract": null,
+  "completed": [
+    {
+      "stage": "full-regression",
+      "contract": "flat-opt",
+      "expectedCases": 67,
+      "completedCases": 67,
+      "exitCode": 1,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/results.jsonl"
+    },
+    {
+      "stage": "full-regression",
+      "contract": "typed",
+      "expectedCases": 67,
+      "completedCases": 67,
+      "exitCode": 1,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/full-regression/typed/2026-12-03T22-34-06Z-140E8138/results.jsonl"
+    },
+    {
+      "stage": "full-regression",
+      "contract": "spans",
+      "expectedCases": 67,
+      "completedCases": 67,
+      "exitCode": 0,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/full-regression/spans/2026-12-03T23-05-48Z-1984B3ED/results.jsonl"
+    },
+    {
+      "stage": "optimization-extras",
+      "contract": "flat-opt",
+      "expectedCases": 2,
+      "completedCases": 2,
+      "exitCode": 0,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/results.jsonl"
+    },
+    {
+      "stage": "optimization-extras",
+      "contract": "typed",
+      "expectedCases": 2,
+      "completedCases": 2,
+      "exitCode": 0,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/optimization-extras/typed/2026-12-03T23-15-44Z-AF6BBE6B/results.jsonl"
+    },
+    {
+      "stage": "optimization-extras",
+      "contract": "spans",
+      "expectedCases": 2,
+      "completedCases": 2,
+      "exitCode": 0,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/optimization-extras/spans/2026-12-03T23-16-23Z-2A915105/results.jsonl"
+    }
+  ]
+}

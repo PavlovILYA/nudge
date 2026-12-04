@@ -1,0 +1,212 @@
+{
+  "requestMetadata": [
+    {
+      "testID": "literal_company_letter",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/Requests/literal_company_letter.json",
+      "origin": "recorded-before-inference",
+      "sha256": "e62f2bbff07a5f65b274c0ab9cffd0d0b6baecd9f266f8e89fdc97dc6bac609c",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "1a2aac9266b1a85fff11078f5c78170a9eb60454b4de2204cb7dc65f0725aecc",
+      "grammarHash": "3c35df96a8027c089dceb763d79e4a0bbd70aef0ca7afd99a43980671e858bd6"
+    },
+    {
+      "testID": "dated_company_letter",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/Requests/dated_company_letter.json",
+      "origin": "recorded-before-inference",
+      "sha256": "13f906cfe866ba0b77f5134135d491d4e95845857e0a17060c6d29fc1f708775",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "fdae9a0506ddc2ce81b2d7b2359ae33e9f49adedda533937533f84187a061922",
+      "grammarHash": "7a7bb96361077dd4b8e42e333583f3d5df31acb1d6f23cc653d9c145aec0f2f5"
+    }
+  ],
+  "requestReconstruction": null,
+  "promptHashes": [
+    "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b"
+  ],
+  "grammarHashes": [
+    "3c35df96a8027c089dceb763d79e4a0bbd70aef0ca7afd99a43980671e858bd6",
+    "7a7bb96361077dd4b8e42e333583f3d5df31acb1d6f23cc653d9c145aec0f2f5"
+  ],
+  "resolverSourceHashes": {
+    "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+    "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+    "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+    "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+    "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+    "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+    "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+    "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "8e55308549c68d387178ab2c5b780ee7d60691e54ad3fb05e10cd69db6b5c046",
+    "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "840a8eace6313166bc596fae3893f9e545c58bf67baee47c17ad13d430c77d37",
+    "experiments/llm-lab/Sources/Contracts/OptimizedFlatContract.swift": "208e56321e879e6a06a1c7889cc8bdc9428e9ee103494df7064bb0d0d42491bc",
+    "experiments/llm-lab/Sources/Contracts/SourceAction.swift": "ce7515b931c23b91ec0d45690ff7649ac676aaf0aa9d900706d8c0cd4516c6b7",
+    "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "2d2728681eb831f2ae47088e95b53ec035d384f690fb316c6d0d45442e492b0a",
+    "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "dfe0aaecf9e1b15d268ab4e956c4479a961ee3c9ebc7de5ec41d01b9f1928786",
+    "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "790bcac5777b6be58c0a5ae4e85c547b653c342df6b19f88e409d4d69e8e468e"
+  },
+  "decoderResolverVersion": "flat-opt-v3",
+  "date": "2026-12-03",
+  "schemaVersion": 1,
+  "experimentID": "full-native-67-full67-20261203T215941Z-411024-extras2",
+  "runID": "2026-12-03T23-15-19Z-CD96E459",
+  "contract": "flat-opt-v3",
+  "declaredGitSHA": "b6cf3e262f81a35d5c23677e1ba6c20211e64553",
+  "hypothesis": "Evaluate all current optimized contracts on the same67 development cases; optimization-only extras separately. No fresh generation in the reporting task.",
+  "conclusion": "Saved completed protocol:15runtime failures in main; no wrong/unexpected acceptances; details in Reports/full-native-67/full67-20261203T215941Z-411024/summary.md",
+  "suite": "extras2",
+  "evidenceOrigin": "saved",
+  "effectiveInferenceConfig": {
+    "cpu": true,
+    "sampling": "greedy",
+    "context": 2048,
+    "input": 1536,
+    "output": 512,
+    "batch": 64,
+    "microbatch": 64,
+    "threads": 4
+  },
+  "inferenceConfigProvenance": "recorded in original build-info.json",
+  "summary": {
+    "successfulNativeCalls": 2,
+    "meanSuccessfulLatencyMS": 9094.737995,
+    "medianSuccessfulLatencyMS": 9094.737995,
+    "p95SuccessfulLatencyMS": 11445.987549,
+    "acceptedNativeCalls": 2,
+    "meanAcceptedLatencyMS": 9094.737995,
+    "medianAcceptedLatencyMS": 9094.737995,
+    "p95AcceptedLatencyMS": 11445.987549,
+    "rejectedNativeCalls": 0,
+    "meanRejectedLatencyMS": null,
+    "medianRejectedLatencyMS": null,
+    "p95RejectedLatencyMS": null,
+    "nativeCalls": 2,
+    "attemptedRuntimeCalls": 2,
+    "nativeGenerationCalls": 2,
+    "completedNativeGenerations": 2,
+    "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+    "meanPreparationMS": 84.407364,
+    "PASS": 2,
+    "SAFE_REJECTION": 0,
+    "FALSE_REJECTION": 0,
+    "WRONG_ACCEPTANCE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "RUNTIME_FAILURE": 0,
+    "attempts": 2,
+    "jsonSyntaxRate": 1.0,
+    "schemaRate": 1.0,
+    "meanLatencyMS": 9094.737995,
+    "medianLatencyMS": 9094.737995,
+    "p95LatencyMS": 11445.987549,
+    "meanEndToEndMS": 9321.229149499999,
+    "meanLoadMS": 326.47469,
+    "meanPrefillMS": 3841.8619074999997,
+    "meanGenerationMS": 4691.923405,
+    "meanFirstTokenMS": 4471.5123189999995,
+    "meanSystemTokens": 127,
+    "meanInputTokens": 199.5,
+    "meanOutputTokens": 23,
+    "meanResidentMB": 795,
+    "meanSwiftMS": 80.0860895,
+    "meanDecodeMS": 1.107253,
+    "meanResolveMS": 78.956016,
+    "meanValidationMS": 0.0228205,
+    "normalizations": 0,
+    "groundedSpans": 0,
+    "groundedButUnsupported": 0,
+    "groundedButUnsupportedRate": null,
+    "modelErrorsCorrected": null,
+    "swiftErrorsIntroduced": null,
+    "errorCodes": {},
+    "fieldDifferences": {},
+    "errorCategories": {}
+  },
+  "pins": {
+    "mode": [
+      "native"
+    ],
+    "modelSHA256": [
+      "fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526"
+    ],
+    "runtimeCommit": [
+      "ba16f3f8c9ba560657c211d507039c3856d38d05"
+    ],
+    "modelRevision": [
+      "f36b1ea49a332ede8fe5f389bbf5b3575ef71f48"
+    ],
+    "promptVersion": [
+      "flat-opt-v2"
+    ]
+  },
+  "build": {
+    "sourceCommit": "b6cf3e262f81a35d5c23677e1ba6c20211e64553",
+    "sourceDirty": false,
+    "inferenceConfig": {
+      "cpu": true,
+      "sampling": "greedy",
+      "context": 2048,
+      "input": 1536,
+      "output": 512,
+      "batch": 64,
+      "microbatch": 64,
+      "threads": 4
+    },
+    "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+    "architecture": "x86_64",
+    "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+    "runtimeAdapterSHA256": "5ae5875b3f4424196caee6b98c024c230d6d02534252dfb9c480cab7cfcefb02",
+    "scoringSHA256": "d99fbd7a5d34e55aa3f738632b9732845c2b09028b1e3ad4da900d37820949cb",
+    "sources": {
+      "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+      "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+      "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+      "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+      "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+      "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+      "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+      "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "8e55308549c68d387178ab2c5b780ee7d60691e54ad3fb05e10cd69db6b5c046",
+      "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "840a8eace6313166bc596fae3893f9e545c58bf67baee47c17ad13d430c77d37",
+      "experiments/llm-lab/Sources/Contracts/OptimizedFlatContract.swift": "208e56321e879e6a06a1c7889cc8bdc9428e9ee103494df7064bb0d0d42491bc",
+      "experiments/llm-lab/Sources/Contracts/SourceAction.swift": "ce7515b931c23b91ec0d45690ff7649ac676aaf0aa9d900706d8c0cd4516c6b7",
+      "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "2d2728681eb831f2ae47088e95b53ec035d384f690fb316c6d0d45442e492b0a",
+      "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "dfe0aaecf9e1b15d268ab4e956c4479a961ee3c9ebc7de5ec41d01b9f1928786",
+      "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "790bcac5777b6be58c0a5ae4e85c547b653c342df6b19f88e409d4d69e8e468e",
+      "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "62046d1a2998ca78e899e61aa8b10165b2bb75665e8af9633de7f8564e3f520c",
+      "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+      "experiments/llm-lab/Sources/LLMLab/GrammarValidation.swift": "6bc992500c6a15827baf632de43026f25a48c88c413e7d57de8cdd052dcad5d1",
+      "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+      "experiments/llm-lab/Sources/LLMLab/Main.swift": "2fc26465d9b4e90cd55179938852f4e88c26497b22d66b7bb9100bec57486b71",
+      "experiments/llm-lab/Sources/LLMLab/Report.swift": "0c0dec41cd37d3f1e6b2363b5830287d1d51cde361676dbd7a106f3e6698e2ef",
+      "experiments/llm-lab/Sources/LLMLab/RequestCapture.swift": "de4e4086459f83f4ab4bedf0839f5c6dc5af5181cad2c186191785d154ca9167",
+      "experiments/llm-lab/Tests/ContractTests.swift": "6058a1704b1a1e553c9347471c0d47bb82d5415cd0e3aea3ceb30f6183ca05b9",
+      "experiments/llm-lab/Tests/GenerationTests.swift": "739cbe96f888a49da5036b486f0df069124b295b42385e2606c582dbaf7ba209",
+      "experiments/llm-lab/Tests/SelfTests.swift": "0a2f0eb056908cbf375ffe194e5a0b072549333137042773957d48972a77b81a",
+      "experiments/llm-lab/build.py": "677141e687852a44d2c644d607afcee4e5ace793b4c1d8ea4141c55d20a58152",
+      "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+      "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+    }
+  },
+  "artifacts": {
+    "results": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/results.jsonl",
+      "sha256": "7afbdfb9cf2c51824674cc834324dc1666aad5c1b22991272215c62c5fc9662b"
+    },
+    "dataset": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/dataset.json",
+      "sha256": "243ab40e7138e294edf1f58615fef95125cb5934d1527042b6cf3a88f8cbc4fe"
+    },
+    "buildInfo": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/build-info.json",
+      "sha256": "475957c6c9da8e019b14d9e2e8843a64d38d24ec694f150433c83141a3d6bcbe"
+    }
+  },
+  "requests": [
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/Requests/dated_company_letter.json",
+      "sha256": "13f906cfe866ba0b77f5134135d491d4e95845857e0a17060c6d29fc1f708775"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/Requests/literal_company_letter.json",
+      "sha256": "e62f2bbff07a5f65b274c0ab9cffd0d0b6baecd9f266f8e89fdc97dc6bac609c"
+    }
+  ],
+  "unavailable": "Null fields are unavailable in original evidence; declaredGitSHA is supplied metadata, not reconstructed artifact provenance."
+}

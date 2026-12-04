@@ -1,0 +1,14 @@
+START pinned grammar preflight (no GGUF); Native datasets queued after success
+START full-regression flat-opt expected 67 (one process; no retry)
+FINISH full-regression flat-opt completed 67 exit 1
+START full-regression typed expected 67 (one process; no retry)
+FINISH full-regression typed completed 67 exit 1
+START full-regression spans expected 67 (one process; no retry)
+FINISH full-regression spans completed 67 exit 0
+START optimization-extras flat-opt expected 2 (one process; no retry)
+FINISH optimization-extras flat-opt completed 2 exit 0
+START optimization-extras typed expected 2 (one process; no retry)
+FINISH optimization-extras typed completed 2 exit 0
+START optimization-extras spans expected 2 (one process; no retry)
+FINISH optimization-extras spans completed 2 exit 0
+Protocol finished. Quality failures remain in original JSONL; no tuning performed.

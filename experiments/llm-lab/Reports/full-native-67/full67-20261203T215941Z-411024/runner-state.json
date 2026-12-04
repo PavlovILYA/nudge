@@ -1,0 +1,12 @@
+{
+  "iterationID": "full67-20261203T215941Z-411024",
+  "iterationNumber": null,
+  "pid": 58957,
+  "startedAt": "2026-12-03T21:59:42.944649+00:00",
+  "status": "finished",
+  "exitCode": 1,
+  "sourceCommit": "b6cf3e262f81a35d5c23677e1ba6c20211e64553",
+  "activeStage": "optimization-extras",
+  "activeContract": null,
+  "finishedAt": "2026-12-03T23:16:41.664217+00:00"
+}

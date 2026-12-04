@@ -1,0 +1,1514 @@
+{
+  "schemaVersion": 1,
+  "contract": "flat-0.6.0.6",
+  "cases": [
+    {
+      "id": "undated_shop",
+      "category": "undated",
+      "text": "Сходить в магазин",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "undated_shop",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Сходить в магазин",
+          "date": null,
+          "precision": "none",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Сходить в магазин"
+      }
+    },
+    {
+      "id": "undated_call",
+      "category": "undated",
+      "text": "Позвонить маме",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "undated_call",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить маме",
+          "date": null,
+          "precision": "none",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Позвонить маме"
+      }
+    },
+    {
+      "id": "undated_clean",
+      "category": "undated",
+      "text": "Убрать комнату",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "undated_clean",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Убрать комнату",
+          "date": null,
+          "precision": "none",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Убрать комнату"
+      }
+    },
+    {
+      "id": "tomorrow_milk_late_clock",
+      "category": "word_order",
+      "text": "Напомни мне завтра купить молока в 10 утра",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "tomorrow_milk_late_clock",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить молока",
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Напомни мне завтра купить молока в 10 утра"
+      }
+    },
+    {
+      "id": "tomorrow_bread_early_clock",
+      "category": "word_order",
+      "text": "Напомни завтра в 10 утра купить хлеб",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "tomorrow_bread_early_clock",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить хлеб",
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Напомни завтра в 10 утра купить хлеб"
+      }
+    },
+    {
+      "id": "speech_spaced_noon",
+      "category": "speech_spacing",
+      "text": "Напомни завтра в 12: 0 0 позвонить Кире",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "speech_spaced_noon",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить Кире",
+          "date": "2026-12-02T09:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Напомни завтра в 12:00 позвонить Кире",
+        "requiredNormalizations": [
+          "transcript_clock_spacing_normalized"
+        ]
+      }
+    },
+    {
+      "id": "speech_clean_noon",
+      "category": "speech_spacing",
+      "text": "Напомни завтра в 12:00 позвонить Кире",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "speech_clean_noon",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить Кире",
+          "date": "2026-12-02T09:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Напомни завтра в 12:00 позвонить Кире"
+      }
+    },
+    {
+      "id": "speech_spaced_nine_thirty",
+      "category": "speech_spacing",
+      "text": "Завтра в 9: 3 0 позвонить маме",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "speech_spaced_nine_thirty",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить маме",
+          "date": "2026-12-02T06:30:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра в 9:30 позвонить маме",
+        "requiredNormalizations": [
+          "transcript_clock_spacing_normalized"
+        ]
+      }
+    },
+    {
+      "id": "speech_spaced_fourteen",
+      "category": "speech_spacing",
+      "text": "Завтра в 14 : 05 проверить почту",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "speech_spaced_fourteen",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить почту",
+          "date": "2026-12-02T11:05:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра в 14:05 проверить почту",
+        "requiredNormalizations": [
+          "transcript_clock_spacing_normalized"
+        ]
+      }
+    },
+    {
+      "id": "day_after_tomorrow",
+      "category": "calendar",
+      "text": "Послезавтра в 18:00 забрать посылку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "day_after_tomorrow",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Забрать посылку",
+          "date": "2026-12-03T15:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Послезавтра в 18:00 забрать посылку"
+      }
+    },
+    {
+      "id": "today_future",
+      "category": "calendar",
+      "text": "Сегодня в 18:00 позвонить маме",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "today_future",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить маме",
+          "date": "2026-12-01T15:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Сегодня в 18:00 позвонить маме"
+      }
+    },
+    {
+      "id": "clock_evening_alarm",
+      "category": "clock",
+      "text": "Поставь будильник на 8 вечера",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "clock_evening_alarm",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Будильник",
+          "date": "2026-12-01T17:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Поставь будильник на 8 вечера"
+      }
+    },
+    {
+      "id": "clock_morning_rollover",
+      "category": "clock",
+      "text": "В 8 утра позвонить маме",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "clock_morning_rollover",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить маме",
+          "date": "2026-12-02T05:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "В 8 утра позвонить маме"
+      }
+    },
+    {
+      "id": "midnight_rollover",
+      "category": "midnight",
+      "text": "В 00:00 проверить прибор",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "midnight_rollover",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить прибор",
+          "date": "2026-12-01T21:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "В 00:00 проверить прибор"
+      }
+    },
+    {
+      "id": "midnight_tomorrow",
+      "category": "midnight",
+      "text": "Завтра в полночь проверить прибор",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "midnight_tomorrow",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить прибор",
+          "date": "2026-12-01T21:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра в полночь проверить прибор"
+      }
+    },
+    {
+      "id": "december_day",
+      "category": "day_only",
+      "text": "3 декабря купить молока",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "december_day",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить молока",
+          "date": "2026-12-02T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "3 декабря купить молока"
+      }
+    },
+    {
+      "id": "december_exact",
+      "category": "calendar",
+      "text": "25 декабря в 14:30 купить подарки",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "december_exact",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить подарки",
+          "date": "2026-12-25T11:30:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "25 декабря в 14:30 купить подарки"
+      }
+    },
+    {
+      "id": "relative_45",
+      "category": "relative",
+      "text": "Через 45 минут проверить духовку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "relative_45",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить духовку",
+          "date": "2026-12-01T09:45:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Через 45 минут проверить духовку"
+      }
+    },
+    {
+      "id": "relative_ten_words",
+      "category": "relative",
+      "text": "Напомни через десять минут позвонить маме",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "relative_ten_words",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить маме",
+          "date": "2026-12-01T09:10:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Напомни через десять минут позвонить маме"
+      }
+    },
+    {
+      "id": "relative_hour",
+      "category": "relative",
+      "text": "Через час проверить почту",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "relative_hour",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить почту",
+          "date": "2026-12-01T10:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Через час проверить почту"
+      }
+    },
+    {
+      "id": "weekly_monday",
+      "category": "weekly",
+      "text": "Каждый понедельник в 8 утра надеть штаны",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_monday",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Надеть штаны",
+          "date": "2026-12-07T05:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              2
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый понедельник в 8 утра надеть штаны"
+      }
+    },
+    {
+      "id": "weekly_tuesday",
+      "category": "weekly",
+      "text": "Каждый вторник в 14:00 поливать цветы",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_tuesday",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Поливать цветы",
+          "date": "2026-12-01T11:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              3
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый вторник в 14:00 поливать цветы"
+      }
+    },
+    {
+      "id": "weekly_wednesday",
+      "category": "weekly",
+      "text": "Каждую среду в 20:00 поливать цветы",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_wednesday",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Поливать цветы",
+          "date": "2026-12-02T17:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              4
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждую среду в 20:00 поливать цветы"
+      }
+    },
+    {
+      "id": "weekly_thursday",
+      "category": "weekly",
+      "text": "Каждый четверг в 18:00 поливать цветы",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_thursday",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Поливать цветы",
+          "date": "2026-12-03T15:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              5
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый четверг в 18:00 поливать цветы"
+      }
+    },
+    {
+      "id": "weekly_friday",
+      "category": "weekly",
+      "text": "Каждую пятницу в 20:00 поливать цветы",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_friday",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Поливать цветы",
+          "date": "2026-12-04T17:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              6
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждую пятницу в 20:00 поливать цветы"
+      }
+    },
+    {
+      "id": "weekly_saturday",
+      "category": "weekly",
+      "text": "Каждую субботу в 09:00 поливать цветы",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_saturday",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Поливать цветы",
+          "date": "2026-12-05T06:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              7
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждую субботу в 09:00 поливать цветы"
+      }
+    },
+    {
+      "id": "weekly_sunday_noon",
+      "category": "weekly",
+      "text": "Каждое воскресенье в 12:00 позвонить маме",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_sunday_noon",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить маме",
+          "date": "2026-12-06T09:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              1
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждое воскресенье в 12:00 позвонить маме"
+      }
+    },
+    {
+      "id": "weekly_multiple",
+      "category": "weekly",
+      "text": "Каждый понедельник и пятницу в 09:00 заниматься спортом",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "weekly_multiple",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Заниматься спортом",
+          "date": "2026-12-04T06:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              2,
+              6
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый понедельник и пятницу в 09:00 заниматься спортом"
+      }
+    },
+    {
+      "id": "daily_nine",
+      "category": "repeat",
+      "text": "Каждый день в 9 утра делать зарядку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "daily_nine",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Делать зарядку",
+          "date": "2026-12-02T06:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "days",
+            "interval": 1,
+            "weekdays": [],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый день в 9 утра делать зарядку"
+      }
+    },
+    {
+      "id": "every_three_days",
+      "category": "repeat",
+      "text": "Каждые 3 дня в 09:00 поливать цветы",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "every_three_days",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Поливать цветы",
+          "date": "2026-12-02T06:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "days",
+            "interval": 3,
+            "weekdays": [],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждые 3 дня в 09:00 поливать цветы"
+      }
+    },
+    {
+      "id": "every_two_weeks",
+      "category": "repeat",
+      "text": "Каждые 2 недели в 15:00 проверить отчёт",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "every_two_weeks",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить отчёт",
+          "date": "2026-12-01T12:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weeks",
+            "interval": 2,
+            "weekdays": [],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждые 2 недели в 15:00 проверить отчёт"
+      }
+    },
+    {
+      "id": "monthly_fifth",
+      "category": "repeat",
+      "text": "Пятого числа каждого месяца оплатить счёт",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "monthly_fifth",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Оплатить счёт",
+          "date": "2026-12-04T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": {
+            "unit": "months",
+            "interval": 1,
+            "weekdays": [],
+            "monthDay": 5
+          }
+        },
+        "normalizedText": "Пятого числа каждого месяца оплатить счёт"
+      }
+    },
+    {
+      "id": "every_two_hours",
+      "category": "repeat",
+      "text": "Каждые 2 часа проверять прибор",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "every_two_hours",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверять прибор",
+          "date": "2026-12-01T11:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "hours",
+            "interval": 2,
+            "weekdays": [],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждые 2 часа проверять прибор"
+      }
+    },
+    {
+      "id": "every_five_minutes",
+      "category": "repeat",
+      "text": "Каждые 5 минут проверять прибор",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "every_five_minutes",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверять прибор",
+          "date": "2026-12-01T09:05:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "minutes",
+            "interval": 5,
+            "weekdays": [],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждые 5 минут проверять прибор"
+      }
+    },
+    {
+      "id": "tomorrow_alarm_off",
+      "category": "preferences",
+      "text": "Завтра в 10 утра купить хлеб без будильника",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "tomorrow_alarm_off",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить хлеб",
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра в 10 утра купить хлеб без будильника"
+      }
+    },
+    {
+      "id": "clock_calendar_off",
+      "category": "preferences",
+      "text": "В 20:00 проверить духовку, не добавляй в календарь",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "clock_calendar_off",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Проверить духовку",
+          "date": "2026-12-01T17:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "В 20:00 проверить духовку, не добавляй в календарь"
+      }
+    },
+    {
+      "id": "day_alarm_off",
+      "category": "preferences",
+      "text": "Завтра купить хлеб, но без будильника",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "day_alarm_off",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить хлеб",
+          "date": "2026-12-01T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра купить хлеб, но без будильника"
+      }
+    },
+    {
+      "id": "day_no_calendar_available",
+      "category": "preferences",
+      "text": "3 декабря купить молока",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": false,
+      "fixture": "day_no_calendar_available",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить молока",
+          "date": "2026-12-02T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "3 декабря купить молока"
+      }
+    },
+    {
+      "id": "explicit_calendar_on",
+      "category": "preferences",
+      "text": "3 декабря купить молока, добавь в календарь",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "explicit_calendar_on",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить молока",
+          "date": "2026-12-02T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "3 декабря купить молока, добавь в календарь"
+      }
+    },
+    {
+      "id": "invalid_february",
+      "category": "invalid",
+      "text": "30 февраля купить билеты",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "invalid_february",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "30 февраля купить билеты"
+      }
+    },
+    {
+      "id": "zero_relative",
+      "category": "invalid",
+      "text": "Через ноль минут выключить плиту",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "zero_relative",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "Через ноль минут выключить плиту"
+      }
+    },
+    {
+      "id": "zero_repeat",
+      "category": "invalid",
+      "text": "Каждые 0 минут проверять прибор",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "zero_repeat",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "Каждые 0 минут проверять прибор"
+      }
+    },
+    {
+      "id": "unsupported_ordinal_weekday",
+      "category": "ambiguous",
+      "text": "Каждый второй понедельник в 10 утра проверить отчёт",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "unsupported_ordinal_weekday",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "request_incomplete",
+          "recurrence_unsupported",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Каждый второй понедельник в 10 утра проверить отчёт"
+      }
+    },
+    {
+      "id": "two_clock_ambiguity",
+      "category": "ambiguous",
+      "text": "Завтра в 10 или в 12 позвонить маме",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "two_clock_ambiguity",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "model_reported_issues",
+          "request_incomplete"
+        ],
+        "normalizedText": "Завтра в 10 или в 12 позвонить маме"
+      }
+    },
+    {
+      "id": "today_past_clock",
+      "category": "invalid",
+      "text": "Сегодня в 10 утра купить хлеб",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "today_past_clock",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_past"
+        ],
+        "normalizedText": "Сегодня в 10 утра купить хлеб"
+      }
+    },
+    {
+      "id": "invalid_hour",
+      "category": "invalid",
+      "text": "Завтра в 25:00 купить хлеб",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "invalid_hour",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "Завтра в 25:00 купить хлеб"
+      }
+    },
+    {
+      "id": "absolute_relative_conflict",
+      "category": "ambiguous",
+      "text": "Напомни завтра в 12:00 через 45 минут позвонить Кире",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "absolute_relative_conflict",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete"
+        ],
+        "normalizedText": "Напомни завтра в 12:00 через 45 минут позвонить Кире"
+      }
+    },
+    {
+      "id": "past_named_day",
+      "category": "invalid",
+      "text": "30 ноября купить молока",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "past_named_day",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_past"
+        ],
+        "normalizedText": "30 ноября купить молока"
+      }
+    },
+    {
+      "id": "dst_missing_wall_clock",
+      "category": "timezone",
+      "text": "14 марта 2027 года в 02:30 купить хлеб",
+      "now": "2027-03-13T15:00:00Z",
+      "timeZone": "America/New_York",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "dst_missing_wall_clock",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "14 марта 2027 года в 02:30 купить хлеб"
+      }
+    },
+    {
+      "id": "conversational_prefix",
+      "category": "conversational",
+      "text": "Слушай, пожалуйста, напомни мне завтра в 18:00 забрать посылку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "conversational_prefix",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Забрать посылку",
+          "date": "2026-12-02T15:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Слушай, пожалуйста, напомни мне завтра в 18:00 забрать посылку"
+      }
+    },
+    {
+      "id": "clock_middle_action",
+      "category": "word_order",
+      "text": "Купить завтра молока в 10 утра",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "clock_middle_action",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить молока",
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Купить завтра молока в 10 утра"
+      }
+    },
+    {
+      "id": "heldout_v01",
+      "category": "heldout_undated",
+      "text": "Заменить фильтр в кувшине",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v01",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Заменить фильтр в кувшине",
+          "date": null,
+          "precision": "none",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Заменить фильтр в кувшине"
+      }
+    },
+    {
+      "id": "heldout_v02",
+      "category": "heldout_named_day_preference",
+      "text": "12 января 2027 года продлить абонемент, добавь в календарь",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v02",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Продлить абонемент",
+          "date": "2027-01-11T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "12 января 2027 года продлить абонемент, добавь в календарь"
+      }
+    },
+    {
+      "id": "heldout_v03",
+      "category": "heldout_timed_preferences",
+      "text": "Завтра в 16:25 отправить чертёж без будильника и без календаря",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v03",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Отправить чертёж",
+          "date": "2026-12-02T13:25:00Z",
+          "precision": "time",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра в 16:25 отправить чертёж без будильника и без календаря"
+      }
+    },
+    {
+      "id": "heldout_v04",
+      "category": "heldout_clock_rollover",
+      "text": "В 07:40 забрать костюм из ателье",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v04",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Забрать костюм из ателье",
+          "date": "2026-12-02T04:40:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "В 07:40 забрать костюм из ателье"
+      }
+    },
+    {
+      "id": "heldout_v05",
+      "category": "heldout_elapsed",
+      "text": "Через 95 минут достать тесто",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v05",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Достать тесто",
+          "date": "2026-12-01T10:35:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Через 95 минут достать тесто"
+      }
+    },
+    {
+      "id": "heldout_v06",
+      "category": "heldout_weekday_set",
+      "text": "Каждый четверг и субботу в 19:15 разбирать архив",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v06",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Разбирать архив",
+          "date": "2026-12-03T16:15:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              5,
+              7
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый четверг и субботу в 19:15 разбирать архив"
+      }
+    },
+    {
+      "id": "heldout_v07",
+      "category": "heldout_monthly_day",
+      "text": "17 числа каждого месяца передавать показания воды",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v07",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Передавать показания воды",
+          "date": "2026-12-16T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": {
+            "unit": "months",
+            "interval": 1,
+            "weekdays": [],
+            "monthDay": 17
+          }
+        },
+        "normalizedText": "17 числа каждого месяца передавать показания воды"
+      }
+    },
+    {
+      "id": "heldout_v08",
+      "category": "heldout_elapsed_recurrence",
+      "text": "Каждые 3 часа протирать датчик без календаря",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v08",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Протирать датчик",
+          "date": "2026-12-01T12:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": false,
+          "recurrence": {
+            "unit": "hours",
+            "interval": 3,
+            "weekdays": [],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждые 3 часа протирать датчик без календаря"
+      }
+    },
+    {
+      "id": "heldout_r01",
+      "category": "heldout_impossible_date",
+      "text": "31 апреля 2027 года оформить страховку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r01",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "31 апреля 2027 года оформить страховку"
+      }
+    },
+    {
+      "id": "heldout_r02",
+      "category": "heldout_invalid_clock",
+      "text": "Послезавтра в 24:10 встретить курьера",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r02",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "Послезавтра в 24:10 встретить курьера"
+      }
+    },
+    {
+      "id": "heldout_r03",
+      "category": "heldout_past_clock",
+      "text": "Сегодня в 11:20 вернуть ключи",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r03",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_past"
+        ],
+        "normalizedText": "Сегодня в 11:20 вернуть ключи"
+      }
+    },
+    {
+      "id": "heldout_r04",
+      "category": "heldout_past_year",
+      "text": "15 июня 2025 года обновить пропуск",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r04",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_past"
+        ],
+        "normalizedText": "15 июня 2025 года обновить пропуск"
+      }
+    },
+    {
+      "id": "heldout_r05",
+      "category": "heldout_ambiguous_day",
+      "text": "Завтра или послезавтра отнести книги в библиотеку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r05",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "request_incomplete",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Завтра или послезавтра отнести книги в библиотеку"
+      }
+    },
+    {
+      "id": "heldout_r06",
+      "category": "heldout_conflicting_schedule",
+      "text": "Через 20 минут завтра в 17:00 полить рассаду",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r06",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete"
+        ],
+        "normalizedText": "Через 20 минут завтра в 17:00 полить рассаду"
+      }
+    },
+    {
+      "id": "heldout_r07",
+      "category": "heldout_conflicting_preferences",
+      "text": "Завтра в 15:10 проверить насос без будильника и включи будильник",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r07",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Завтра в 15:10 проверить насос без будильника и включи будильник"
+      }
+    },
+    {
+      "id": "heldout_r08",
+      "category": "heldout_unsupported_recurrence",
+      "text": "Каждую последнюю пятницу в 13:45 отправлять ведомость",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r08",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "request_incomplete",
+          "recurrence_unsupported",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Каждую последнюю пятницу в 13:45 отправлять ведомость"
+      }
+    }
+  ]
+}
