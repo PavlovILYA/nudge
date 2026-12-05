@@ -1,0 +1,421 @@
+Run 2026-12-04T21-25-01Z-85A3E9E8 mode=native contract=flat-opt-v3 cases=400 output=/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/chat-heldout-400/flat-opt/2026-12-04T21-25-01Z-85A3E9E8
+[FALSE_REJECTION] chat400_v115 — Expected draft; rejected with source_temporal_omitted
+[WRONG_ACCEPTANCE] chat400_v156 — title: expected=Делать закупку, actual=Начиная с делать закупку
+[WRONG_ACCEPTANCE] chat400_v106 — title: expected=Позвонить мастеру, actual=Записать задачу позвонить мастеру
+[FALSE_REJECTION] chat400_v087 — Expected draft; rejected with source_temporal_omitted
+[FALSE_REJECTION] chat400_r167 — Expected rejection; rejected with draft_validation_failed
+[SAFE_REJECTION] chat400_r150
+[PASS] chat400_v064
+[UNEXPECTED_SUCCESS] chat400_r132 — Expected rejection; got a draft
+[FALSE_REJECTION] chat400_r101 — Expected rejection; rejected with source_temporal_omitted
+[WRONG_ACCEPTANCE] chat400_v057 — title: expected=Подготовить документы для визы, actual=К подготовить документы для визы
+[SAFE_REJECTION] chat400_r025
+[SAFE_REJECTION] chat400_r192
+[FALSE_REJECTION] chat400_v055 — Expected draft; rejected with parameters_conflict
+[WRONG_ACCEPTANCE] chat400_v173 — title: expected=Позвонить в страховую, actual=Позвонить в страховую, только
+[FALSE_REJECTION] chat400_r112 — Expected rejection; rejected with source_temporal_omitted
+[FALSE_REJECTION] chat400_r045 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r023
+[SAFE_REJECTION] chat400_r046
+[FALSE_REJECTION] chat400_r179 — Expected rejection; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r128 — Expected rejection; got a draft
+[PASS] chat400_v078
+[UNEXPECTED_SUCCESS] chat400_r186 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r008
+[PASS] chat400_v161
+[SAFE_REJECTION] chat400_r038
+[PASS] chat400_v136
+[SAFE_REJECTION] chat400_r043
+[FALSE_REJECTION] chat400_r070 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r110
+[UNEXPECTED_SUCCESS] chat400_r019 — Expected rejection; got a draft
+[PASS] chat400_v099
+[PASS] chat400_v133
+[FALSE_REJECTION] chat400_r069 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r176
+[WRONG_ACCEPTANCE] chat400_v060 — title: expected=Отправить посылку в Псков, actual=Двадцать второго декабря отправить посылку в Псков; date: expected=Optional(2026-12-21 21:00:00 +0000), actual=nil; precision: expected=day, actual=none; calendar: expected=true, actual=false
+[PASS] chat400_v083
+[PASS] chat400_v164
+[PASS] chat400_v113
+[FALSE_REJECTION] chat400_r168 — Expected rejection; rejected with draft_validation_failed
+[PASS] chat400_v042
+[FALSE_REJECTION] chat400_v183 — Expected draft; rejected with request_incomplete
+[PASS] chat400_v048
+[FALSE_REJECTION] chat400_v053 — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] chat400_r060 — Expected rejection; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r148 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r151
+[SAFE_REJECTION] chat400_r085
+[PASS] chat400_v044
+[PASS] chat400_v061
+[UNEXPECTED_SUCCESS] chat400_r160 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r165
+[FALSE_REJECTION] chat400_r080 — Expected rejection; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r172 — Expected rejection; got a draft
+[FALSE_REJECTION] chat400_v045 — Expected draft; rejected with date_invalid
+[UNEXPECTED_SUCCESS] chat400_r126 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r177
+[PASS] chat400_v036
+[PASS] chat400_v100
+[SAFE_REJECTION] chat400_r125
+[PASS] chat400_v026
+[WRONG_ACCEPTANCE] chat400_v029 — title: expected=Проверить багажник, actual=На запиши задачу проверить багажник
+[PASS] chat400_v150
+[FALSE_REJECTION] chat400_r171 — Expected rejection; rejected with draft_validation_failed
+[PASS] chat400_v143
+[PASS] chat400_v151
+[UNEXPECTED_SUCCESS] chat400_r109 — Expected rejection; got a draft
+[PASS] chat400_v108
+[SAFE_REJECTION] chat400_r002
+[PASS] chat400_v003
+[FALSE_REJECTION] chat400_r138 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r051
+[PASS] chat400_v167
+[PASS] chat400_v065
+[PASS] chat400_v165
+[SAFE_REJECTION] chat400_r075
+[PASS] chat400_v128
+[SAFE_REJECTION] chat400_r035
+[UNEXPECTED_SUCCESS] chat400_r127 — Expected rejection; got a draft
+[PASS] chat400_v074
+[UNEXPECTED_SUCCESS] chat400_r155 — Expected rejection; got a draft
+[FALSE_REJECTION] chat400_r137 — Expected rejection; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r142 — Expected rejection; got a draft
+[PASS] chat400_v021
+[PASS] chat400_v175
+[SAFE_REJECTION] chat400_r010
+[SAFE_REJECTION] chat400_r166
+[SAFE_REJECTION] chat400_r018
+[UNEXPECTED_SUCCESS] chat400_r113 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r081
+[UNEXPECTED_SUCCESS] chat400_r196 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r006
+[SAFE_REJECTION] chat400_r145
+[PASS] chat400_v073
+[WRONG_ACCEPTANCE] chat400_v038 — title: expected=Взвесить чемодан, actual=Давай взвесить чемодан
+[SAFE_REJECTION] chat400_r074
+[FALSE_REJECTION] chat400_r153 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v004
+[SAFE_REJECTION] chat400_r001
+[WRONG_ACCEPTANCE] chat400_v080 — title: expected=Забронировать столик, actual=Давай забронировать столик
+[UNEXPECTED_SUCCESS] chat400_r199 — Expected rejection; got a draft
+[UNEXPECTED_SUCCESS] chat400_r185 — Expected rejection; got a draft
+[UNEXPECTED_SUCCESS] chat400_r194 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r064
+[SAFE_REJECTION] chat400_r141
+[PASS] chat400_v163
+[WRONG_ACCEPTANCE] chat400_v154 — title: expected=Поливать рассаду, actual=Начиная с поливать рассаду
+[SAFE_REJECTION] chat400_r164
+[SAFE_REJECTION] chat400_r163
+[WRONG_ACCEPTANCE] chat400_v037 — title: expected=Вернуть штатив, actual=Поставь на напоминание вернуть штатив
+[PASS] chat400_v102
+[SAFE_REJECTION] chat400_r180
+[SAFE_REJECTION] chat400_r041
+[SAFE_REJECTION] chat400_r049
+[UNEXPECTED_SUCCESS] chat400_r105 — Expected rejection; got a draft
+[PASS] chat400_v031
+[PASS] chat400_v047
+[FALSE_REJECTION] chat400_r063 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r077
+[SAFE_REJECTION] chat400_r067
+[PASS] chat400_v187
+[UNEXPECTED_SUCCESS] chat400_r036 — Expected rejection; got a draft
+[PASS] chat400_v166
+[PASS] chat400_v129
+[PASS] chat400_v112
+[PASS] chat400_v095
+[PASS] chat400_v049
+[SAFE_REJECTION] chat400_r020
+[SAFE_REJECTION] chat400_r076
+[WRONG_ACCEPTANCE] chat400_v155 — title: expected=Проверять журнал заявок, actual=С завтрашнего дня проверять журнал заявок; date: expected=Optional(2026-12-02 11:20:00 +0000), actual=Optional(2026-12-01 11:20:00 +0000)
+[PASS] chat400_v094
+[PASS] chat400_v188
+[SAFE_REJECTION] chat400_r030
+[PASS] chat400_v075
+[SAFE_REJECTION] chat400_r072
+[WRONG_ACCEPTANCE] chat400_v158 — title: expected=Чистить объективы, actual=С чистить объективы
+[WRONG_ACCEPTANCE] chat400_v153 — title: expected=Записывать расходы, actual=С записывать расходы
+[FALSE_REJECTION] chat400_v088 — Expected draft; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r146
+[PASS] chat400_v034
+[FALSE_REJECTION] chat400_v056 — Expected draft; rejected with request_incomplete
+[PASS] chat400_v131
+[PASS] chat400_v054
+[PASS] chat400_v062
+[SAFE_REJECTION] chat400_r088
+[UNEXPECTED_SUCCESS] chat400_r173 — Expected rejection; got a draft
+[WRONG_ACCEPTANCE] chat400_v070 — title: expected=Позвонить Андрею, actual=В половине восьмого вечера позвонить Андрею; date: expected=Optional(2026-12-01 16:30:00 +0000), actual=nil; precision: expected=time, actual=none; alarm: expected=true, actual=false; calendar: expected=true, actual=false
+[FALSE_REJECTION] chat400_r091 — Expected rejection; rejected with recurrence_unsupported
+[FALSE_REJECTION] chat400_r099 — Expected rejection; rejected with recurrence_unsupported
+[FALSE_REJECTION] chat400_r106 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v170
+[PASS] chat400_v189
+[PASS] chat400_v198
+[WRONG_ACCEPTANCE] chat400_v090 — title: expected=Перенести файлы, actual=И двадцать минут перенести файлы; date: expected=Optional(2026-12-01 10:20:00 +0000), actual=Optional(2026-12-01 10:00:00 +0000)
+[UNEXPECTED_SUCCESS] chat400_r107 — Expected rejection; got a draft
+[PASS] chat400_v015
+[WRONG_ACCEPTANCE] chat400_v157 — title: expected=Убирать подвал, actual=С убирать подвал
+[SAFE_REJECTION] chat400_r152
+[UNEXPECTED_SUCCESS] chat400_r013 — Expected rejection; got a draft
+[FALSE_REJECTION] chat400_r068 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r144
+[SAFE_REJECTION] chat400_r136
+[UNEXPECTED_SUCCESS] chat400_r133 — Expected rejection; got a draft
+[PASS] chat400_v195
+[PASS] chat400_v132
+[UNEXPECTED_SUCCESS] chat400_r190 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r169
+[UNEXPECTED_SUCCESS] chat400_r134 — Expected rejection; got a draft
+[PASS] chat400_v119
+[FALSE_REJECTION] chat400_r121 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v137
+[UNEXPECTED_SUCCESS] chat400_r188 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r003
+[SAFE_REJECTION] chat400_r135
+[PASS] chat400_v018
+[PASS] chat400_v079
+[PASS] chat400_v022
+[UNEXPECTED_SUCCESS] chat400_r011 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r048
+[PASS] chat400_v017
+[PASS] chat400_v072
+[FALSE_REJECTION] chat400_r015 — Expected rejection; rejected with date_past
+[PASS] chat400_v012
+[SAFE_REJECTION] chat400_r079
+[SAFE_REJECTION] chat400_r124
+[SAFE_REJECTION] chat400_r053
+[FALSE_REJECTION] chat400_v140 — Expected draft; rejected with source_temporal_omitted
+[PASS] chat400_v010
+[PASS] chat400_v066
+[SAFE_REJECTION] chat400_r084
+[SAFE_REJECTION] chat400_r037
+[PASS] chat400_v193
+[SAFE_REJECTION] chat400_r027
+[PASS] chat400_v146
+[FALSE_REJECTION] chat400_v109 — Expected draft; rejected with source_temporal_omitted
+[PASS] chat400_v171
+[SAFE_REJECTION] chat400_r058
+[WRONG_ACCEPTANCE] chat400_v174 — title: expected=Будильник, actual=Поставь будильник и не добавляй в календарь
+[PASS] chat400_v147
+[PASS] chat400_v145
+[WRONG_ACCEPTANCE] chat400_v069 — title: expected=Проверить отправку, actual=Ноль пять проверить отправку; date: expected=Optional(2026-12-01 18:05:00 +0000), actual=Optional(2026-12-01 18:00:00 +0000)
+[PASS] chat400_v046
+[SAFE_REJECTION] chat400_r022
+[RUNTIME_FAILURE] chat400_r140 — Inference did not complete: runtime_timeout
+[PASS] chat400_v092
+[PASS] chat400_v085
+[FALSE_REJECTION] chat400_r170 — Expected rejection; rejected with draft_validation_failed
+[FALSE_REJECTION] chat400_r033 — Expected rejection; rejected with request_incomplete
+[PASS] chat400_v177
+[UNEXPECTED_SUCCESS] chat400_r117 — Expected rejection; got a draft
+[PASS] chat400_v023
+[PASS] chat400_v014
+[UNEXPECTED_SUCCESS] chat400_r182 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r059
+[SAFE_REJECTION] chat400_r028
+[SAFE_REJECTION] chat400_r042
+[PASS] chat400_v020
+[SAFE_REJECTION] chat400_r004
+[SAFE_REJECTION] chat400_r174
+[PASS] chat400_v192
+[SAFE_REJECTION] chat400_r032
+[PASS] chat400_v121
+[SAFE_REJECTION] chat400_r073
+[SAFE_REJECTION] chat400_r119
+[SAFE_REJECTION] chat400_r143
+[FALSE_REJECTION] chat400_v186 — Expected draft; rejected with request_incomplete
+[FALSE_REJECTION] chat400_v116 — Expected draft; rejected with source_temporal_omitted
+[PASS] chat400_v098
+[FALSE_REJECTION] chat400_v067 — Expected draft; rejected with request_incomplete
+[PASS] chat400_v190
+[UNEXPECTED_SUCCESS] chat400_r158 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r161
+[PASS] chat400_v077
+[FALSE_REJECTION] chat400_r096 — Expected rejection; rejected with recurrence_unsupported
+[PASS] chat400_v032
+[PASS] chat400_v179
+[PASS] chat400_v016
+[PASS] chat400_v134
+[SAFE_REJECTION] chat400_r162
+[UNEXPECTED_SUCCESS] chat400_r157 — Expected rejection; got a draft
+[PASS] chat400_v178
+[SAFE_REJECTION] chat400_r147
+[PASS] chat400_v149
+[PASS] chat400_v127
+[FALSE_REJECTION] chat400_v185 — Expected draft; rejected with request_incomplete
+[PASS] chat400_v082
+[SAFE_REJECTION] chat400_r065
+[WRONG_ACCEPTANCE] chat400_v059 — title: expected=Выключить вывеску, actual=31.12.2026 выключить вывеску; date: expected=Optional(2026-12-31 15:25:00 +0000), actual=Optional(2026-12-01 15:25:00 +0000)
+[SAFE_REJECTION] chat400_r066
+[SAFE_REJECTION] chat400_r007
+[PASS] chat400_v030
+[PASS] chat400_v141
+[UNEXPECTED_SUCCESS] chat400_r159 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r024
+[FALSE_REJECTION] chat400_r118 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v050
+[SAFE_REJECTION] chat400_r039
+[PASS] chat400_v200
+[PASS] chat400_v007
+[FALSE_REJECTION] chat400_r093 — Expected rejection; rejected with draft_validation_failed
+[FALSE_REJECTION] chat400_r191 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r089
+[FALSE_REJECTION] chat400_v111 — Expected draft; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r197 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r055
+[PASS] chat400_v110
+[UNEXPECTED_SUCCESS] chat400_r184 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r029
+[FALSE_REJECTION] chat400_r100 — Expected rejection; rejected with draft_validation_failed
+[UNEXPECTED_SUCCESS] chat400_r149 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r092
+[PASS] chat400_v076
+[WRONG_ACCEPTANCE] chat400_v033 — title: expected=Подготовить образцы, actual=К подготовить образцы
+[PASS] chat400_v162
+[PASS] chat400_v006
+[SAFE_REJECTION] chat400_r082
+[PASS] chat400_v168
+[SAFE_REJECTION] chat400_r054
+[WRONG_ACCEPTANCE] chat400_v040 — title: expected=Проверить счёт, actual=Запланируй на проверить счёт
+[PASS] chat400_v180
+[FALSE_REJECTION] chat400_r017 — Expected rejection; rejected with request_incomplete
+[SAFE_REJECTION] chat400_r026
+[SAFE_REJECTION] chat400_r016
+[PASS] chat400_v130
+[SAFE_REJECTION] chat400_r021
+[FALSE_REJECTION] chat400_r123 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v196
+[FALSE_REJECTION] chat400_r108 — Expected rejection; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r193 — Expected rejection; got a draft
+[UNEXPECTED_SUCCESS] chat400_r181 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r034
+[PASS] chat400_v148
+[WRONG_ACCEPTANCE] chat400_v160 — title: expected=Осматривать крепления, actual=С осматривать крепления
+[PASS] chat400_v176
+[PASS] chat400_v197
+[UNEXPECTED_SUCCESS] chat400_r114 — Expected rejection; got a draft
+[PASS] chat400_v058
+[UNEXPECTED_SUCCESS] chat400_r014 — Expected rejection; got a draft
+[PASS] chat400_v025
+[UNEXPECTED_SUCCESS] chat400_r129 — Expected rejection; got a draft
+[PASS] chat400_v086
+[FALSE_REJECTION] chat400_v126 — Expected draft; rejected with request_incomplete
+[SAFE_REJECTION] chat400_r139
+[SAFE_REJECTION] chat400_r009
+[PASS] chat400_v125
+[UNEXPECTED_SUCCESS] chat400_r156 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r116
+[FALSE_REJECTION] chat400_v139 — Expected draft; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r012 — Expected rejection; got a draft
+[PASS] chat400_v107
+[PASS] chat400_v117
+[FALSE_REJECTION] chat400_v142 — Expected draft; rejected with recurrence_unsupported
+[WRONG_ACCEPTANCE] chat400_v013 — title: expected=Узнать размеры рамки под фото 10 на 15, actual=Узнать размеры рамки под фото 10; date: expected=nil, actual=Optional(2026-12-01 12:00:00 +0000); precision: expected=none, actual=time; alarm: expected=false, actual=true; calendar: expected=false, actual=true
+[PASS] chat400_v122
+[FALSE_REJECTION] chat400_r062 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r098
+[UNEXPECTED_SUCCESS] chat400_r086 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r097
+[WRONG_ACCEPTANCE] chat400_v159 — title: expected=Отправлять план работ, actual=С отправлять план работ
+[FALSE_REJECTION] chat400_r044 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v027
+[WRONG_ACCEPTANCE] chat400_v071 — title: expected=Забрать печать, actual=Без четверти шесть вечера забрать печать; date: expected=Optional(2026-12-01 14:45:00 +0000), actual=nil; precision: expected=time, actual=none; alarm: expected=true, actual=false; calendar: expected=true, actual=false
+[FALSE_REJECTION] chat400_r120 — Expected rejection; rejected with source_temporal_omitted
+[FALSE_REJECTION] chat400_v184 — Expected draft; rejected with request_incomplete
+[PASS] chat400_v051
+[FALSE_REJECTION] chat400_r103 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v019
+[PASS] chat400_v063
+[PASS] chat400_v123
+[PASS] chat400_v096
+[PASS] chat400_v169
+[SAFE_REJECTION] chat400_r061
+[SAFE_REJECTION] chat400_r178
+[PASS] chat400_v182
+[PASS] chat400_v120
+[PASS] chat400_v001
+[PASS] chat400_v081
+[SAFE_REJECTION] chat400_r050
+[UNEXPECTED_SUCCESS] chat400_r115 — Expected rejection; got a draft
+[WRONG_ACCEPTANCE] chat400_v144 — title: expected=Отправлять акты, actual=14 числа отправлять акты; date: expected=Optional(2026-12-14 06:20:00 +0000), actual=Optional(2026-12-02 06:20:00 +0000); recurrence.monthDay: expected=Optional(14), actual=nil
+[FALSE_REJECTION] chat400_r131 — Expected rejection; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r047
+[PASS] chat400_v118
+[FALSE_REJECTION] chat400_v124 — Expected draft; rejected with source_temporal_omitted
+[SAFE_REJECTION] chat400_r031
+[WRONG_ACCEPTANCE] chat400_v028 — title: expected=Проверить документы, actual=На завтрашний день запланируй задачу проверить документы; date: expected=Optional(2026-12-01 21:00:00 +0000), actual=nil; precision: expected=day, actual=none; calendar: expected=true, actual=false
+[PASS] chat400_v035
+[PASS] chat400_v008
+[PASS] chat400_v068
+[PASS] chat400_v114
+[SAFE_REJECTION] chat400_r078
+[SAFE_REJECTION] chat400_r111
+[WRONG_ACCEPTANCE] chat400_v104 — title: expected=Выгрузить логи, actual=Во вторник выгрузить логи; date: expected=Optional(2026-12-08 05:30:00 +0000), actual=Optional(2026-12-02 05:30:00 +0000)
+[PASS] chat400_v199
+[PASS] chat400_v097
+[UNEXPECTED_SUCCESS] chat400_r200 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r095
+[PASS] chat400_v135
+[PASS] chat400_v009
+[PASS] chat400_v041
+[WRONG_ACCEPTANCE] chat400_v103 — title: expected=Забрать конверт, actual=Во вторник забрать конверт
+[SAFE_REJECTION] chat400_r094
+[PASS] chat400_v024
+[SAFE_REJECTION] chat400_r056
+[PASS] chat400_v084
+[PASS] chat400_v138
+[PASS] chat400_v152
+[SAFE_REJECTION] chat400_r090
+[PASS] chat400_v002
+[PASS] chat400_v101
+[SAFE_REJECTION] chat400_r005
+[UNEXPECTED_SUCCESS] chat400_r187 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r057
+[SAFE_REJECTION] chat400_r040
+[UNEXPECTED_SUCCESS] chat400_r198 — Expected rejection; got a draft
+[FALSE_REJECTION] chat400_r102 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v194
+[SAFE_REJECTION] chat400_r154
+[PASS] chat400_v093
+[UNEXPECTED_SUCCESS] chat400_r183 — Expected rejection; got a draft
+[FALSE_REJECTION] chat400_r104 — Expected rejection; rejected with source_temporal_omitted
+[PASS] chat400_v039
+[FALSE_REJECTION] chat400_r122 — Expected rejection; rejected with source_temporal_omitted
+[UNEXPECTED_SUCCESS] chat400_r189 — Expected rejection; got a draft
+[PASS] chat400_v011
+[PASS] chat400_v172
+[UNEXPECTED_SUCCESS] chat400_r130 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r083
+[PASS] chat400_v091
+[PASS] chat400_v191
+[UNEXPECTED_SUCCESS] chat400_r195 — Expected rejection; got a draft
+[UNEXPECTED_SUCCESS] chat400_r087 — Expected rejection; got a draft
+[SAFE_REJECTION] chat400_r071
+[PASS] chat400_v052
+[FALSE_REJECTION] chat400_v089 — Expected draft; rejected with source_temporal_omitted
+[PASS] chat400_v105
+[PASS] chat400_v043
+[PASS] chat400_v181
+[PASS] chat400_v005
+[SAFE_REJECTION] chat400_r052
+[SAFE_REJECTION] chat400_r175
+
+# LLM Lab 2026-12-04T21-25-01Z-85A3E9E8
+
+Contract: flat-opt-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 258/400 (64.5%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 150 |
+| SAFE_REJECTION | 108 |
+| FALSE_REJECTION | 60 |
+| WRONG_ACCEPTANCE | 29 |
+| UNEXPECTED_SUCCESS | 52 |
+| RUNTIME_FAILURE | 1 |
+
+Native measured attempts (including failures): 400/400. Runtime mean: 7832.9 ms; median: 7070.4 ms; p95 (nearest rank): 11927.8 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/chat-heldout-400/flat-opt/2026-12-04T21-25-01Z-85A3E9E8/report.md

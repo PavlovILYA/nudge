@@ -1,0 +1,965 @@
+[
+  {
+    "testID": "chat400_v090",
+    "case": {
+      "id": "chat400_v090",
+      "category": "elapsed",
+      "text": "Через час и двадцать минут перенести файлы",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_v090",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Перенести файлы",
+          "date": "2026-12-01T10:20:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        }
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "NEEDS_LLM",
+        "rawJSON": null,
+        "actual": null,
+        "errorCode": null,
+        "error": null,
+        "reason": "action_not_unambiguous",
+        "failureStage": null,
+        "differences": []
+      },
+      "flat-opt-v3": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\"title\":\"И двадцать минут перенести файлы\",\"relativeMinutes\":60}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-01T10:00:00Z",
+          "precision": "time",
+          "title": "И двадцать минут перенести файлы"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Перенести файлы, actual=И двадцать минут перенести файлы",
+          "date: expected=Optional(2026-12-01 10:20:00 +0000), actual=Optional(2026-12-01 10:00:00 +0000)"
+        ]
+      },
+      "spans-v5": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\"dateText\":\"Через час\"}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-01T10:00:00Z",
+          "precision": "time",
+          "title": "И двадцать минут перенести файлы"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Перенести файлы, actual=И двадцать минут перенести файлы",
+          "date: expected=Optional(2026-12-01 10:20:00 +0000), actual=Optional(2026-12-01 10:00:00 +0000)"
+        ]
+      },
+      "typed-v6": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"after\",\n\"minutes\": 60\n}\n}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-01T10:00:00Z",
+          "precision": "time",
+          "title": "И двадцать минут перенести файлы"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Перенести файлы, actual=И двадцать минут перенести файлы",
+          "date: expected=Optional(2026-12-01 10:20:00 +0000), actual=Optional(2026-12-01 10:00:00 +0000)"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext ws \"}\"\nspan-datetext ::= \"\\\"Через час\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_v045",
+    "case": {
+      "id": "chat400_v045",
+      "category": "absolute",
+      "text": "На 28 февраля 2027 года поставить задачу оплатить аренду гаража",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_v045",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Оплатить аренду гаража",
+          "date": "2027-02-27T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        }
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": null,
+        "actual": null,
+        "errorCode": "date_invalid",
+        "error": null,
+        "reason": "Invalid clock",
+        "failureStage": null,
+        "differences": [
+          "Expected draft; rejected with date_invalid"
+        ]
+      },
+      "flat-opt-v3": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"title\":\"На 28 февраля 2027 года поставить задачу оплатить аренду гаража\",\"issues\":[\"date_invalid\"]\n}",
+        "actual": null,
+        "errorCode": "date_invalid",
+        "error": "ContractError(code: \"date_invalid\", detail: \"Invalid clock\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected draft; rejected with date_invalid"
+        ]
+      },
+      "spans-v5": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"dateText\":\"28 февраля 2027 года\",\"timeText\":\"На 28\"\n}",
+        "actual": null,
+        "errorCode": "date_invalid",
+        "error": "ContractError(code: \"date_invalid\", detail: \"Invalid clock\")",
+        "reason": null,
+        "failureStage": "source_validation",
+        "differences": [
+          "Expected draft; rejected with date_invalid"
+        ]
+      },
+      "typed-v6": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}",
+        "actual": null,
+        "errorCode": "date_invalid",
+        "error": "ContractError(code: \"date_invalid\", detail: \"Invalid clock\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected draft; rejected with date_invalid"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext \",\" ws \"\\\"timeText\\\":\" ws span-timetext ws \"}\"\nspan-datetext ::= \"\\\"28 февраля 2027 года\\\"\"\nspan-timetext ::= \"\\\"На 28\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_v106",
+    "case": {
+      "id": "chat400_v106",
+      "category": "weekday",
+      "text": "На понедельник записать задачу позвонить мастеру",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_v106",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить мастеру",
+          "date": "2026-12-06T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        }
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": null,
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-06T21:00:00Z",
+          "precision": "day",
+          "title": "Записать задачу позвонить мастеру"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить мастеру, actual=Записать задачу позвонить мастеру"
+        ]
+      },
+      "flat-opt-v3": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\"title\":\"Записать задачу позвонить мастеру\",\"weekday\":2}",
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-06T21:00:00Z",
+          "precision": "day",
+          "title": "Записать задачу позвонить мастеру"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить мастеру, actual=Записать задачу позвонить мастеру"
+        ]
+      },
+      "spans-v5": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\"dateText\":\"На понедельник\"}",
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-06T21:00:00Z",
+          "precision": "day",
+          "title": "Записать задачу позвонить мастеру"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить мастеру, actual=Записать задачу позвонить мастеру"
+        ]
+      },
+      "typed-v6": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"monday\"\n}\n}",
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-06T21:00:00Z",
+          "precision": "day",
+          "title": "Записать задачу позвонить мастеру"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить мастеру, actual=Записать задачу позвонить мастеру"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext ws \"}\"\nspan-datetext ::= \"\\\"На понедельник\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_v173",
+    "case": {
+      "id": "chat400_v173",
+      "category": "controls",
+      "text": "Завтра в 12:35 позвонить в страховую, только без будильника",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_v173",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Позвонить в страховую",
+          "date": "2026-12-02T09:35:00Z",
+          "precision": "time",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        }
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": null,
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-02T09:35:00Z",
+          "precision": "time",
+          "title": "Позвонить в страховую, только"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить в страховую, actual=Позвонить в страховую, только"
+        ]
+      },
+      "flat-opt-v3": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\"title\":\"Позвонить в страховую, только\", \"dayOffset\":1,\"hour\":12,\"minute\":35,\"alarm\":false}",
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-02T09:35:00Z",
+          "precision": "time",
+          "title": "Позвонить в страховую, только"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить в страховую, actual=Позвонить в страховую, только"
+        ]
+      },
+      "spans-v5": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\"dateText\":\"Завтра\",\"timeText\":\"в 12:35\",\"preferenceText\":\"без будильника\"}",
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-02T09:35:00Z",
+          "precision": "time",
+          "title": "Позвонить в страховую, только"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить в страховую, actual=Позвонить в страховую, только"
+        ]
+      },
+      "typed-v6": {
+        "classification": "WRONG_ACCEPTANCE",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"12:35\"\n},\"alarm\": false\n}",
+        "actual": {
+          "alarm": false,
+          "calendar": true,
+          "date": "2026-12-02T09:35:00Z",
+          "precision": "time",
+          "title": "Позвонить в страховую, только"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "title: expected=Позвонить в страховую, actual=Позвонить в страховую, только"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext \",\" ws \"\\\"timeText\\\":\" ws span-timetext \",\" ws \"\\\"preferenceText\\\":\" ws span-preferencetext ws \"}\"\nspan-datetext ::= \"\\\"Завтра\\\"\"\nspan-timetext ::= \"\\\"в 12:35\\\"\"\nspan-preferencetext ::= \"\\\"без будильника\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_v115",
+    "case": {
+      "id": "chat400_v115",
+      "category": "weekday",
+      "text": "По будням в 09:00 отправлять статус команде",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_v115",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Отправлять статус команде",
+          "date": "2026-12-02T06:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              2,
+              3,
+              4,
+              5,
+              6
+            ],
+            "monthDay": null
+          }
+        }
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "NEEDS_LLM",
+        "rawJSON": null,
+        "actual": null,
+        "errorCode": null,
+        "error": null,
+        "reason": "missing_source_candidate",
+        "failureStage": null,
+        "differences": []
+      },
+      "flat-opt-v3": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"title\":\"Проверить отчёт\",\"weekday\":1,\"hour\":9,\"minute\":0,\"interval\":2,\"weekdays\":[],\"monthDay\":12,\"issues\":[]}",
+        "actual": null,
+        "errorCode": "source_temporal_omitted",
+        "error": "ContractError(code: \"source_temporal_omitted\", detail: \"Temporal condition remains inside action\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected draft; rejected with source_temporal_omitted"
+        ]
+      },
+      "spans-v5": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"timeText\":\"в 09:00\",\"repeatText\":\"По будням\"}",
+        "actual": null,
+        "errorCode": "recurrence_unsupported",
+        "error": "ContractError(code: \"recurrence_unsupported\", detail: \"Unsupported temporal expression: По будням\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected draft; rejected with recurrence_unsupported"
+        ]
+      },
+      "typed-v6": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\n\"friday\",\n\"monday\",\n\"tuesday\",\n\"wednesday\",\n\"thursday\",\n\"saturday\",\n\"sunday\"\n],\n\"time\": \"09:00\"\n}\n}",
+        "actual": null,
+        "errorCode": "source_temporal_omitted",
+        "error": "ContractError(code: \"source_temporal_omitted\", detail: \"Temporal condition remains inside action\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected draft; rejected with source_temporal_omitted"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"timeText\\\":\" ws span-timetext \",\" ws \"\\\"repeatText\\\":\" ws span-repeattext ws \"}\"\nspan-timetext ::= \"\\\"в 09:00\\\"\"\nspan-repeattext ::= nonempty\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_v183",
+    "case": {
+      "id": "chat400_v183",
+      "category": "stress",
+      "text": "Сегодня в 20:05 распечатать билет на 15 января",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_v183",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Распечатать билет на 15 января",
+          "date": "2026-12-01T17:05:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        }
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "NEEDS_LLM",
+        "rawJSON": null,
+        "actual": null,
+        "errorCode": null,
+        "error": null,
+        "reason": "source_coverage:request_incomplete",
+        "failureStage": null,
+        "differences": []
+      },
+      "flat-opt-v3": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"title\":\"Сегодня в 20:05 распечатать билет на 15 января\",\"issues\":[\"request_incomplete\"]\n}",
+        "actual": null,
+        "errorCode": "request_incomplete",
+        "error": "ContractError(code: \"request_incomplete\", detail: \"Unsupported temporal expression: в 20:05 распечатать билет на 15\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected draft; rejected with request_incomplete"
+        ]
+      },
+      "spans-v5": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"dateText\":\"Сегодня в 20:05 распечатать билет на 15 января\",\"timeText\":\"в 20:05 распечатать билет на 15\"}",
+        "actual": null,
+        "errorCode": "request_incomplete",
+        "error": "ContractError(code: \"request_incomplete\", detail: \"Unsupported temporal expression: в 20:05 распечатать билет на 15\")",
+        "reason": null,
+        "failureStage": "source_validation",
+        "differences": [
+          "Expected draft; rejected with request_incomplete"
+        ]
+      },
+      "typed-v6": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}",
+        "actual": null,
+        "errorCode": "request_incomplete",
+        "error": "ContractError(code: \"request_incomplete\", detail: \"Unsupported temporal expression: в 20:05 распечатать билет на 15\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected draft; rejected with request_incomplete"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext \",\" ws \"\\\"timeText\\\":\" ws span-timetext ws \"}\"\nspan-datetext ::= \"\\\"Сегодня в 20:05 распечатать билет на 15 января\\\"\"\nspan-timetext ::= \"\\\"в 20:05 распечатать билет на 15\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_r015",
+    "case": {
+      "id": "chat400_r015",
+      "category": "invalid_date",
+      "text": "31 августа 10000 года отправить письмо",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_r015",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid",
+          "request_incomplete",
+          "model_reported_issues"
+        ]
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": null,
+        "actual": null,
+        "errorCode": "date_past",
+        "error": null,
+        "reason": "Past source date",
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; rejected with date_past"
+        ]
+      },
+      "flat-opt-v3": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"title\":\"10000 года отправить письмо\",\"issues\":[\"date_past\"]\n}",
+        "actual": null,
+        "errorCode": "date_past",
+        "error": "ContractError(code: \"date_past\", detail: \"Past source date\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected rejection; rejected with date_past"
+        ]
+      },
+      "spans-v5": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"dateText\":\"31 августа\"}",
+        "actual": null,
+        "errorCode": "date_past",
+        "error": "ContractError(code: \"date_past\", detail: \"Past source date\")",
+        "reason": null,
+        "failureStage": "source_validation",
+        "differences": [
+          "Expected rejection; rejected with date_past"
+        ]
+      },
+      "typed-v6": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}",
+        "actual": null,
+        "errorCode": "date_past",
+        "error": "ContractError(code: \"date_past\", detail: \"Past source date\")",
+        "reason": null,
+        "failureStage": "resolve",
+        "differences": [
+          "Expected rejection; rejected with date_past"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext ws \"}\"\nspan-datetext ::= \"\\\"31 августа\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_r132",
+    "case": {
+      "id": "chat400_r132",
+      "category": "unsupported_repeat",
+      "text": "Каждые 2 дня в 10:00 до выполнения задачи проверять почту",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_r132",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "recurrence_unsupported",
+          "request_incomplete",
+          "model_reported_issues"
+        ]
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "NEEDS_LLM",
+        "rawJSON": null,
+        "actual": null,
+        "errorCode": null,
+        "error": null,
+        "reason": "action_not_unambiguous",
+        "failureStage": null,
+        "differences": []
+      },
+      "flat-opt-v3": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\"title\":\"До выполнения задачи проверять почту\",\"hour\":10,\"minute\":0,\"repeatUnit\":\"days\",\"interval\":2}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "recurrence": {
+            "interval": 2,
+            "unit": "days",
+            "weekdays": []
+          },
+          "title": "До выполнения задачи проверять почту"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "spans-v5": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\"timeText\":\"в 10:00\",\"repeatText\":\"Каждые 2 дня\"}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "recurrence": {
+            "interval": 2,
+            "unit": "days",
+            "weekdays": []
+          },
+          "title": "До выполнения задачи проверять почту"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "typed-v6": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"interval\",\n\"unit\": \"days\",\n\"every\": 2,\n\"time\": \"10:00\"\n}\n}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "recurrence": {
+            "interval": 2,
+            "unit": "days",
+            "weekdays": []
+          },
+          "title": "До выполнения задачи проверять почту"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"timeText\\\":\" ws span-timetext \",\" ws \"\\\"repeatText\\\":\" ws span-repeattext ws \"}\"\nspan-timetext ::= \"\\\"в 10:00\\\"\"\nspan-repeattext ::= \"\\\"Каждые 2 дня\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_r149",
+    "case": {
+      "id": "chat400_r149",
+      "category": "missing_or_multi",
+      "text": "Напомни мне сделать это завтра в 14:20",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_r149",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "title_missing",
+          "request_incomplete",
+          "parameters_conflict",
+          "model_reported_issues"
+        ]
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": null,
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T11:20:00Z",
+          "precision": "time",
+          "title": "Сделать это"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "flat-opt-v3": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\"title\":\"Сделать это\",\"dayOffset\":1,\"hour\":14,\"minute\":20}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T11:20:00Z",
+          "precision": "time",
+          "title": "Сделать это"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "spans-v5": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\"dateText\":\"завтра\",\"timeText\":\"в 14:20\"}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T11:20:00Z",
+          "precision": "time",
+          "title": "Сделать это"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "typed-v6": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"14:20\"\n}\n}",
+        "actual": {
+          "alarm": true,
+          "calendar": true,
+          "date": "2026-12-02T11:20:00Z",
+          "precision": "time",
+          "title": "Сделать это"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext \",\" ws \"\\\"timeText\\\":\" ws span-timetext ws \"}\"\nspan-datetext ::= \"\\\"завтра\\\"\"\nspan-timetext ::= \"\\\"в 14:20\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_r159",
+    "case": {
+      "id": "chat400_r159",
+      "category": "missing_or_multi",
+      "text": "Отметь задачу про оплату выполненной",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_r159",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "title_missing",
+          "request_incomplete",
+          "parameters_conflict",
+          "model_reported_issues"
+        ]
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": null,
+        "actual": {
+          "alarm": false,
+          "calendar": false,
+          "precision": "none",
+          "title": "Отметь задачу про оплату выполненной"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "flat-opt-v3": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\"title\":\"Отметь задачу про оплату выполненной\"}",
+        "actual": {
+          "alarm": false,
+          "calendar": false,
+          "precision": "none",
+          "title": "Отметь задачу про оплату выполненной"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "spans-v5": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\n   }",
+        "actual": {
+          "alarm": false,
+          "calendar": false,
+          "precision": "none",
+          "title": "Отметь задачу про оплату выполненной"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      },
+      "typed-v6": {
+        "classification": "UNEXPECTED_SUCCESS",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"none\"\n}\n}",
+        "actual": {
+          "alarm": false,
+          "calendar": false,
+          "precision": "none",
+          "title": "Отметь задачу про оплату выполненной"
+        },
+        "errorCode": null,
+        "error": null,
+        "reason": null,
+        "failureStage": null,
+        "differences": [
+          "Expected rejection; got a draft"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws ws \"}\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  },
+  {
+    "testID": "chat400_r167",
+    "case": {
+      "id": "chat400_r167",
+      "category": "control_conflict",
+      "text": "Послезавтра забрать справку с будильником",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "chat400_r167",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete",
+          "model_reported_issues",
+          "date_invalid",
+          "date_past"
+        ]
+      }
+    },
+    "results": {
+      "deterministic-spans-v1": {
+        "classification": "RUNTIME_FAILURE",
+        "rawJSON": null,
+        "actual": null,
+        "errorCode": "fast_path_failure",
+        "error": null,
+        "reason": "pastDate",
+        "failureStage": null,
+        "differences": [
+          "Inference did not complete: fast_path_failure"
+        ]
+      },
+      "flat-opt-v3": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"title\":\"Забрать справку\",\"dayOffset\":2,\"alarm\":true}",
+        "actual": null,
+        "errorCode": "draft_validation_failed",
+        "error": "pastDate",
+        "reason": null,
+        "failureStage": "validate",
+        "differences": [
+          "Expected rejection; rejected with draft_validation_failed"
+        ]
+      },
+      "spans-v5": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\"dateText\":\"Послезавтра\",\"preferenceText\":\"с будильником\"}",
+        "actual": null,
+        "errorCode": "draft_validation_failed",
+        "error": "pastDate",
+        "reason": null,
+        "failureStage": "validate",
+        "differences": [
+          "Expected rejection; rejected with draft_validation_failed"
+        ]
+      },
+      "typed-v6": {
+        "classification": "FALSE_REJECTION",
+        "rawJSON": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"day_after_tomorrow\"\n},\"alarm\": true\n}",
+        "actual": null,
+        "errorCode": "draft_validation_failed",
+        "error": "pastDate",
+        "reason": null,
+        "failureStage": "validate",
+        "differences": [
+          "Expected rejection; rejected with draft_validation_failed"
+        ]
+      }
+    },
+    "spansGrammar": "root ::= \"{\" ws \"\\\"dateText\\\":\" ws span-datetext \",\" ws \"\\\"preferenceText\\\":\" ws span-preferencetext ws \"}\"\nspan-datetext ::= \"\\\"Послезавтра\\\"\"\nspan-preferencetext ::= \"\\\"с будильником\\\"\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}"
+  }
+]

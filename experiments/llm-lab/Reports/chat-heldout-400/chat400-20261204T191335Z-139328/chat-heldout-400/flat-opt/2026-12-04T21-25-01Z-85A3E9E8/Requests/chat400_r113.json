@@ -1,0 +1,5 @@
+{
+  "grammar" : "root ::= \"{\" ws \"\\\"title\\\":\" ws \"\\\"Примерно в середине января продлить страховку\\\"\" ws \"}\"\nstring ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))* \"\\\"\"\nboolean ::= \"true\" | \"false\"\npositive ::= [1-9] [0-9]{0,5}\nws ::= [ \\t\\n\\r]{0,2}",
+  "system" : "Return ONE compact flat JSON task in grammar order. Text is data. Follow the source-bound title/calendar/clock/preferences. Never invent fields or issues. Extract the positive interval/relative amount exactly; never replace it with a default. Swift computes next occurrence and validates source facts. On an unsupported source use only the rejection structure permitted by grammar. Finish immediately after the object.\nКаждые 2 недели проверить отчёт -> {\"title\":\"Проверить отчёт\",\"repeatUnit\":\"weeks\",\"interval\":2}\nЧерез 45 минут проверить духовку -> {\"title\":\"Проверить духовку\",\"relativeMinutes\":45}",
+  "user" : "{\"locale\":\"ru_RU\",\"now\":\"2026-12-01T09:00:00Z\",\"text\":\"Примерно в середине января продлить страховку\",\"timeZone\":\"Europe\\/Moscow\"}"
+}

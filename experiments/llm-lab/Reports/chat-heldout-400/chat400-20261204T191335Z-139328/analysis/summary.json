@@ -1,0 +1,1507 @@
+{
+  "fastPath": {
+    "cases": 400,
+    "routes": {
+      "needsLLM": 186,
+      "draft": 129,
+      "technical_failure": 4,
+      "rejected": 81
+    },
+    "classifications": {
+      "NEEDS_LLM": 186,
+      "WRONG_ACCEPTANCE": 2,
+      "RUNTIME_FAILURE": 4,
+      "PASS": 125,
+      "SAFE_REJECTION": 79,
+      "FALSE_REJECTION": 2,
+      "UNEXPECTED_SUCCESS": 2
+    },
+    "handledWithoutLLM": 210,
+    "coverage": 0.525,
+    "needsLLM": 186,
+    "needsLLMRate": 0.465,
+    "accuracyAmongHandled": 0.9714285714285714,
+    "decisionMeanMS": 56.265661395,
+    "decisionMedianMS": 56.9209235,
+    "decisionP95MS": 104.380691,
+    "nativeCalls": 0,
+    "inputTokens": 0,
+    "outputTokens": 0,
+    "rssBytesMeanSampledPeakMiB": 56.719208984375,
+    "rssBytesMaxSampledMiB": 103.45703125,
+    "footprintBytesMeanSampledPeakMiB": 74.762451171875,
+    "footprintBytesMaxSampledMiB": 145.18359375
+  },
+  "native": {
+    "flat-opt-v3": {
+      "successfulNativeCalls": 150,
+      "meanSuccessfulLatencyMS": 7625.481511173333,
+      "medianSuccessfulLatencyMS": 7182.4475015,
+      "p95SuccessfulLatencyMS": 11712.055794,
+      "acceptedNativeCalls": 231,
+      "meanAcceptedLatencyMS": 7678.986838597402,
+      "medianAcceptedLatencyMS": 7296.137437,
+      "p95AcceptedLatencyMS": 11828.739117,
+      "rejectedNativeCalls": 169,
+      "meanRejectedLatencyMS": 8043.351041183432,
+      "medianRejectedLatencyMS": 6937.992517,
+      "p95RejectedLatencyMS": 12290.558671,
+      "nativeCalls": 400,
+      "attemptedRuntimeCalls": 400,
+      "nativeGenerationCalls": 400,
+      "completedNativeGenerations": 399,
+      "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+      "meanPreparationMS": 40.8658486475,
+      "PASS": 150,
+      "SAFE_REJECTION": 108,
+      "FALSE_REJECTION": 60,
+      "WRONG_ACCEPTANCE": 29,
+      "UNEXPECTED_SUCCESS": 52,
+      "RUNTIME_FAILURE": 1,
+      "attempts": 400,
+      "jsonSyntaxRate": 0.9975,
+      "schemaRate": 0.9975,
+      "meanLatencyMS": 7832.93071419,
+      "medianLatencyMS": 7070.4030035,
+      "p95LatencyMS": 11927.807072,
+      "meanEndToEndMS": 7942.1447997075,
+      "meanLoadMS": 3.77372464,
+      "meanPrefillMS": 3682.1231919425,
+      "meanGenerationMS": 4109.570873215,
+      "meanFirstTokenMS": 3780.909650685,
+      "meanSystemTokens": 127,
+      "meanInputTokens": 199.27,
+      "meanOutputTokens": 23.0525,
+      "meanResidentMB": 698.245,
+      "meanSwiftMS": 51.687388283208016,
+      "meanDecodeMS": 0.6009428521303258,
+      "meanResolveMS": 85.9817764135021,
+      "meanValidationMS": 0.025154619047619047,
+      "normalizations": 3,
+      "groundedSpans": 0,
+      "groundedButUnsupported": 0,
+      "groundedButUnsupportedRate": null,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {
+        "source_temporal_omitted": 37,
+        "draft_validation_failed": 6,
+        "request_incomplete": 28,
+        "date_invalid": 46,
+        "parameters_conflict": 21,
+        "date_past": 18,
+        "recurrence_unsupported": 7,
+        "title_missing": 5,
+        "runtime_timeout": 1
+      },
+      "fieldDifferences": {
+        "Expected draft; rejected with source_temporal_omitted": 10,
+        "title": 29,
+        "Expected rejection; rejected with draft_validation_failed": 6,
+        "Expected rejection; got a draft": 52,
+        "Expected rejection; rejected with source_temporal_omitted": 27,
+        "Expected draft; rejected with parameters_conflict": 2,
+        "date": 11,
+        "precision": 5,
+        "calendar": 5,
+        "Expected draft; rejected with request_incomplete": 7,
+        "Expected draft; rejected with date_invalid": 1,
+        "alarm": 3,
+        "Expected rejection; rejected with recurrence_unsupported": 3,
+        "Expected rejection; rejected with date_past": 1,
+        "Inference did not complete": 1,
+        "Expected rejection; rejected with request_incomplete": 2,
+        "Expected draft; rejected with recurrence_unsupported": 1,
+        "recurrence.monthDay": 1
+      },
+      "errorCategories": {
+        "semantic_processing": 58,
+        "title": 29,
+        "parameter_conflict": 2,
+        "calendar": 5,
+        "date": 9,
+        "alarm": 3,
+        "time": 4,
+        "runtime": 1,
+        "recurrence": 1
+      },
+      "rssBytesMeanSampledPeakMiB": 698.875556640625,
+      "rssBytesMaxSampledMiB": 811.109375,
+      "footprintBytesMeanSampledPeakMiB": 378.14294921875,
+      "footprintBytesMaxSampledMiB": 561.8671875
+    },
+    "spans-v5": {
+      "successfulNativeCalls": 150,
+      "meanSuccessfulLatencyMS": 7688.894599446667,
+      "medianSuccessfulLatencyMS": 7480.2229145,
+      "p95SuccessfulLatencyMS": 10599.338345,
+      "acceptedNativeCalls": 229,
+      "meanAcceptedLatencyMS": 7503.083102432314,
+      "medianAcceptedLatencyMS": 7238.091871,
+      "p95AcceptedLatencyMS": 10591.182538000001,
+      "rejectedNativeCalls": 171,
+      "meanRejectedLatencyMS": 8883.602579444445,
+      "medianRejectedLatencyMS": 8656.085281,
+      "p95RejectedLatencyMS": 12368.881976,
+      "nativeCalls": 400,
+      "attemptedRuntimeCalls": 400,
+      "nativeGenerationCalls": 400,
+      "completedNativeGenerations": 400,
+      "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+      "meanPreparationMS": 10.69667198,
+      "PASS": 150,
+      "SAFE_REJECTION": 117,
+      "FALSE_REJECTION": 54,
+      "WRONG_ACCEPTANCE": 28,
+      "UNEXPECTED_SUCCESS": 51,
+      "RUNTIME_FAILURE": 0,
+      "attempts": 400,
+      "jsonSyntaxRate": 1.0,
+      "schemaRate": 1.0,
+      "meanLatencyMS": 8093.255178855,
+      "medianLatencyMS": 7837.135801,
+      "p95LatencyMS": 11488.911112,
+      "meanEndToEndMS": 8137.8030093525,
+      "meanLoadMS": 2.490084135,
+      "meanPrefillMS": 4581.8520722775,
+      "meanGenerationMS": 3476.194005605,
+      "meanFirstTokenMS": 4686.8160319025,
+      "meanSystemTokens": 180,
+      "meanInputTokens": 252.27,
+      "meanOutputTokens": 16.6575,
+      "meanResidentMB": 682.5325,
+      "meanSwiftMS": 24.9807338625,
+      "meanDecodeMS": 0.3467018425,
+      "meanResolveMS": 24.6202577425,
+      "meanValidationMS": 0.023646828326180258,
+      "normalizations": 3,
+      "groundedSpans": 263,
+      "groundedButUnsupported": 37,
+      "groundedButUnsupportedRate": 0.14068441064638784,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {
+        "recurrence_unsupported": 15,
+        "title_missing": 19,
+        "draft_validation_failed": 4,
+        "request_incomplete": 31,
+        "span_ungrounded": 8,
+        "date_invalid": 45,
+        "parameters_conflict": 26,
+        "date_past": 18,
+        "source_temporal_omitted": 5
+      },
+      "fieldDifferences": {
+        "Expected draft; rejected with recurrence_unsupported": 5,
+        "title": 28,
+        "Expected draft; rejected with title_missing": 5,
+        "Expected rejection; rejected with draft_validation_failed": 4,
+        "Expected rejection; got a draft": 51,
+        "Expected rejection; rejected with span_ungrounded": 8,
+        "Expected draft; rejected with parameters_conflict": 3,
+        "Expected rejection; rejected with source_temporal_omitted": 5,
+        "Expected rejection; rejected with title_missing": 9,
+        "date": 11,
+        "precision": 5,
+        "calendar": 5,
+        "Expected draft; rejected with request_incomplete": 8,
+        "Expected draft; rejected with date_invalid": 1,
+        "alarm": 3,
+        "Expected rejection; rejected with recurrence_unsupported": 3,
+        "Expected rejection; rejected with date_past": 1,
+        "Expected rejection; rejected with request_incomplete": 2,
+        "recurrence.monthDay": 1
+      },
+      "errorCategories": {
+        "semantic_processing": 51,
+        "title": 28,
+        "parameter_conflict": 3,
+        "calendar": 5,
+        "date": 9,
+        "alarm": 3,
+        "time": 4,
+        "recurrence": 1
+      },
+      "rssBytesMeanSampledPeakMiB": 683.18681640625,
+      "rssBytesMaxSampledMiB": 749.234375,
+      "footprintBytesMeanSampledPeakMiB": 261.026015625,
+      "footprintBytesMaxSampledMiB": 316.81640625
+    },
+    "typed-v6": {
+      "successfulNativeCalls": 150,
+      "meanSuccessfulLatencyMS": 11400.133902053334,
+      "medianSuccessfulLatencyMS": 11131.6393985,
+      "p95SuccessfulLatencyMS": 14650.112904,
+      "acceptedNativeCalls": 230,
+      "meanAcceptedLatencyMS": 11364.224921991305,
+      "medianAcceptedLatencyMS": 11005.9826305,
+      "p95AcceptedLatencyMS": 15220.849289,
+      "rejectedNativeCalls": 170,
+      "meanRejectedLatencyMS": 11048.29137784706,
+      "medianRejectedLatencyMS": 10273.225984,
+      "p95RejectedLatencyMS": 15147.097681,
+      "nativeCalls": 400,
+      "attemptedRuntimeCalls": 400,
+      "nativeGenerationCalls": 400,
+      "completedNativeGenerations": 400,
+      "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+      "meanPreparationMS": 17.3595258525,
+      "PASS": 150,
+      "SAFE_REJECTION": 119,
+      "FALSE_REJECTION": 51,
+      "WRONG_ACCEPTANCE": 29,
+      "UNEXPECTED_SUCCESS": 51,
+      "RUNTIME_FAILURE": 0,
+      "attempts": 400,
+      "jsonSyntaxRate": 1.0,
+      "schemaRate": 0.995,
+      "meanLatencyMS": 11229.95316573,
+      "medianLatencyMS": 10651.8590585,
+      "p95LatencyMS": 15147.097681,
+      "meanEndToEndMS": 11285.2777820275,
+      "meanLoadMS": 2.12234028,
+      "meanPrefillMS": 6181.26175063,
+      "meanGenerationMS": 5008.96025633,
+      "meanFirstTokenMS": 6280.1869307025,
+      "meanSystemTokens": 309,
+      "meanInputTokens": 381.27,
+      "meanOutputTokens": 29.8575,
+      "meanResidentMB": 684.2075,
+      "meanSwiftMS": 30.59816824,
+      "meanDecodeMS": 0.513013035,
+      "meanResolveMS": 30.226274218592966,
+      "meanValidationMS": 0.017115141025641024,
+      "normalizations": 3,
+      "groundedSpans": 0,
+      "groundedButUnsupported": 0,
+      "groundedButUnsupportedRate": null,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {
+        "source_temporal_omitted": 30,
+        "draft_validation_failed": 4,
+        "request_incomplete": 38,
+        "date_invalid": 47,
+        "parameters_conflict": 21,
+        "date_past": 18,
+        "recurrence_unsupported": 7,
+        "title_missing": 5
+      },
+      "fieldDifferences": {
+        "Expected draft; rejected with source_temporal_omitted": 10,
+        "title": 29,
+        "Expected rejection; rejected with draft_validation_failed": 4,
+        "Expected rejection; got a draft": 51,
+        "Expected rejection; rejected with source_temporal_omitted": 20,
+        "Expected draft; rejected with parameters_conflict": 2,
+        "date": 11,
+        "precision": 5,
+        "calendar": 5,
+        "Expected draft; rejected with request_incomplete": 7,
+        "Expected draft; rejected with date_invalid": 1,
+        "alarm": 3,
+        "Expected rejection; rejected with recurrence_unsupported": 3,
+        "Expected rejection; rejected with date_past": 1,
+        "Expected rejection; rejected with request_incomplete": 2,
+        "Expected draft; rejected with recurrence_unsupported": 1,
+        "recurrence.monthDay": 1
+      },
+      "errorCategories": {
+        "semantic_processing": 49,
+        "title": 29,
+        "parameter_conflict": 2,
+        "calendar": 5,
+        "date": 9,
+        "alarm": 3,
+        "time": 4,
+        "recurrence": 1
+      },
+      "rssBytesMeanSampledPeakMiB": 684.7804296875,
+      "rssBytesMaxSampledMiB": 796.90625,
+      "footprintBytesMeanSampledPeakMiB": 289.56955078125,
+      "footprintBytesMaxSampledMiB": 378.15234375
+    }
+  },
+  "byCategory": {
+    "deterministic-spans-v1": {
+      "absolute": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 8,
+          "PASS": 11,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 65.07152435
+      },
+      "ambiguous": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 18,
+          "SAFE_REJECTION": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 38.6000457
+      },
+      "clock": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 13,
+          "NEEDS_LLM": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 78.6081689
+      },
+      "conflicting_schedule": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 15,
+          "SAFE_REJECTION": 5
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 31.8235985
+      },
+      "control_conflict": {
+        "cases": 20,
+        "classifications": {
+          "RUNTIME_FAILURE": 4,
+          "NEEDS_LLM": 5,
+          "SAFE_REJECTION": 11
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 44.6455001
+      },
+      "controls": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 1,
+          "PASS": 18,
+          "NEEDS_LLM": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 90.6183907
+      },
+      "elapsed": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 5,
+          "PASS": 15
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 83.21857715
+      },
+      "interval": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 16,
+          "NEEDS_LLM": 4
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 82.9986787
+      },
+      "invalid_clock": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 18,
+          "NEEDS_LLM": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 23.588448800000002
+      },
+      "invalid_date": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 13,
+          "NEEDS_LLM": 6,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 26.09975755
+      },
+      "invalid_interval": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 7,
+          "SAFE_REJECTION": 13
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 23.7205753
+      },
+      "missing_or_multi": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 18,
+          "UNEXPECTED_SUCCESS": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 52.4426109
+      },
+      "monthly": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 11,
+          "PASS": 9
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 74.40185105
+      },
+      "past": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 3,
+          "SAFE_REJECTION": 17
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 19.1065672
+      },
+      "relative_day": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 14,
+          "NEEDS_LLM": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 76.79008735
+      },
+      "stress": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 13,
+          "PASS": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 57.9010493
+      },
+      "undated": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 11,
+          "NEEDS_LLM": 9
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 71.6096719
+      },
+      "unsupported_condition": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 20
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 59.37679635
+      },
+      "unsupported_repeat": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 20
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 41.50386395
+      },
+      "weekday": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 8,
+          "WRONG_ACCEPTANCE": 1,
+          "PASS": 11
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 83.18746415
+      }
+    },
+    "flat-opt-v3": {
+      "absolute": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 3,
+          "FALSE_REJECTION": 4,
+          "PASS": 13
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8446.1582119
+      },
+      "ambiguous": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 9,
+          "SAFE_REJECTION": 4,
+          "UNEXPECTED_SUCCESS": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 9,
+        "meanDecisionOrInferenceMS": 5908.1806695
+      },
+      "clock": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 15,
+          "WRONG_ACCEPTANCE": 4,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 7494.8205259
+      },
+      "conflicting_schedule": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 13,
+          "FALSE_REJECTION": 5,
+          "UNEXPECTED_SUCCESS": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 5,
+        "meanDecisionOrInferenceMS": 9410.8853138
+      },
+      "control_conflict": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 5,
+          "SAFE_REJECTION": 13,
+          "UNEXPECTED_SUCCESS": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 5,
+        "meanDecisionOrInferenceMS": 7980.51831845
+      },
+      "controls": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 2,
+          "PASS": 18
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8543.0719754
+      },
+      "elapsed": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 3,
+          "PASS": 16,
+          "WRONG_ACCEPTANCE": 1
+        },
+        "falseRejectionValid": 3,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 6063.4274448
+      },
+      "interval": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 16,
+          "FALSE_REJECTION": 4
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 7041.57196735
+      },
+      "invalid_clock": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 18,
+          "UNEXPECTED_SUCCESS": 1,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 8093.92561365
+      },
+      "invalid_date": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 13,
+          "UNEXPECTED_SUCCESS": 5,
+          "FALSE_REJECTION": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 7192.9560311000005
+      },
+      "invalid_interval": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 6,
+          "SAFE_REJECTION": 14
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 6,
+        "meanDecisionOrInferenceMS": 6351.1501722
+      },
+      "missing_or_multi": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 10,
+          "UNEXPECTED_SUCCESS": 9,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 8224.2380612
+      },
+      "monthly": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 9,
+          "PASS": 10,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 9585.1477161
+      },
+      "past": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 3,
+          "SAFE_REJECTION": 17
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 6917.1086741
+      },
+      "relative_day": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 14,
+          "WRONG_ACCEPTANCE": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 7053.8148404
+      },
+      "stress": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "PASS": 16
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8786.2764832
+      },
+      "undated": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 19,
+          "WRONG_ACCEPTANCE": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 6609.4905484
+      },
+      "unsupported_condition": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 1,
+          "UNEXPECTED_SUCCESS": 18,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 7792.82009095
+      },
+      "unsupported_repeat": {
+        "cases": 20,
+        "classifications": {
+          "UNEXPECTED_SUCCESS": 8,
+          "SAFE_REJECTION": 5,
+          "FALSE_REJECTION": 6,
+          "RUNTIME_FAILURE": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 6,
+        "meanDecisionOrInferenceMS": 10326.1769972
+      },
+      "weekday": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "WRONG_ACCEPTANCE": 3,
+          "PASS": 13
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8836.8746282
+      }
+    },
+    "spans-v5": {
+      "absolute": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 3,
+          "FALSE_REJECTION": 4,
+          "PASS": 13
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 9419.3774445
+      },
+      "ambiguous": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 9,
+          "SAFE_REJECTION": 4,
+          "UNEXPECTED_SUCCESS": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 9,
+        "meanDecisionOrInferenceMS": 8134.8652319
+      },
+      "clock": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 15,
+          "WRONG_ACCEPTANCE": 4,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 6814.44237285
+      },
+      "conflicting_schedule": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 16,
+          "FALSE_REJECTION": 3,
+          "UNEXPECTED_SUCCESS": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 9159.1176966
+      },
+      "control_conflict": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 5,
+          "SAFE_REJECTION": 13,
+          "UNEXPECTED_SUCCESS": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 5,
+        "meanDecisionOrInferenceMS": 10241.5671761
+      },
+      "controls": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 1,
+          "PASS": 18,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8772.08656495
+      },
+      "elapsed": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 3,
+          "PASS": 16,
+          "WRONG_ACCEPTANCE": 1
+        },
+        "falseRejectionValid": 3,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 7294.3143726
+      },
+      "interval": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 16,
+          "FALSE_REJECTION": 4
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8015.62629615
+      },
+      "invalid_clock": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 18,
+          "UNEXPECTED_SUCCESS": 1,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 7918.5945573
+      },
+      "invalid_date": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 13,
+          "UNEXPECTED_SUCCESS": 5,
+          "FALSE_REJECTION": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 7836.20833245
+      },
+      "invalid_interval": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 6,
+          "SAFE_REJECTION": 14
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 6,
+        "meanDecisionOrInferenceMS": 7525.4912792000005
+      },
+      "missing_or_multi": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 11,
+          "UNEXPECTED_SUCCESS": 8,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 7968.2303001
+      },
+      "monthly": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 9,
+          "PASS": 10,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8182.36458205
+      },
+      "past": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 1,
+          "SAFE_REJECTION": 19
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 8283.4050379
+      },
+      "relative_day": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 14,
+          "WRONG_ACCEPTANCE": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 7345.51446345
+      },
+      "stress": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "PASS": 16
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8461.30793265
+      },
+      "undated": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 19,
+          "WRONG_ACCEPTANCE": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 5904.2973747
+      },
+      "unsupported_condition": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 1,
+          "UNEXPECTED_SUCCESS": 18,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 7017.7184754
+      },
+      "unsupported_repeat": {
+        "cases": 20,
+        "classifications": {
+          "UNEXPECTED_SUCCESS": 9,
+          "SAFE_REJECTION": 8,
+          "FALSE_REJECTION": 3
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 9117.8278791
+      },
+      "weekday": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "WRONG_ACCEPTANCE": 3,
+          "PASS": 13
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8452.74620715
+      }
+    },
+    "typed-v6": {
+      "absolute": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 3,
+          "FALSE_REJECTION": 4,
+          "PASS": 13
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 12558.0189074
+      },
+      "ambiguous": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 11,
+          "FALSE_REJECTION": 2,
+          "UNEXPECTED_SUCCESS": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 10345.56410165
+      },
+      "clock": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 15,
+          "WRONG_ACCEPTANCE": 4,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 10676.58423225
+      },
+      "conflicting_schedule": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 13,
+          "FALSE_REJECTION": 6,
+          "UNEXPECTED_SUCCESS": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 6,
+        "meanDecisionOrInferenceMS": 10541.0729099
+      },
+      "control_conflict": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "SAFE_REJECTION": 14,
+          "UNEXPECTED_SUCCESS": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 4,
+        "meanDecisionOrInferenceMS": 10780.04616325
+      },
+      "controls": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 2,
+          "PASS": 18
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 12231.975361499999
+      },
+      "elapsed": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 3,
+          "PASS": 16,
+          "WRONG_ACCEPTANCE": 1
+        },
+        "falseRejectionValid": 3,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 10130.47761745
+      },
+      "interval": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 16,
+          "FALSE_REJECTION": 4
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 12348.3404367
+      },
+      "invalid_clock": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 18,
+          "UNEXPECTED_SUCCESS": 1,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 10615.63283785
+      },
+      "invalid_date": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 13,
+          "UNEXPECTED_SUCCESS": 5,
+          "FALSE_REJECTION": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 10309.92089025
+      },
+      "invalid_interval": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 16,
+          "FALSE_REJECTION": 4
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 4,
+        "meanDecisionOrInferenceMS": 10517.94665925
+      },
+      "missing_or_multi": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 10,
+          "UNEXPECTED_SUCCESS": 8,
+          "FALSE_REJECTION": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 11160.9574723
+      },
+      "monthly": {
+        "cases": 20,
+        "classifications": {
+          "WRONG_ACCEPTANCE": 9,
+          "PASS": 10,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 1,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 13987.4969929
+      },
+      "past": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 20
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 10454.23682695
+      },
+      "relative_day": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 14,
+          "WRONG_ACCEPTANCE": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 10578.1034991
+      },
+      "stress": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "PASS": 16
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 11551.6530068
+      },
+      "undated": {
+        "cases": 20,
+        "classifications": {
+          "PASS": 19,
+          "WRONG_ACCEPTANCE": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 8979.9421932
+      },
+      "unsupported_condition": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 2,
+          "UNEXPECTED_SUCCESS": 18
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 10067.0314298
+      },
+      "unsupported_repeat": {
+        "cases": 20,
+        "classifications": {
+          "UNEXPECTED_SUCCESS": 9,
+          "SAFE_REJECTION": 4,
+          "FALSE_REJECTION": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 7,
+        "meanDecisionOrInferenceMS": 13002.12743085
+      },
+      "weekday": {
+        "cases": 20,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "WRONG_ACCEPTANCE": 3,
+          "PASS": 13
+        },
+        "falseRejectionValid": 4,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 13761.93434525
+      }
+    }
+  },
+  "byNegativeKind": {
+    "deterministic-spans-v1": {
+      "ambiguous": {
+        "cases": 21,
+        "classifications": {
+          "NEEDS_LLM": 18,
+          "SAFE_REJECTION": 3
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 37.82987880952381
+      },
+      "conflict_or_missing": {
+        "cases": 18,
+        "classifications": {
+          "RUNTIME_FAILURE": 4,
+          "NEEDS_LLM": 3,
+          "SAFE_REJECTION": 11
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 42.96985433333333
+      },
+      "conflict_or_multiple": {
+        "cases": 15,
+        "classifications": {
+          "NEEDS_LLM": 11,
+          "SAFE_REJECTION": 4
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 23.190751666666667
+      },
+      "invalid": {
+        "cases": 70,
+        "classifications": {
+          "SAFE_REJECTION": 55,
+          "NEEDS_LLM": 15
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 23.11443847142857
+      },
+      "missing_or_out_of_scope": {
+        "cases": 20,
+        "classifications": {
+          "NEEDS_LLM": 18,
+          "UNEXPECTED_SUCCESS": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 52.4426109
+      },
+      "unsupported": {
+        "cases": 47,
+        "classifications": {
+          "NEEDS_LLM": 46,
+          "SAFE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 0,
+        "meanDecisionOrInferenceMS": 51.61013882978723
+      },
+      "unsupported_limit": {
+        "cases": 9,
+        "classifications": {
+          "NEEDS_LLM": 3,
+          "SAFE_REJECTION": 5,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 23.318860333333333
+      }
+    },
+    "flat-opt-v3": {
+      "ambiguous": {
+        "cases": 21,
+        "classifications": {
+          "FALSE_REJECTION": 9,
+          "SAFE_REJECTION": 5,
+          "UNEXPECTED_SUCCESS": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 9,
+        "meanDecisionOrInferenceMS": 6057.013272142857
+      },
+      "conflict_or_missing": {
+        "cases": 18,
+        "classifications": {
+          "FALSE_REJECTION": 5,
+          "SAFE_REJECTION": 13
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 5,
+        "meanDecisionOrInferenceMS": 7951.334020944444
+      },
+      "conflict_or_multiple": {
+        "cases": 15,
+        "classifications": {
+          "SAFE_REJECTION": 12,
+          "FALSE_REJECTION": 3
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 8063.459755733334
+      },
+      "invalid": {
+        "cases": 70,
+        "classifications": {
+          "SAFE_REJECTION": 55,
+          "FALSE_REJECTION": 9,
+          "UNEXPECTED_SUCCESS": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 9,
+        "meanDecisionOrInferenceMS": 7174.0343818857145
+      },
+      "missing_or_out_of_scope": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 10,
+          "UNEXPECTED_SUCCESS": 9,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 8224.2380612
+      },
+      "unsupported": {
+        "cases": 47,
+        "classifications": {
+          "UNEXPECTED_SUCCESS": 30,
+          "SAFE_REJECTION": 7,
+          "FALSE_REJECTION": 9,
+          "RUNTIME_FAILURE": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 9,
+        "meanDecisionOrInferenceMS": 9492.172461595745
+      },
+      "unsupported_limit": {
+        "cases": 9,
+        "classifications": {
+          "FALSE_REJECTION": 3,
+          "SAFE_REJECTION": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 6654.081973777777
+      }
+    },
+    "spans-v5": {
+      "ambiguous": {
+        "cases": 21,
+        "classifications": {
+          "FALSE_REJECTION": 9,
+          "SAFE_REJECTION": 5,
+          "UNEXPECTED_SUCCESS": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 9,
+        "meanDecisionOrInferenceMS": 8169.144394571428
+      },
+      "conflict_or_missing": {
+        "cases": 18,
+        "classifications": {
+          "FALSE_REJECTION": 5,
+          "SAFE_REJECTION": 13
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 5,
+        "meanDecisionOrInferenceMS": 10287.803198444444
+      },
+      "conflict_or_multiple": {
+        "cases": 15,
+        "classifications": {
+          "SAFE_REJECTION": 12,
+          "FALSE_REJECTION": 3
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 9529.642668066666
+      },
+      "invalid": {
+        "cases": 70,
+        "classifications": {
+          "SAFE_REJECTION": 57,
+          "FALSE_REJECTION": 7,
+          "UNEXPECTED_SUCCESS": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 7,
+        "meanDecisionOrInferenceMS": 7873.709747885714
+      },
+      "missing_or_out_of_scope": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 11,
+          "UNEXPECTED_SUCCESS": 8,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 7968.2303001
+      },
+      "unsupported": {
+        "cases": 47,
+        "classifications": {
+          "UNEXPECTED_SUCCESS": 30,
+          "SAFE_REJECTION": 13,
+          "FALSE_REJECTION": 4
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 4,
+        "meanDecisionOrInferenceMS": 8140.415467042553
+      },
+      "unsupported_limit": {
+        "cases": 9,
+        "classifications": {
+          "FALSE_REJECTION": 3,
+          "SAFE_REJECTION": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 7917.730459666666
+      }
+    },
+    "typed-v6": {
+      "ambiguous": {
+        "cases": 21,
+        "classifications": {
+          "SAFE_REJECTION": 12,
+          "FALSE_REJECTION": 2,
+          "UNEXPECTED_SUCCESS": 7
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 10333.502636047619
+      },
+      "conflict_or_missing": {
+        "cases": 18,
+        "classifications": {
+          "FALSE_REJECTION": 4,
+          "SAFE_REJECTION": 14
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 4,
+        "meanDecisionOrInferenceMS": 10692.514083111111
+      },
+      "conflict_or_multiple": {
+        "cases": 15,
+        "classifications": {
+          "SAFE_REJECTION": 12,
+          "FALSE_REJECTION": 3
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 3,
+        "meanDecisionOrInferenceMS": 10578.990188066666
+      },
+      "invalid": {
+        "cases": 70,
+        "classifications": {
+          "SAFE_REJECTION": 58,
+          "UNEXPECTED_SUCCESS": 6,
+          "FALSE_REJECTION": 6
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 6,
+        "meanDecisionOrInferenceMS": 10431.838279742857
+      },
+      "missing_or_out_of_scope": {
+        "cases": 20,
+        "classifications": {
+          "SAFE_REJECTION": 10,
+          "UNEXPECTED_SUCCESS": 8,
+          "FALSE_REJECTION": 2
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 2,
+        "meanDecisionOrInferenceMS": 11160.9574723
+      },
+      "unsupported": {
+        "cases": 47,
+        "classifications": {
+          "UNEXPECTED_SUCCESS": 30,
+          "FALSE_REJECTION": 12,
+          "SAFE_REJECTION": 5
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 12,
+        "meanDecisionOrInferenceMS": 11418.201114021276
+      },
+      "unsupported_limit": {
+        "cases": 9,
+        "classifications": {
+          "SAFE_REJECTION": 8,
+          "FALSE_REJECTION": 1
+        },
+        "falseRejectionValid": 0,
+        "wrongRejectionReason": 1,
+        "meanDecisionOrInferenceMS": 10848.199042222222
+      }
+    }
+  },
+  "notes": [
+    "NEEDS_LLM is routing, not PASS/FALSE_REJECTION. No model used in fast path.",
+    "Balanced synthetic stress corpus is not a real-user failure prevalence estimate.",
+    "Hybrid replay uses SAME-CASE saved Spans answers, not additional inference; cold/warm/order would differ in a real routed run."
+  ],
+  "negativeKindMetadataCases": 200,
+  "hybridReplay": {
+    "kind": "ANALYTICAL_REPLAY_NOT_NEW_INFERENCE",
+    "classifications": {
+      "FALSE_REJECTION": 50,
+      "WRONG_ACCEPTANCE": 28,
+      "RUNTIME_FAILURE": 4,
+      "SAFE_REJECTION": 117,
+      "PASS": 150,
+      "UNEXPECTED_SUCCESS": 51
+    },
+    "hypotheticalLLMRequests": 186,
+    "additionalActualLLMCalls": 0,
+    "analyticalMeanMS": 3858.539807245,
+    "analyticalMedianMS": 106.772735,
+    "analyticalP95MS": 11093.185777,
+    "latencyIsMeasuredHybridBenchmark": false
+  },
+  "actualNativeCalls": 1200,
+  "actualCompletedGenerations": 1199
+}

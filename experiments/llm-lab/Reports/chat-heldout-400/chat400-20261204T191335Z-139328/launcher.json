@@ -1,0 +1,27 @@
+{
+  "iterationID": "chat400-20261204T191335Z-139328",
+  "label": "com.nudge.llmlab.chat400-20261204T191335Z-139328",
+  "output": "/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328",
+  "sourceCommit": "07a866918830c25c0938126c1aae2eab06432b91",
+  "frozenSourceCommit": "b89da18f8f0226bc1f9e21f9f813936600a0f1e8",
+  "contracts": [
+    "spans-v5",
+    "typed-v6",
+    "flat-opt-v3"
+  ],
+  "expectedNativeCalls": 1200,
+  "deterministicChecks": 400,
+  "replayActualCalls": 0,
+  "contractOrder": [
+    "spans",
+    "typed",
+    "flat-opt"
+  ],
+  "sealSHA256": "7f5801ac589b452f192e874b2e628558f1d06b1c3ccdb0021553e96f8fd7eb65",
+  "keepAlive": false,
+  "launchOnlyOnce": true,
+  "noAutomaticRetest": true,
+  "sourceAndInputHashGates": true,
+  "pid": 80163,
+  "startupVerified": true
+}
