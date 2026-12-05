@@ -1,0 +1,95 @@
+{
+  "qwen-2b-q4km": {
+    "successfulNativeCalls": 0,
+    "meanSuccessfulLatencyMS": null,
+    "medianSuccessfulLatencyMS": null,
+    "p95SuccessfulLatencyMS": null,
+    "acceptedNativeCalls": 2,
+    "meanAcceptedLatencyMS": 48434.4442075,
+    "medianAcceptedLatencyMS": 48434.4442075,
+    "p95AcceptedLatencyMS": 56412.012863,
+    "rejectedNativeCalls": 0,
+    "meanRejectedLatencyMS": null,
+    "medianRejectedLatencyMS": null,
+    "p95RejectedLatencyMS": null,
+    "nativeCalls": 2,
+    "attemptedRuntimeCalls": 2,
+    "nativeGenerationCalls": 2,
+    "completedNativeGenerations": 2,
+    "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+    "meanPreparationMS": 0.256083,
+    "PASS": 0,
+    "SAFE_REJECTION": 0,
+    "FALSE_REJECTION": 0,
+    "WRONG_ACCEPTANCE": 2,
+    "UNEXPECTED_SUCCESS": 0,
+    "RUNTIME_FAILURE": 0,
+    "attempts": 2,
+    "jsonSyntaxRate": 1.0,
+    "schemaRate": 1.0,
+    "meanLatencyMS": 48434.4442075,
+    "medianLatencyMS": 48434.4442075,
+    "p95LatencyMS": 56412.012863,
+    "meanEndToEndMS": 48483.59016950001,
+    "meanLoadMS": 1246.5318645,
+    "meanPrefillMS": 31774.605995,
+    "meanGenerationMS": 15028.5011995,
+    "meanFirstTokenMS": 33574.366293,
+    "meanSystemTokens": 656,
+    "meanInputTokens": 751,
+    "meanOutputTokens": 33,
+    "meanResidentMB": 1438,
+    "meanSwiftMS": 7.275202500000001,
+    "meanDecodeMS": 4.9950685,
+    "meanResolveMS": 2.2477704999999997,
+    "meanValidationMS": 0.032363499999999996,
+    "normalizations": 0,
+    "groundedSpans": 0,
+    "groundedButUnsupported": 0,
+    "groundedButUnsupportedRate": null,
+    "modelErrorsCorrected": null,
+    "swiftErrorsIntroduced": null,
+    "errorCodes": {},
+    "fieldDifferences": {
+      "date": 2,
+      "precision": 1,
+      "alarm": 1,
+      "calendar": 1,
+      "recurrence": 1
+    },
+    "errorCategories": {
+      "alarm": 1,
+      "calendar": 1,
+      "date": 2,
+      "recurrence": 1,
+      "time": 1
+    },
+    "rssBytesMeanSampledPeakMiB": 1442.78515625,
+    "rssBytesMaxSampledMiB": 1445.296875,
+    "footprintBytesMeanSampledPeakMiB": 223.23046875,
+    "footprintBytesMaxSampledMiB": 223.57421875,
+    "byCategory": {
+      "undated": {
+        "WRONG_ACCEPTANCE": 1
+      },
+      "word_order": {
+        "WRONG_ACCEPTANCE": 1
+      }
+    },
+    "falseRejectionsValid": 0,
+    "wrongRejectionReason": 0,
+    "strictEndToEndAccuracy": 0.0,
+    "cold": {
+      "count": 1,
+      "meanMS": 56494.326844,
+      "medianMS": 56494.326844,
+      "p95MS": 56494.326844
+    },
+    "warm": {
+      "count": 1,
+      "meanMS": 40472.853495,
+      "medianMS": 40472.853495,
+      "p95MS": 40472.853495
+    }
+  }
+}

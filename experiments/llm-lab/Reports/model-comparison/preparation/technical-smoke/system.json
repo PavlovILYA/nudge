@@ -1,0 +1,9 @@
+{
+  "ramBytes": 8589934592,
+  "memoryPressure": "The system has 8589934592 (2097152 pages with a page size of 4096).\n\nStats: \nPages free: 29944 \nPages purgeable: 3901 \nPages purged: 164747511 \n\nSwap I/O:\nSwapins: 5628515277 \nSwapouts: 5654144457 \n\nPage Q counts:\nPages active: 546852 \nPages inactive: 540845 \nPages speculative: 5633 \nPages throttled: 0 \nPages wired down: 769028 \n\nCompressor Stats:\nPages used by compressor: 204192 \nPages decompressed: 3185615619 \nPages compressed: 3618428928 \n\nFile I/O:\nPageins: 473965407 \nPageouts: 7269650 \n\nSystem-wide memory free percentage: 53%\n",
+  "initial": {
+    "at": "2026-12-05T21:06:02.378657+00:00",
+    "freeBytes": 6925156352,
+    "swap": "vm.swapusage: total = 8192.00M  used = 7164.50M  free = 1027.50M  (encrypted)"
+  }
+}

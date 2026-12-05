@@ -128,6 +128,7 @@ def run_block(output, proof, model, cases, name, state):
                 except subprocess.TimeoutExpired:os.killpg(child.pid,signal.SIGKILL);child.wait()
         rows=read_rows(directory)
         entry={'model':model,'exitCode':child.returncode,'cases':len(rows),'nativeCalls':sum(r.get('nativeCallStarted',False) for r in rows),'completedGenerations':sum(r.get('nativeInferenceCompleted',False) for r in rows),'stopReason':stopped,'results':str(next(directory.glob('*/results.jsonl'),''))}
+        state.update(currentCases=len(rows),currentNativeCalls=entry['nativeCalls'],currentClassifications=dict(collections.Counter(r['classification'] for r in rows)))
         state['completed'].append(entry);atomic(output/'progress.json',state)
         if stopped:raise RuntimeError('disk_reserve: partial results retained, no retry')
         if child.returncode not in (0,1):raise RuntimeError('Native CLI failed; partial results retained, no retry')

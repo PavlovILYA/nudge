@@ -1,0 +1,23 @@
+Run 2026-12-05T21-06-11Z-5201858C mode=native contract=flat-semantic-v1 cases=2 output=/Users/pavlov/Projects/nudge/build/llm-lab/model-comparison/smoke-20261205T210602Z/qwen-2b-q4km/2026-12-05T21-06-11Z-5201858C
+[WRONG_ACCEPTANCE] undated_shop — date: expected=nil, actual=Optional(2026-12-01 21:00:00 +0000); precision: expected=none, actual=time; alarm: expected=false, actual=true; calendar: expected=false, actual=true; recurrence: expected=nil, actual=Optional(LLMLab.ExpectedRule(unit: "days", interval: 1, weekdays: [], monthDay: nil))
+[WRONG_ACCEPTANCE] tomorrow_milk_late_clock — date: expected=Optional(2026-12-02 07:00:00 +0000), actual=Optional(2026-12-01 09:10:00 +0000)
+
+# LLM Lab 2026-12-05T21-06-11Z-5201858C
+
+Contract: flat-semantic-v1. Fixed contexts; exact final draft comparison.
+
+Correct: 0/2 (0.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 0 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 2 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 2/2. Runtime mean: 48434.4 ms; median: 48434.4 ms; p95 (nearest rank): 56412.0 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/model-comparison/smoke-20261205T210602Z/qwen-2b-q4km/2026-12-05T21-06-11Z-5201858C/report.md

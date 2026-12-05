@@ -1,0 +1,30 @@
+{
+  "status": "finished",
+  "pid": 13727,
+  "startedAt": "2026-12-05T21:06:02.289731+00:00",
+  "completed": [
+    {
+      "model": "qwen-2b-q4km",
+      "exitCode": 1,
+      "cases": 2,
+      "nativeCalls": 2,
+      "completedGenerations": 2,
+      "stopReason": null,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/model-comparison/smoke-20261205T210602Z/qwen-2b-q4km/2026-12-05T21-06-11Z-5201858C/results.jsonl"
+    }
+  ],
+  "noRetries": true,
+  "resourceStopBytes": 4831838208,
+  "sourceCommit": "e869acd56b7ff1626e63604be98b3749c234602c",
+  "activeModel": null,
+  "childPID": 13733,
+  "updatedAt": "2026-12-05T21:07:48.367724+00:00",
+  "freeBytes": 5847183360,
+  "currentCases": 1,
+  "currentNativeCalls": 1,
+  "currentClassifications": {
+    "WRONG_ACCEPTANCE": 1
+  },
+  "exitCode": 0,
+  "finishedAt": "2026-12-05T21:07:49.656103+00:00"
+}

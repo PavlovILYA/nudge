@@ -1,0 +1,12 @@
+{
+  "Swift6StrictConcurrency": "passed",
+  "semanticGBNF": "pinned b12894 parser passed",
+  "pythonTests": 43,
+  "flatFixture": {
+    "PASS": 41,
+    "SAFE_REJECTION": 10
+  },
+  "localIOS": "Unavailable: iphoneos SDK not installed; existing hosted iOS26 compile step retained, not waited for",
+  "smokeCompatibility": "2/2 completed generations; quality0/2, two wrong drafts, no tuning after smoke",
+  "resourceMonitorNote": "Smoke completed[] final count=2; sampled currentCases remained1 just before exit. Coordinator now flushes final counters; no semantic/runtime changes."
+}
