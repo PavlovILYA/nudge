@@ -42,5 +42,16 @@ func runSemanticFlatTests(root: URL) async throws {
     catch let error as ContractError { guard error.code == "request_incomplete" else { throw error } }
     let weekly = try await resolve(#"{"title":"X","hour":12,"minute":0,"repeatUnit":"weekdays","interval":1,"weekdays":[1,6]}"#)
     guard weekly.recurrence?.weekdays == [1,6] else { throw LabError("Weekday numbering changed") }
+    let runtime = try JSONDecoder().decode(RuntimePin.self,from:Data(contentsOf:root.appendingPathComponent("runtime.lock.json")))
+    let candidate = try selectedPin("qwen-2b-q4km",root:root,runtime:runtime)
+    guard candidate.commit == runtime.commit, candidate.modelSHA256 != runtime.modelSHA256 else { throw LabError("Model pin selection failed") }
+    let artifacts = root.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("build/llm-lab/model-comparison/artifact-check-" + UUID().uuidString)
+    try FileManager.default.createDirectory(at:artifacts,withIntermediateDirectories:true)
+    defer { try? FileManager.default.removeItem(at:artifacts) }
+    let request = RequestCapture(), file = artifacts.appendingPathComponent("requests.jsonl")
+    for id in ["one","two"] { try await request.record(system:"common system",user:id,grammar:a,url:file,compact:true,caseID:id) }
+    let lines = try String(contentsOf:file,encoding:.utf8).split(separator:"\n")
+    guard lines.count == 2, try FileManager.default.contentsOfDirectory(atPath:artifacts.appendingPathComponent("shared").path).count == 2 else { throw LabError("Compact artifacts duplicated or invalid JSONL") }
+    for line in lines { _ = try JSONSerialization.jsonObject(with:Data(line.utf8)) }
     print("PASS: semantic Flat strict decoder, business rules and source-independent grammar")
 }

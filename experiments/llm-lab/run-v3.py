@@ -22,10 +22,13 @@ def verify_chat_freeze(root):
 
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--stage',choices=['all','smoke','heldout','regression','optimization','full-regression','chat-heldout-400'],default='all')
+    parser.add_argument('--stage',choices=['all','smoke','heldout','regression','optimization','full-regression','chat-heldout-400','model-comparison'],default='all')
     parser.add_argument('--output',required=True)
     parser.add_argument('--iteration',type=int,choices=[1,2,3],default=1,help='Optimization iteration, never an automatic loop')
     args=parser.parse_args()
+    if args.stage=='model-comparison':
+        from model_comparison import run
+        return run(args.output)
     root=Path(__file__).resolve().parent
     output=Path(args.output).resolve()
     # Native evidence must never share/overwrite an already used stage directory.
