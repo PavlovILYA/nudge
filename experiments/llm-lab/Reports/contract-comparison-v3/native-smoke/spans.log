@@ -1,0 +1,29 @@
+Run 2026-12-03T16-45-43Z-2ABCE849 mode=native contract=spans-v3 cases=8 output=/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/spans/2026-12-03T16-45-43Z-2ABCE849
+[PASS] undated_shop
+[FALSE_REJECTION] tomorrow_milk_late_clock — Expected draft; rejected with span_ungrounded
+[PASS] speech_spaced_noon
+[PASS] weekly_sunday_noon
+[PASS] weekly_multiple
+[PASS] tomorrow_alarm_off
+[PASS] relative_45
+[FALSE_REJECTION] every_five_minutes — Expected draft; rejected with span_ungrounded
+
+# LLM Lab 2026-12-03T16-45-43Z-2ABCE849
+
+Contract: spans-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 6/8 (75.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 6 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 2 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 8/8. Runtime mean: 16147.7 ms; median: 17024.4 ms; p95 (nearest rank): 17689.8 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/spans/2026-12-03T16-45-43Z-2ABCE849/report.md

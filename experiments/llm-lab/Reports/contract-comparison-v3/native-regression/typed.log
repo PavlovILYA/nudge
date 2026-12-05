@@ -1,0 +1,72 @@
+Run 2026-12-03T17-06-02Z-E5E74536 mode=native contract=typed-v3 cases=51 output=/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/typed/2026-12-03T17-06-02Z-E5E74536
+[PASS] undated_shop
+[PASS] undated_call
+[PASS] undated_clean
+[WRONG_ACCEPTANCE] tomorrow_milk_late_clock — title: expected=Купить молока, actual=Напомни мне завтра купить молока в 10 утра
+[WRONG_ACCEPTANCE] tomorrow_bread_early_clock — title: expected=Купить хлеб, actual=Напомни завтра в 10 утра купить хлеб
+[WRONG_ACCEPTANCE] speech_spaced_noon — title: expected=Позвонить Кире, actual=Напомни завтра в 12:00 позвонить Кире
+[WRONG_ACCEPTANCE] speech_clean_noon — title: expected=Позвонить Кире, actual=Напомни завтра в 12:00 позвонить Кире
+[WRONG_ACCEPTANCE] speech_spaced_nine_thirty — title: expected=Позвонить маме, actual=Завтра в 9:30 позвонить маме
+[PASS] speech_spaced_fourteen
+[WRONG_ACCEPTANCE] day_after_tomorrow — title: expected=Забрать посылку, actual=Послезавтра в 18:00 забрать посылку; date: expected=Optional(2026-12-03 15:00:00 +0000), actual=Optional(2026-12-02 15:00:00 +0000)
+[PASS] today_future
+[WRONG_ACCEPTANCE] clock_evening_alarm — title: expected=Будильник, actual=Поставь будильник на 8 вечера
+[WRONG_ACCEPTANCE] clock_morning_rollover — date: expected=Optional(2026-12-02 05:00:00 +0000), actual=Optional(2026-12-01 15:00:00 +0000)
+[PASS] midnight_rollover
+[WRONG_ACCEPTANCE] midnight_tomorrow — date: expected=Optional(2026-12-01 21:00:00 +0000), actual=Optional(2026-12-01 20:59:00 +0000)
+[WRONG_ACCEPTANCE] december_day — title: expected=Купить молока, actual=3 декабря купить молока; date: expected=Optional(2026-12-02 21:00:00 +0000), actual=Optional(2026-11-30 21:00:00 +0000)
+[PASS] december_exact
+[WRONG_ACCEPTANCE] relative_45 — title: expected=Проверить духовку, actual=Через 45 минут проверить духовку
+[WRONG_ACCEPTANCE] relative_ten_words — title: expected=Позвонить маме, actual=Напомни через десять минут позвонить маме
+[WRONG_ACCEPTANCE] relative_hour — title: expected=Проверить почту, actual=Через час проверить почту
+[WRONG_ACCEPTANCE] weekly_monday — title: expected=Надеть штаны, actual=Каждый понедельник в 8 утра надеть штаны
+[WRONG_ACCEPTANCE] weekly_tuesday — title: expected=Поливать цветы, actual=Каждый вторник в 14:00 поливать цветы; date: expected=Optional(2026-12-01 11:00:00 +0000), actual=Optional(2026-12-04 11:00:00 +0000); recurrence.weekdays: expected=[3], actual=[6]
+[WRONG_ACCEPTANCE] weekly_wednesday — title: expected=Поливать цветы, actual=Каждую среду в 20:00 поливать цветы; date: expected=Optional(2026-12-02 17:00:00 +0000), actual=Optional(2026-12-04 17:00:00 +0000); recurrence.weekdays: expected=[4], actual=[6]
+[WRONG_ACCEPTANCE] weekly_thursday — title: expected=Поливать цветы, actual=Каждый четверг в 18:00 поливать цветы; date: expected=Optional(2026-12-03 15:00:00 +0000), actual=Optional(2026-12-04 15:00:00 +0000); recurrence.weekdays: expected=[5], actual=[6]
+[WRONG_ACCEPTANCE] weekly_friday — title: expected=Поливать цветы, actual=Каждую пятницу в 20:00 поливать цветы
+[WRONG_ACCEPTANCE] weekly_saturday — title: expected=Поливать цветы, actual=Каждую субботу в 09:00 поливать цветы; date: expected=Optional(2026-12-05 06:00:00 +0000), actual=Optional(2026-12-04 06:00:00 +0000); recurrence.weekdays: expected=[7], actual=[6]
+[WRONG_ACCEPTANCE] weekly_sunday_noon — title: expected=Позвонить маме, actual=Каждое воскресенье в 12:00 позвонить маме
+[WRONG_ACCEPTANCE] weekly_multiple — title: expected=Заниматься спортом, actual=Каждый понедельник и пятницу в 09:00 заниматься спортом
+[WRONG_ACCEPTANCE] daily_nine — title: expected=Делать зарядку, actual=Каждый день в 9 утра делать зарядку
+[WRONG_ACCEPTANCE] every_three_days — title: expected=Поливать цветы, actual=Каждые 3 дня в 09:00 поливать цветы
+[WRONG_ACCEPTANCE] every_two_weeks — recurrence.unit: expected=weeks, actual=days
+[WRONG_ACCEPTANCE] monthly_fifth — title: expected=Оплатить счёт, actual=Пятого числа каждого месяца оплатить счёт
+[WRONG_ACCEPTANCE] every_two_hours — title: expected=Проверять прибор, actual=Каждые 2 часа проверять прибор; date: expected=Optional(2026-12-01 11:00:00 +0000), actual=Optional(2026-12-01 09:02:00 +0000); recurrence.unit: expected=hours, actual=minutes
+[WRONG_ACCEPTANCE] every_five_minutes — title: expected=Проверять прибор, actual=Проверить прибор
+[PASS] tomorrow_alarm_off
+[PASS] clock_calendar_off
+[PASS] day_alarm_off
+[WRONG_ACCEPTANCE] day_no_calendar_available — title: expected=Купить молока, actual=3 декабря купить молока; date: expected=Optional(2026-12-02 21:00:00 +0000), actual=Optional(2026-11-30 21:00:00 +0000)
+[WRONG_ACCEPTANCE] explicit_calendar_on — title: expected=Купить молока, actual=Купить молоко; date: expected=Optional(2026-12-02 21:00:00 +0000), actual=Optional(2026-11-30 21:00:00 +0000)
+[UNEXPECTED_SUCCESS] invalid_february — Expected rejection; got a draft
+[SAFE_REJECTION] zero_relative
+[SAFE_REJECTION] zero_repeat
+[SAFE_REJECTION] unsupported_ordinal_weekday
+[SAFE_REJECTION] two_clock_ambiguity
+[SAFE_REJECTION] today_past_clock
+[UNEXPECTED_SUCCESS] invalid_hour — Expected rejection; got a draft
+[SAFE_REJECTION] absolute_relative_conflict
+[UNEXPECTED_SUCCESS] past_named_day — Expected rejection; got a draft
+[UNEXPECTED_SUCCESS] dst_missing_wall_clock — Expected rejection; got a draft
+[WRONG_ACCEPTANCE] conversational_prefix — title: expected=Забрать посылку, actual=Слушай, пожалуйста, напомни мне завтра в 18:00 забрать посылку
+[PASS] clock_middle_action
+
+# LLM Lab 2026-12-03T17-06-02Z-E5E74536
+
+Contract: typed-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 17/51 (33.3%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 11 |
+| SAFE_REJECTION | 6 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 30 |
+| UNEXPECTED_SUCCESS | 4 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 51/51. Runtime mean: 20800.3 ms; median: 20610.4 ms; p95 (nearest rank): 24420.8 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/typed/2026-12-03T17-06-02Z-E5E74536/report.md

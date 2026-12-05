@@ -1,0 +1,2135 @@
+{
+  "transitions": [],
+  "versionDeltas": {},
+  "provenance": {
+    "policy": "strict",
+    "sameCode": true,
+    "allowedSourceDrift": {},
+    "notes": [],
+    "missingExactArtifacts": "Legacy exact prompt/grammar hashes remain unavailable where absent."
+  },
+  "mode": "native",
+  "files": [
+    "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/spans/2026-12-03T17-23-50Z-6759BA63/results.jsonl",
+    "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/typed/2026-12-03T17-06-02Z-E5E74536/results.jsonl"
+  ],
+  "summary": {
+    "spans-v3": {
+      "successfulNativeCalls": 29,
+      "meanSuccessfulLatencyMS": 15265.78964875862,
+      "medianSuccessfulLatencyMS": 15594.1483,
+      "p95SuccessfulLatencyMS": 17925.86173,
+      "acceptedNativeCalls": 29,
+      "meanAcceptedLatencyMS": 15265.78964875862,
+      "medianAcceptedLatencyMS": 15594.1483,
+      "p95AcceptedLatencyMS": 17925.86173,
+      "rejectedNativeCalls": 22,
+      "meanRejectedLatencyMS": 15375.577523863636,
+      "medianRejectedLatencyMS": 15392.297998,
+      "p95RejectedLatencyMS": 19487.556514,
+      "nativeCalls": 51,
+      "attemptedRuntimeCalls": 51,
+      "nativeGenerationCalls": 51,
+      "completedNativeGenerations": 51,
+      "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+      "meanPreparationMS": 10.052599843137255,
+      "PASS": 29,
+      "SAFE_REJECTION": 8,
+      "FALSE_REJECTION": 14,
+      "WRONG_ACCEPTANCE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "RUNTIME_FAILURE": 0,
+      "attempts": 51,
+      "jsonSyntaxRate": 1.0,
+      "schemaRate": 1.0,
+      "meanLatencyMS": 15313.149124294117,
+      "medianLatencyMS": 15441.435963,
+      "p95LatencyMS": 19269.577886,
+      "meanEndToEndMS": 15341.782942215686,
+      "meanLoadMS": 12.801986764705884,
+      "meanPrefillMS": 7936.672912098039,
+      "meanGenerationMS": 7333.746378627451,
+      "meanFirstTokenMS": 8053.0680400588235,
+      "meanSystemTokens": 439,
+      "meanInputTokens": 508.921568627451,
+      "meanOutputTokens": 36.509803921568626,
+      "meanResidentMB": 700.8823529411765,
+      "meanSwiftMS": 11.834169392156863,
+      "meanDecodeMS": 0.3608920196078431,
+      "meanResolveMS": 11.45819031372549,
+      "meanValidationMS": 0.02653241379310345,
+      "normalizations": 3,
+      "groundedSpans": 36,
+      "groundedButUnsupported": 2,
+      "groundedButUnsupportedRate": 0.05555555555555555,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {
+        "span_ungrounded": 14,
+        "date_invalid": 4,
+        "recurrence_unsupported": 1,
+        "request_incomplete": 1,
+        "date_past": 1,
+        "parameters_conflict": 1
+      },
+      "fieldDifferences": {
+        "Expected draft; rejected with span_ungrounded": 12,
+        "Expected rejection; rejected with span_ungrounded": 2
+      },
+      "errorCategories": {
+        "semantic_processing": 14
+      }
+    },
+    "typed-v3": {
+      "successfulNativeCalls": 11,
+      "meanSuccessfulLatencyMS": 19259.663265181818,
+      "medianSuccessfulLatencyMS": 19543.666492,
+      "p95SuccessfulLatencyMS": 21303.459845,
+      "acceptedNativeCalls": 45,
+      "meanAcceptedLatencyMS": 20604.24625131111,
+      "medianAcceptedLatencyMS": 20240.672547,
+      "p95AcceptedLatencyMS": 24027.69311,
+      "rejectedNativeCalls": 6,
+      "meanRejectedLatencyMS": 22270.499106,
+      "medianRejectedLatencyMS": 22047.5458705,
+      "p95RejectedLatencyMS": 25909.979634,
+      "nativeCalls": 51,
+      "attemptedRuntimeCalls": 51,
+      "nativeGenerationCalls": 51,
+      "completedNativeGenerations": 51,
+      "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+      "meanPreparationMS": 10.707070686274509,
+      "PASS": 11,
+      "SAFE_REJECTION": 6,
+      "FALSE_REJECTION": 0,
+      "WRONG_ACCEPTANCE": 30,
+      "UNEXPECTED_SUCCESS": 4,
+      "RUNTIME_FAILURE": 0,
+      "attempts": 51,
+      "jsonSyntaxRate": 1.0,
+      "schemaRate": 1.0,
+      "meanLatencyMS": 20800.27599892157,
+      "medianLatencyMS": 20610.410126,
+      "p95LatencyMS": 24420.830817000002,
+      "meanEndToEndMS": 20829.859341607844,
+      "meanLoadMS": 15.460842294117647,
+      "meanPrefillMS": 10266.724952156863,
+      "meanGenerationMS": 10482.993701921569,
+      "meanFirstTokenMS": 10395.585823705882,
+      "meanSystemTokens": 556,
+      "meanInputTokens": 625.9215686274509,
+      "meanOutputTokens": 51.03921568627451,
+      "meanResidentMB": 694.1176470588235,
+      "meanSwiftMS": 10.999208294117647,
+      "meanDecodeMS": 1.0061033921568627,
+      "meanResolveMS": 9.979720823529412,
+      "meanValidationMS": 0.015168622222222223,
+      "normalizations": 3,
+      "groundedSpans": 0,
+      "groundedButUnsupported": 0,
+      "groundedButUnsupportedRate": null,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {
+        "date_invalid": 2,
+        "request_incomplete": 3,
+        "date_past": 1
+      },
+      "fieldDifferences": {
+        "title": 27,
+        "date": 11,
+        "recurrence.weekdays": 4,
+        "recurrence.unit": 2,
+        "Expected rejection; got a draft": 4
+      },
+      "errorCategories": {
+        "title": 27,
+        "date": 10,
+        "time": 3,
+        "recurrence": 6,
+        "weekdays": 4
+      }
+    }
+  },
+  "divergences": [
+    {
+      "testID": "clock_evening_alarm",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T17:00:00Z",
+            "precision": "time",
+            "title": "Будильник"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.231136,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 13.191338,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.006026
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T17:00:00Z",
+            "precision": "time",
+            "title": "Поставь будильник на 8 вечера"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Будильник, actual=Поставь будильник на 8 вечера"
+          ],
+          "trace": {
+            "decodeMS": 0.372341,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.292322,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.006682
+          }
+        }
+      }
+    },
+    {
+      "testID": "clock_morning_rollover",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T05:00:00Z",
+            "precision": "time",
+            "title": "Позвонить маме"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.231205,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 13.205627,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.006922
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T15:00:00Z",
+            "precision": "time",
+            "title": "Позвонить маме"
+          },
+          "error": null,
+          "differences": [
+            "date: expected=Optional(2026-12-02 05:00:00 +0000), actual=Optional(2026-12-01 15:00:00 +0000)"
+          ],
+          "trace": {
+            "decodeMS": 0.333354,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 10.801044,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.007159
+          }
+        }
+      }
+    },
+    {
+      "testID": "conversational_prefix",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.368508,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 3.276518,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T15:00:00Z",
+            "precision": "time",
+            "title": "Слушай, пожалуйста, напомни мне завтра в 18:00 забрать посылку"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Забрать посылку, actual=Слушай, пожалуйста, напомни мне завтра в 18:00 забрать посылку"
+          ],
+          "trace": {
+            "decodeMS": 0.374529,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 7.107761,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.007618
+          }
+        }
+      }
+    },
+    {
+      "testID": "daily_nine",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "days",
+              "weekdays": []
+            },
+            "title": "Делать зарядку"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.392382,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 13.235704,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.008298
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "days",
+              "weekdays": []
+            },
+            "title": "Каждый день в 9 утра делать зарядку"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Делать зарядку, actual=Каждый день в 9 утра делать зарядку"
+          ],
+          "trace": {
+            "decodeMS": 2.244877,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.531593,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.008128
+          }
+        }
+      }
+    },
+    {
+      "testID": "day_after_tomorrow",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.278202,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 3.273046,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T15:00:00Z",
+            "precision": "time",
+            "title": "Послезавтра в 18:00 забрать посылку"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Забрать посылку, actual=Послезавтра в 18:00 забрать посылку",
+            "date: expected=Optional(2026-12-03 15:00:00 +0000), actual=Optional(2026-12-02 15:00:00 +0000)"
+          ],
+          "trace": {
+            "decodeMS": 0.375942,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 6.776054,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.006713
+          }
+        }
+      }
+    },
+    {
+      "testID": "day_no_calendar_available",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.233105,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.408424,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": false,
+            "calendar": false,
+            "date": "2026-11-30T21:00:00Z",
+            "precision": "day",
+            "title": "3 декабря купить молока"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Купить молока, actual=3 декабря купить молока",
+            "date: expected=Optional(2026-12-02 21:00:00 +0000), actual=Optional(2026-11-30 21:00:00 +0000)"
+          ],
+          "trace": {
+            "decodeMS": 0.469052,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.748584,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.066302
+          }
+        }
+      }
+    },
+    {
+      "testID": "december_day",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.229852,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.929156,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": false,
+            "calendar": true,
+            "date": "2026-11-30T21:00:00Z",
+            "precision": "day",
+            "title": "3 декабря купить молока"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Купить молока, actual=3 декабря купить молока",
+            "date: expected=Optional(2026-12-02 21:00:00 +0000), actual=Optional(2026-11-30 21:00:00 +0000)"
+          ],
+          "trace": {
+            "decodeMS": 0.299537,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 6.368637,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.018039
+          }
+        }
+      }
+    },
+    {
+      "testID": "dst_missing_wall_clock",
+      "contracts": {
+        "spans-v3": {
+          "classification": "SAFE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"date_invalid\", detail: \"Missing or ambiguous wall clock\")",
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.243265,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 16.997667,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "resolve"
+          }
+        },
+        "typed-v3": {
+          "classification": "UNEXPECTED_SUCCESS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2027-03-14T14:00:00Z",
+            "precision": "time",
+            "title": "Купить хлеб"
+          },
+          "error": null,
+          "differences": [
+            "Expected rejection; got a draft"
+          ],
+          "trace": {
+            "decodeMS": 0.517575,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 10.769189,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.008708
+          }
+        }
+      }
+    },
+    {
+      "testID": "every_five_minutes",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.233811,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.670639,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:05:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 5,
+              "unit": "minutes",
+              "weekdays": []
+            },
+            "title": "Проверить прибор"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Проверять прибор, actual=Проверить прибор"
+          ],
+          "trace": {
+            "decodeMS": 0.31802,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 8.79248,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.012189
+          }
+        }
+      }
+    },
+    {
+      "testID": "every_three_days",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 3,
+              "unit": "days",
+              "weekdays": []
+            },
+            "title": "Поливать цветы"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.25634,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.789865,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.007598
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 3,
+              "unit": "days",
+              "weekdays": []
+            },
+            "title": "Каждые 3 дня в 09:00 поливать цветы"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Поливать цветы, actual=Каждые 3 дня в 09:00 поливать цветы"
+          ],
+          "trace": {
+            "decodeMS": 0.519175,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 10.077655,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.008986
+          }
+        }
+      }
+    },
+    {
+      "testID": "every_two_hours",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.58381,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 4.232193,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:02:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 2,
+              "unit": "minutes",
+              "weekdays": []
+            },
+            "title": "Каждые 2 часа проверять прибор"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Проверять прибор, actual=Каждые 2 часа проверять прибор",
+            "date: expected=Optional(2026-12-01 11:00:00 +0000), actual=Optional(2026-12-01 09:02:00 +0000)",
+            "recurrence.unit: expected=hours, actual=minutes"
+          ],
+          "trace": {
+            "decodeMS": 0.339361,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 10.853222,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.012076
+          }
+        }
+      }
+    },
+    {
+      "testID": "every_two_weeks",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T12:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 2,
+              "unit": "weeks",
+              "weekdays": []
+            },
+            "title": "Проверить отчёт"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.252886,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.336052,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.007846
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T12:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 2,
+              "unit": "days",
+              "weekdays": []
+            },
+            "title": "Проверить отчёт"
+          },
+          "error": null,
+          "differences": [
+            "recurrence.unit: expected=weeks, actual=days"
+          ],
+          "trace": {
+            "decodeMS": 0.390161,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.269862,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.008653
+          }
+        }
+      }
+    },
+    {
+      "testID": "explicit_calendar_on",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 1.616481,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 6.036555,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": false,
+            "calendar": true,
+            "date": "2026-11-30T21:00:00Z",
+            "precision": "day",
+            "title": "Купить молоко"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Купить молока, actual=Купить молоко",
+            "date: expected=Optional(2026-12-02 21:00:00 +0000), actual=Optional(2026-11-30 21:00:00 +0000)"
+          ],
+          "trace": {
+            "decodeMS": 0.431091,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 8.522094,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.019144
+          }
+        }
+      }
+    },
+    {
+      "testID": "invalid_february",
+      "contracts": {
+        "spans-v3": {
+          "classification": "SAFE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"date_invalid\", detail: \"Impossible calendar date\")",
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.259445,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.862694,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "resolve"
+          }
+        },
+        "typed-v3": {
+          "classification": "UNEXPECTED_SUCCESS",
+          "actual": {
+            "alarm": false,
+            "calendar": true,
+            "date": "2026-11-30T21:00:00Z",
+            "precision": "day",
+            "title": "Купить билеты"
+          },
+          "error": null,
+          "differences": [
+            "Expected rejection; got a draft"
+          ],
+          "trace": {
+            "decodeMS": 0.461764,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 7.348997,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.046547
+          }
+        }
+      }
+    },
+    {
+      "testID": "invalid_hour",
+      "contracts": {
+        "spans-v3": {
+          "classification": "SAFE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"date_invalid\", detail: \"Invalid clock\")",
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.248838,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.173985,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "resolve"
+          }
+        },
+        "typed-v3": {
+          "classification": "UNEXPECTED_SUCCESS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T17:00:00Z",
+            "precision": "time",
+            "title": "Купить хлеб"
+          },
+          "error": null,
+          "differences": [
+            "Expected rejection; got a draft"
+          ],
+          "trace": {
+            "decodeMS": 0.632411,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 7.299432,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.015273
+          }
+        }
+      }
+    },
+    {
+      "testID": "midnight_tomorrow",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T21:00:00Z",
+            "precision": "time",
+            "title": "Проверить прибор"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.257402,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 16.960952,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.006459
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T20:59:00Z",
+            "precision": "time",
+            "title": "Проверить прибор"
+          },
+          "error": null,
+          "differences": [
+            "date: expected=Optional(2026-12-01 21:00:00 +0000), actual=Optional(2026-12-01 20:59:00 +0000)"
+          ],
+          "trace": {
+            "decodeMS": 0.398218,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 8.287775,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.006807
+          }
+        }
+      }
+    },
+    {
+      "testID": "monthly_fifth",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.253101,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.758456,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": false,
+            "calendar": true,
+            "date": "2026-12-04T21:00:00Z",
+            "precision": "day",
+            "recurrence": {
+              "interval": 1,
+              "monthDay": 5,
+              "unit": "months",
+              "weekdays": []
+            },
+            "title": "Пятого числа каждого месяца оплатить счёт"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Оплатить счёт, actual=Пятого числа каждого месяца оплатить счёт"
+          ],
+          "trace": {
+            "decodeMS": 0.353093,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.296951,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.020856
+          }
+        }
+      }
+    },
+    {
+      "testID": "past_named_day",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected rejection; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.310672,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.65872,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "UNEXPECTED_SUCCESS",
+          "actual": {
+            "alarm": false,
+            "calendar": true,
+            "date": "2026-11-30T21:00:00Z",
+            "precision": "day",
+            "title": "30 ноября купить молока"
+          },
+          "error": null,
+          "differences": [
+            "Expected rejection; got a draft"
+          ],
+          "trace": {
+            "decodeMS": 0.425346,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 7.281309,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.032347
+          }
+        }
+      }
+    },
+    {
+      "testID": "relative_45",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:45:00Z",
+            "precision": "time",
+            "title": "Проверить духовку"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.24065,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 15.934374,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.006407
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:45:00Z",
+            "precision": "time",
+            "title": "Через 45 минут проверить духовку"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Проверить духовку, actual=Через 45 минут проверить духовку"
+          ],
+          "trace": {
+            "decodeMS": 0.292242,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.010555,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.008056
+          }
+        }
+      }
+    },
+    {
+      "testID": "relative_hour",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.374907,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.985639,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T10:00:00Z",
+            "precision": "time",
+            "title": "Через час проверить почту"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Проверить почту, actual=Через час проверить почту"
+          ],
+          "trace": {
+            "decodeMS": 0.313727,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.473343,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.0074
+          }
+        }
+      }
+    },
+    {
+      "testID": "relative_ten_words",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:10:00Z",
+            "precision": "time",
+            "title": "Позвонить маме"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.229417,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.970096,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.00745
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:10:00Z",
+            "precision": "time",
+            "title": "Напомни через десять минут позвонить маме"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Позвонить маме, actual=Напомни через десять минут позвонить маме"
+          ],
+          "trace": {
+            "decodeMS": 0.289736,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 10.050949,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.007292
+          }
+        }
+      }
+    },
+    {
+      "testID": "speech_clean_noon",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T09:00:00Z",
+            "precision": "time",
+            "title": "Позвонить Кире"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.248604,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.584779,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.006371
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T09:00:00Z",
+            "precision": "time",
+            "title": "Напомни завтра в 12:00 позвонить Кире"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Позвонить Кире, actual=Напомни завтра в 12:00 позвонить Кире"
+          ],
+          "trace": {
+            "decodeMS": 0.550091,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 6.917688,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.006755
+          }
+        }
+      }
+    },
+    {
+      "testID": "speech_spaced_nine_thirty",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T06:30:00Z",
+            "precision": "time",
+            "title": "Позвонить маме"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.315472,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 12.369996,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.00648
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T06:30:00Z",
+            "precision": "time",
+            "title": "Завтра в 9:30 позвонить маме"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Позвонить маме, actual=Завтра в 9:30 позвонить маме"
+          ],
+          "trace": {
+            "decodeMS": 0.357783,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 6.645284,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.006741
+          }
+        }
+      }
+    },
+    {
+      "testID": "speech_spaced_noon",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T09:00:00Z",
+            "precision": "time",
+            "title": "Позвонить Кире"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.252954,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 16.717929,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.008682
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T09:00:00Z",
+            "precision": "time",
+            "title": "Напомни завтра в 12:00 позвонить Кире"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Позвонить Кире, actual=Напомни завтра в 12:00 позвонить Кире"
+          ],
+          "trace": {
+            "decodeMS": 1.431345,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 8.753711,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.006931
+          }
+        }
+      }
+    },
+    {
+      "testID": "tomorrow_bread_early_clock",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.281869,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 3.405048,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T07:00:00Z",
+            "precision": "time",
+            "title": "Напомни завтра в 10 утра купить хлеб"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Купить хлеб, actual=Напомни завтра в 10 утра купить хлеб"
+          ],
+          "trace": {
+            "decodeMS": 0.364014,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 7.863084,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.006881
+          }
+        }
+      }
+    },
+    {
+      "testID": "tomorrow_milk_late_clock",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.272189,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 7.339889,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T07:00:00Z",
+            "precision": "time",
+            "title": "Напомни мне завтра купить молока в 10 утра"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Купить молока, actual=Напомни мне завтра купить молока в 10 утра"
+          ],
+          "trace": {
+            "decodeMS": 3.805365,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 10.3111,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.007789
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_friday",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T17:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                6
+              ]
+            },
+            "title": "Поливать цветы"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.255102,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.400822,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.012266
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T17:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                6
+              ]
+            },
+            "title": "Каждую пятницу в 20:00 поливать цветы"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Поливать цветы, actual=Каждую пятницу в 20:00 поливать цветы"
+          ],
+          "trace": {
+            "decodeMS": 0.389537,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.338774,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.013637
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_monday",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.269481,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 4.36025,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-07T05:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                2
+              ]
+            },
+            "title": "Каждый понедельник в 8 утра надеть штаны"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Надеть штаны, actual=Каждый понедельник в 8 утра надеть штаны"
+          ],
+          "trace": {
+            "decodeMS": 2.777481,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 28.39439,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.016846
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_multiple",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                2,
+                6
+              ]
+            },
+            "title": "Заниматься спортом"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.340074,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 17.598188,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.013321
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                2,
+                6
+              ]
+            },
+            "title": "Каждый понедельник и пятницу в 09:00 заниматься спортом"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Заниматься спортом, actual=Каждый понедельник и пятницу в 09:00 заниматься спортом"
+          ],
+          "trace": {
+            "decodeMS": 0.471422,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.336082,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.014656
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_saturday",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-05T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                7
+              ]
+            },
+            "title": "Поливать цветы"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.253665,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.353907,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.012513
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                6
+              ]
+            },
+            "title": "Каждую субботу в 09:00 поливать цветы"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Поливать цветы, actual=Каждую субботу в 09:00 поливать цветы",
+            "date: expected=Optional(2026-12-05 06:00:00 +0000), actual=Optional(2026-12-04 06:00:00 +0000)",
+            "recurrence.weekdays: expected=[7], actual=[6]"
+          ],
+          "trace": {
+            "decodeMS": 0.42417,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 12.947975,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.013021
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_sunday_noon",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-06T09:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                1
+              ]
+            },
+            "title": "Позвонить маме"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.24493,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 11.730927,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.012566
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-06T09:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                1
+              ]
+            },
+            "title": "Каждое воскресенье в 12:00 позвонить маме"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Позвонить маме, actual=Каждое воскресенье в 12:00 позвонить маме"
+          ],
+          "trace": {
+            "decodeMS": 0.574124,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.925273,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.013459
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_thursday",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-03T15:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                5
+              ]
+            },
+            "title": "Поливать цветы"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.262188,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 12.119605,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.020209
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T15:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                6
+              ]
+            },
+            "title": "Каждый четверг в 18:00 поливать цветы"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Поливать цветы, actual=Каждый четверг в 18:00 поливать цветы",
+            "date: expected=Optional(2026-12-03 15:00:00 +0000), actual=Optional(2026-12-04 15:00:00 +0000)",
+            "recurrence.weekdays: expected=[5], actual=[6]"
+          ],
+          "trace": {
+            "decodeMS": 0.433656,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.37441,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.013531
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_tuesday",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T11:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                3
+              ]
+            },
+            "title": "Поливать цветы"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.509905,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 16.86988,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.015559
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T11:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                6
+              ]
+            },
+            "title": "Каждый вторник в 14:00 поливать цветы"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Поливать цветы, actual=Каждый вторник в 14:00 поливать цветы",
+            "date: expected=Optional(2026-12-01 11:00:00 +0000), actual=Optional(2026-12-04 11:00:00 +0000)",
+            "recurrence.weekdays: expected=[3], actual=[6]"
+          ],
+          "trace": {
+            "decodeMS": 0.403122,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 10.084276,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.013546
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_wednesday",
+      "contracts": {
+        "spans-v3": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T17:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                4
+              ]
+            },
+            "title": "Поливать цветы"
+          },
+          "error": null,
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.257535,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 14.526585,
+            "schemaValid": true,
+            "spansGrounded": true,
+            "stage": "validate",
+            "validationMS": 0.018542
+          }
+        },
+        "typed-v3": {
+          "classification": "WRONG_ACCEPTANCE",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T17:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                6
+              ]
+            },
+            "title": "Каждую среду в 20:00 поливать цветы"
+          },
+          "error": null,
+          "differences": [
+            "title: expected=Поливать цветы, actual=Каждую среду в 20:00 поливать цветы",
+            "date: expected=Optional(2026-12-02 17:00:00 +0000), actual=Optional(2026-12-04 17:00:00 +0000)",
+            "recurrence.weekdays: expected=[4], actual=[6]"
+          ],
+          "trace": {
+            "decodeMS": 0.425811,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.018365,
+            "schemaValid": true,
+            "stage": "validate",
+            "validationMS": 0.01309
+          }
+        }
+      }
+    },
+    {
+      "testID": "zero_repeat",
+      "contracts": {
+        "spans-v3": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Action differs from source after span removal\")",
+          "differences": [
+            "Expected rejection; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.241173,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.939784,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v3": {
+          "classification": "SAFE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"date_invalid\", detail: \"Zero source interval\")",
+          "differences": [],
+          "trace": {
+            "decodeMS": 0.846585,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 9.812422,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    }
+  ],
+  "builds": [
+    {
+      "mode": "native",
+      "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+      "architecture": "x86_64",
+      "sources": {
+        "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+        "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+        "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+        "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+        "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+        "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+        "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+        "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+        "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+        "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "f19f7acbe50ad2f30868bba3f722190afb0f50cf8c778e65634b5c4e6002cb47",
+        "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "7c6b16cc9a7363819a7496f28876dec74280c2bd2fa49e37adce7ec1aefa4ac7",
+        "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "e04e011dc458c201c87260d19d285abd7a8ee80c427e35f97a9623ebeb1dacbe",
+        "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "62046d1a2998ca78e899e61aa8b10165b2bb75665e8af9633de7f8564e3f520c",
+        "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+        "experiments/llm-lab/Sources/LLMLab/GrammarValidation.swift": "ac5d617e08c3fe1136163cb30c94674d2b08d23c82c7eefc130e1111ec5bb54a",
+        "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+        "experiments/llm-lab/Sources/LLMLab/Main.swift": "670ab00c676648f0276034440ebbe0d06e16c636d1b69306cd2682f9d1fae43f",
+        "experiments/llm-lab/Sources/LLMLab/Report.swift": "0c0dec41cd37d3f1e6b2363b5830287d1d51cde361676dbd7a106f3e6698e2ef",
+        "experiments/llm-lab/Sources/LLMLab/RequestCapture.swift": "de4e4086459f83f4ab4bedf0839f5c6dc5af5181cad2c186191785d154ca9167",
+        "experiments/llm-lab/Tests/ContractTests.swift": "6058a1704b1a1e553c9347471c0d47bb82d5415cd0e3aea3ceb30f6183ca05b9",
+        "experiments/llm-lab/Tests/GenerationTests.swift": "57a4a6567772e0c41594273930f02ccc6e00114db112a715fdb87a27fa3717a1",
+        "experiments/llm-lab/Tests/SelfTests.swift": "0a2f0eb056908cbf375ffe194e5a0b072549333137042773957d48972a77b81a",
+        "experiments/llm-lab/build.py": "677141e687852a44d2c644d607afcee4e5ace793b4c1d8ea4141c55d20a58152",
+        "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+        "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+      },
+      "scoringSHA256": "d99fbd7a5d34e55aa3f738632b9732845c2b09028b1e3ad4da900d37820949cb",
+      "sourceCommit": "d5c5165720f35491f233b4be50ce8f27f12b4e6a",
+      "sourceDirty": false,
+      "inferenceConfig": {
+        "cpu": true,
+        "sampling": "greedy",
+        "context": 2048,
+        "input": 1536,
+        "output": 512,
+        "batch": 64,
+        "microbatch": 64,
+        "threads": 4
+      },
+      "adapterVersion": "mac-cpu-v1",
+      "runtimeAdapterSHA256": "5ae5875b3f4424196caee6b98c024c230d6d02534252dfb9c480cab7cfcefb02",
+      "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+      "framework": "/Users/pavlov/Projects/nudge/build/llm-lab/vendor/build-apple/llama.xcframework/macos-arm64_x86_64"
+    },
+    {
+      "mode": "native",
+      "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+      "architecture": "x86_64",
+      "sources": {
+        "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+        "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+        "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+        "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+        "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+        "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+        "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+        "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+        "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+        "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "f19f7acbe50ad2f30868bba3f722190afb0f50cf8c778e65634b5c4e6002cb47",
+        "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "7c6b16cc9a7363819a7496f28876dec74280c2bd2fa49e37adce7ec1aefa4ac7",
+        "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "e04e011dc458c201c87260d19d285abd7a8ee80c427e35f97a9623ebeb1dacbe",
+        "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "62046d1a2998ca78e899e61aa8b10165b2bb75665e8af9633de7f8564e3f520c",
+        "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+        "experiments/llm-lab/Sources/LLMLab/GrammarValidation.swift": "ac5d617e08c3fe1136163cb30c94674d2b08d23c82c7eefc130e1111ec5bb54a",
+        "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+        "experiments/llm-lab/Sources/LLMLab/Main.swift": "670ab00c676648f0276034440ebbe0d06e16c636d1b69306cd2682f9d1fae43f",
+        "experiments/llm-lab/Sources/LLMLab/Report.swift": "0c0dec41cd37d3f1e6b2363b5830287d1d51cde361676dbd7a106f3e6698e2ef",
+        "experiments/llm-lab/Sources/LLMLab/RequestCapture.swift": "de4e4086459f83f4ab4bedf0839f5c6dc5af5181cad2c186191785d154ca9167",
+        "experiments/llm-lab/Tests/ContractTests.swift": "6058a1704b1a1e553c9347471c0d47bb82d5415cd0e3aea3ceb30f6183ca05b9",
+        "experiments/llm-lab/Tests/GenerationTests.swift": "57a4a6567772e0c41594273930f02ccc6e00114db112a715fdb87a27fa3717a1",
+        "experiments/llm-lab/Tests/SelfTests.swift": "0a2f0eb056908cbf375ffe194e5a0b072549333137042773957d48972a77b81a",
+        "experiments/llm-lab/build.py": "677141e687852a44d2c644d607afcee4e5ace793b4c1d8ea4141c55d20a58152",
+        "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+        "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+      },
+      "scoringSHA256": "d99fbd7a5d34e55aa3f738632b9732845c2b09028b1e3ad4da900d37820949cb",
+      "sourceCommit": "d5c5165720f35491f233b4be50ce8f27f12b4e6a",
+      "sourceDirty": false,
+      "inferenceConfig": {
+        "cpu": true,
+        "sampling": "greedy",
+        "context": 2048,
+        "input": 1536,
+        "output": 512,
+        "batch": 64,
+        "microbatch": 64,
+        "threads": 4
+      },
+      "adapterVersion": "mac-cpu-v1",
+      "runtimeAdapterSHA256": "5ae5875b3f4424196caee6b98c024c230d6d02534252dfb9c480cab7cfcefb02",
+      "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+      "framework": "/Users/pavlov/Projects/nudge/build/llm-lab/vendor/build-apple/llama.xcframework/macos-arm64_x86_64"
+    }
+  ],
+  "conditions": "Serial native blocks; explicit saved/new origin and original run IDs retained. Cold/warm reloads are recorded per attempt (failures can unload the model). Compilation excluded; no retries. CPU is not an iPhone benchmark.",
+  "limitations": [
+    "Causal Swift corrections/harm require independently annotated raw semantic intent; unavailable, never inferred from PASS.",
+    "Grounded spans are source-consistent annotations, not proof of correct model role classification.",
+    "Flat production diagnostics combine semantic resolution and validation; split timings unavailable for control."
+  ]
+}

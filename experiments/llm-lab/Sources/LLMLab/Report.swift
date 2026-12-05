@@ -17,13 +17,22 @@ struct AttemptResult: Encodable {
     let runtimeCommit: String
     let modelRevision: String
     let promptVersion: String
-    let contract = "flat-0.6.0.6"
+    var contract = "flat-0.6.0.6"
     let nativeInferenceCompleted: Bool
     let modelVerified: Bool
     let fixtureProvenance: String?
     let classification: Classification
     let differences: [String]
     let wallMS: Double
+    var trace: ContractTrace? = nil
+    var errorCode: String? = nil
+    var errorCategories: [String] = []
+    var provenance: AttemptProvenance?
+    var preparationMS: Double?
+    var promptBytes: Int?
+    var grammarBytes: Int?
+    var failureStage: String?
+    var nativeCallStarted: Bool?
 }
 func parsedRawFields(_ json: String?) -> [String:String]? {
     guard let json, let value = try? JSONSerialization.jsonObject(with:Data(json.utf8)) as? [String:Any] else { return nil }
@@ -44,7 +53,7 @@ func renderReport(_ rows: [AttemptResult], runID: String) -> String {
     let times = nativeRows.compactMap { $0.diagnostic?.metrics.totalMS }
     func ms(_ value: Double?) -> String { value.map { String(format:"%.1f ms",$0) } ?? "unavailable" }
     let mean = times.isEmpty ? nil : times.reduce(0,+)/Double(times.count)
-    var report = "# LLM Lab \(runID)\n\nContract: flat-0.6.0.6. Fixed contexts; exact final draft comparison.\n\n"
+    var report = "# LLM Lab \(runID)\n\nContract: \(rows.first?.contract ?? "unavailable"). Fixed contexts; exact final draft comparison.\n\n"
     report += "Correct: \(correct)/\(rows.count) (\(String(format:"%.1f",100*Double(correct)/Double(max(1,rows.count))))%). Safe rejections count only for rejection oracles with matching semantic error codes.\n\n"
     report += "| Classification | Count |\n|---|---:|\n"
     for value in Classification.allCases { report += "| \(value.rawValue) | \(rows.filter { $0.classification == value }.count) |\n" }
@@ -68,4 +77,13 @@ func renderReport(_ rows: [AttemptResult], runID: String) -> String {
 func pretty<T: Encodable>(_ value: T) -> String {
     let encoder = JSONEncoder(); encoder.outputFormatting = [.prettyPrinted,.sortedKeys,.withoutEscapingSlashes]
     return (try? encoder.encode(value)).map { String(decoding:$0,as:UTF8.self) } ?? "unavailable"
+}
+
+struct AttemptProvenance: Encodable {
+    let sourceCommit: String?
+    let promptVersion: String
+    let promptHash: String?
+    let grammarVersion: String
+    let grammarHash: String?
+    let resolverSourceHashes: [String:String]
 }

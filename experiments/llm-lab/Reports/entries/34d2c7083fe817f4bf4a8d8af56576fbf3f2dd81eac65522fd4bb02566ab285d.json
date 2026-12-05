@@ -1,0 +1,414 @@
+{
+  "requestMetadata": [
+    {
+      "testID": "heldout_v01",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v01.json",
+      "origin": "recorded-before-inference",
+      "sha256": "d6955af7140e185355f226219f9381d74e549058ec2b508a5f7584f177b57b72",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "7f65ba609939dd554a11f79a713b6980e6c675a2a384de4f7ba5ea7263cd865e",
+      "grammarHash": "884a28898a7245970dd80499d2cb5f05bfaeba8b61d818842c3cc374c7cbfeec"
+    },
+    {
+      "testID": "heldout_v02",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v02.json",
+      "origin": "recorded-before-inference",
+      "sha256": "414c5d0730fc8ad13130c3b46c51d84eceabb56ea52588a2f4b086fbca5e1e0a",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "15966c0a2baee644195f4ec0dc5040fb8eb66019b0890193d31ecb39a34704c2",
+      "grammarHash": "c6dc15fd86ab5b4db3f979585bdf78437716ea9789bff8d40dcefe54f704bb6e"
+    },
+    {
+      "testID": "heldout_v03",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v03.json",
+      "origin": "recorded-before-inference",
+      "sha256": "8f6594eed988cbb20b0f5c511ee600e43b4dcd1eaeea5bca6f17d2837a381ecf",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "3bd5c8b7d4f62786b22167366db294b36c87e99bfbb30987bb092850fb8e28fd",
+      "grammarHash": "a5b7377909dea01f6657aa145e13f806cdd7b58e83ddf8ea13903994700349a6"
+    },
+    {
+      "testID": "heldout_v04",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v04.json",
+      "origin": "recorded-before-inference",
+      "sha256": "52a0e24965092f95f262def6284d432cd82032f664a4832dde8f6c097be96b88",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "f76dabcbb3be020661e64d8f05b02acc21f7bc63bf603188b186a1cb92b01c9d",
+      "grammarHash": "75001cc49b9c0326a42b6a2050ddac7d2bd8b5aa5218c8e52370f71d162e2a88"
+    },
+    {
+      "testID": "heldout_v05",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v05.json",
+      "origin": "recorded-before-inference",
+      "sha256": "6c2be888d3c8a51133488e3ca72ab82de1c0e8fd9d5c16c46d0f0dfde8e1c78e",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "6fa1f2b562b1305a25366452087776d5729955ceaf27325ef3f23836d196f547",
+      "grammarHash": "cf302fbdcaecae08f17c67d44b946908e4a16af7dbfc49d865abc8d1af945d16"
+    },
+    {
+      "testID": "heldout_v06",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v06.json",
+      "origin": "recorded-before-inference",
+      "sha256": "2e44199259e5423514fa8374425dfded5f8e5d3254577babfb55d66f1d0812fc",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "04d139421c46ed2b7ee01d29c93269ba0ce2218f106e6efae0693d88c88d4aa0",
+      "grammarHash": "d04358d4544cd5fa46c83b40b36b3709a7f50c99b2d9d1af1c34f6ec560df1a3"
+    },
+    {
+      "testID": "heldout_v07",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v07.json",
+      "origin": "recorded-before-inference",
+      "sha256": "98486b201a12e4c0c8313ae865cda9325be1d7f38f6033b79baa81c67c9ded81",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "562e47929144ae7389921700f7c270e65e57c59c173aabecc5ad34f87d40aab0",
+      "grammarHash": "65c24110c528c28a9fb1f9a226b0a53d546a4da3bcbdf8032554b07d001bda08"
+    },
+    {
+      "testID": "heldout_v08",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v08.json",
+      "origin": "recorded-before-inference",
+      "sha256": "4efac23437a39a6c90dc8f658824dcaa4dcb1f8eaf2d94ba05c8ac345ae89254",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "9fd21206aedbc6ad5499ca00092cc04ea711fe4a6f06cc3aa113add063f96e7e",
+      "grammarHash": "ef6fd2fcf265aab7b9c09217eed3c90b54ea4626e0bf9b4cbeb786f6cd5cab89"
+    },
+    {
+      "testID": "heldout_r01",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r01.json",
+      "origin": "recorded-before-inference",
+      "sha256": "2819dd014be3ca66eb061ed65ec74d4f40d5abb763b034f6e3c26c5b518c77e8",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "e4c2bb006ca102e31a7f00f6bdb829dac65661b66b6da31f5019744bcf97da57",
+      "grammarHash": "1b40940ecce1fac0dbd9e5fcff69faf7c0e4e38ff14b9ea8c624419ccfd588e5"
+    },
+    {
+      "testID": "heldout_r02",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r02.json",
+      "origin": "recorded-before-inference",
+      "sha256": "67c703b60e9b3646cfc723a134ff2dfb89d36a6fb9121061253030433f2fc0fa",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "2755d4719103b0593fb8c9451a06e8c55363a572b5733c80781e7c6826830b66",
+      "grammarHash": "815c53c5655033aa30c6459151157aa2f04c629f5ce99c1fd3f69863dba91f56"
+    },
+    {
+      "testID": "heldout_r03",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r03.json",
+      "origin": "recorded-before-inference",
+      "sha256": "d8a9c30e1699dbc518ad8802eecab9651b7655d42ec556b98c30fa023726323d",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "de9a8f2e7b9b49158f71be842a2dc6ad07e4c71e7444b011b25485bfd4b68813",
+      "grammarHash": "20416500408fe4a5e3f681518ffce34d32a4aace4a73276f063124652a19ed0b"
+    },
+    {
+      "testID": "heldout_r04",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r04.json",
+      "origin": "recorded-before-inference",
+      "sha256": "ba0ce81194d877723540607356d10c92c6cf7e792a0846bfd3b2a7a21ccddf87",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "f2e39d42992c5f6c310e79e4f692362fae46b1643b809c245cb8ff4f2c82c8d0",
+      "grammarHash": "76d23e1acda92bb573b7b2da0583afb510d613fb357a4e4a1a7bd3f2feb1e79c"
+    },
+    {
+      "testID": "heldout_r05",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r05.json",
+      "origin": "recorded-before-inference",
+      "sha256": "c6cf62d88782f057289c46ae98fdc71f335cbdb53def49a1a18c7fd71326d4b3",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "02f9b882d8b9477a6b9c6f0154d5f0f5337f13d23a1a60d65d0faa0d504d202f",
+      "grammarHash": "d50e2ccc8e72e55782f81fc6c69f77da350d7441be09d65b2c462d68097cb894"
+    },
+    {
+      "testID": "heldout_r06",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r06.json",
+      "origin": "recorded-before-inference",
+      "sha256": "fb2cc20bb507e11d4ada21c63fd8e5638e78247c67d332b9dd2038727c2b4874",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "552db72340436aa9a3a3ff3b9a62f33480776a3bd9813f12f0dff4f1f528f423",
+      "grammarHash": "3ddcdd9f8011da6ce7ae187a9927cde4fd743a899290a63a5db005d0066109d4"
+    },
+    {
+      "testID": "heldout_r07",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r07.json",
+      "origin": "recorded-before-inference",
+      "sha256": "4268b67bba4013da4c46932163470b80633f1c3b903d0fbdafea401755cd32a3",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "11168efdd50bb24fdf2606698e45cfc8f7a987580b474d4e31987405352a95c0",
+      "grammarHash": "2941e931a4ddd1a67f5371e72efb718300c43be7f260e4afc44eee5639a3ecbc"
+    },
+    {
+      "testID": "heldout_r08",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r08.json",
+      "origin": "recorded-before-inference",
+      "sha256": "51ae1e429634dbe6f974f653796615d14689a4d4bdadb1f4c2cbb6f012728afc",
+      "systemHash": "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a",
+      "userHash": "eadc9e3a996d6071ee3fc0a12fb73ccb5c6c27c58a67ba8d3ca7be1ddfd6adef",
+      "grammarHash": "2bc142e5291a4db533713a18f2c76465d4c930d55053871608c6704923aa7436"
+    }
+  ],
+  "requestReconstruction": null,
+  "promptHashes": [
+    "2b5836bac89f9f2be113ba039385f0940234eacf0eb95ec5b8ef57ace5e8229a"
+  ],
+  "grammarHashes": [
+    "1b40940ecce1fac0dbd9e5fcff69faf7c0e4e38ff14b9ea8c624419ccfd588e5",
+    "20416500408fe4a5e3f681518ffce34d32a4aace4a73276f063124652a19ed0b",
+    "2941e931a4ddd1a67f5371e72efb718300c43be7f260e4afc44eee5639a3ecbc",
+    "2bc142e5291a4db533713a18f2c76465d4c930d55053871608c6704923aa7436",
+    "3ddcdd9f8011da6ce7ae187a9927cde4fd743a899290a63a5db005d0066109d4",
+    "65c24110c528c28a9fb1f9a226b0a53d546a4da3bcbdf8032554b07d001bda08",
+    "75001cc49b9c0326a42b6a2050ddac7d2bd8b5aa5218c8e52370f71d162e2a88",
+    "76d23e1acda92bb573b7b2da0583afb510d613fb357a4e4a1a7bd3f2feb1e79c",
+    "815c53c5655033aa30c6459151157aa2f04c629f5ce99c1fd3f69863dba91f56",
+    "884a28898a7245970dd80499d2cb5f05bfaeba8b61d818842c3cc374c7cbfeec",
+    "a5b7377909dea01f6657aa145e13f806cdd7b58e83ddf8ea13903994700349a6",
+    "c6dc15fd86ab5b4db3f979585bdf78437716ea9789bff8d40dcefe54f704bb6e",
+    "cf302fbdcaecae08f17c67d44b946908e4a16af7dbfc49d865abc8d1af945d16",
+    "d04358d4544cd5fa46c83b40b36b3709a7f50c99b2d9d1af1c34f6ec560df1a3",
+    "d50e2ccc8e72e55782f81fc6c69f77da350d7441be09d65b2c462d68097cb894",
+    "ef6fd2fcf265aab7b9c09217eed3c90b54ea4626e0bf9b4cbeb786f6cd5cab89"
+  ],
+  "resolverSourceHashes": {
+    "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+    "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+    "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+    "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+    "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+    "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+    "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+    "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+    "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+    "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "f19f7acbe50ad2f30868bba3f722190afb0f50cf8c778e65634b5c4e6002cb47",
+    "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "7c6b16cc9a7363819a7496f28876dec74280c2bd2fa49e37adce7ec1aefa4ac7",
+    "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "e04e011dc458c201c87260d19d285abd7a8ee80c427e35f97a9623ebeb1dacbe"
+  },
+  "decoderResolverVersion": "spans-v3",
+  "date": "2026-12-03",
+  "schemaVersion": 1,
+  "experimentID": "contract-comparison-v3-heldout",
+  "runID": "2026-12-03T17-01-13Z-B9D24644",
+  "contract": "spans-v3",
+  "declaredGitSHA": "d5c5165720f35491f233b4be50ce8f27f12b4e6a",
+  "hypothesis": "Contrastive examples and structural/source-candidate GBNF; strict independent Swift resolvers unchanged after freeze.",
+  "conclusion": "Observed {\"FALSE_REJECTION\": 9, \"PASS\": 3, \"SAFE_REJECTION\": 4}; no prompt/resolver tuning or hidden regeneration.",
+  "suite": "heldout",
+  "evidenceOrigin": "new",
+  "effectiveInferenceConfig": {
+    "cpu": true,
+    "sampling": "greedy",
+    "context": 2048,
+    "input": 1536,
+    "output": 512,
+    "batch": 64,
+    "microbatch": 64,
+    "threads": 4
+  },
+  "inferenceConfigProvenance": "recorded in original build-info.json",
+  "summary": {
+    "successfulNativeCalls": 3,
+    "meanSuccessfulLatencyMS": 15163.277944666666,
+    "medianSuccessfulLatencyMS": 15594.150338,
+    "p95SuccessfulLatencyMS": 17190.406812,
+    "acceptedNativeCalls": 3,
+    "meanAcceptedLatencyMS": 15163.277944666666,
+    "medianAcceptedLatencyMS": 15594.150338,
+    "p95AcceptedLatencyMS": 17190.406812,
+    "rejectedNativeCalls": 13,
+    "meanRejectedLatencyMS": 18229.300929461537,
+    "medianRejectedLatencyMS": 18286.618883,
+    "p95RejectedLatencyMS": 22014.23449,
+    "nativeCalls": 16,
+    "attemptedRuntimeCalls": 16,
+    "nativeGenerationCalls": 16,
+    "completedNativeGenerations": 16,
+    "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+    "meanPreparationMS": 9.948498625,
+    "PASS": 3,
+    "SAFE_REJECTION": 4,
+    "FALSE_REJECTION": 9,
+    "WRONG_ACCEPTANCE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "RUNTIME_FAILURE": 0,
+    "attempts": 16,
+    "jsonSyntaxRate": 1.0,
+    "schemaRate": 1.0,
+    "meanLatencyMS": 17654.4216198125,
+    "medianLatencyMS": 18014.5198675,
+    "p95LatencyMS": 22014.23449,
+    "meanEndToEndMS": 17686.444559,
+    "meanLoadMS": 40.678449875,
+    "meanPrefillMS": 8453.1195128125,
+    "meanGenerationMS": 9092.4522359375,
+    "meanFirstTokenMS": 8641.4196594375,
+    "meanSystemTokens": 439,
+    "meanInputTokens": 512.25,
+    "meanOutputTokens": 41.875,
+    "meanResidentMB": 709,
+    "meanSwiftMS": 14.735806875,
+    "meanDecodeMS": 0.5229410624999999,
+    "meanResolveMS": 14.05481775,
+    "meanValidationMS": 0.842923,
+    "normalizations": 0,
+    "groundedSpans": 7,
+    "groundedButUnsupported": 0,
+    "groundedButUnsupportedRate": 0.0,
+    "modelErrorsCorrected": null,
+    "swiftErrorsIntroduced": null,
+    "errorCodes": {
+      "span_ungrounded": 9,
+      "date_invalid": 1,
+      "date_past": 1,
+      "parameters_conflict": 2
+    },
+    "fieldDifferences": {
+      "Expected draft; rejected with span_ungrounded": 5,
+      "Expected rejection; rejected with span_ungrounded": 4
+    },
+    "errorCategories": {
+      "semantic_processing": 9
+    }
+  },
+  "pins": {
+    "mode": [
+      "native"
+    ],
+    "modelSHA256": [
+      "fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526"
+    ],
+    "runtimeCommit": [
+      "ba16f3f8c9ba560657c211d507039c3856d38d05"
+    ],
+    "modelRevision": [
+      "f36b1ea49a332ede8fe5f389bbf5b3575ef71f48"
+    ],
+    "promptVersion": [
+      "spans-v3"
+    ]
+  },
+  "build": {
+    "sourceCommit": "d5c5165720f35491f233b4be50ce8f27f12b4e6a",
+    "sourceDirty": false,
+    "inferenceConfig": {
+      "cpu": true,
+      "sampling": "greedy",
+      "context": 2048,
+      "input": 1536,
+      "output": 512,
+      "batch": 64,
+      "microbatch": 64,
+      "threads": 4
+    },
+    "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+    "architecture": "x86_64",
+    "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+    "runtimeAdapterSHA256": "5ae5875b3f4424196caee6b98c024c230d6d02534252dfb9c480cab7cfcefb02",
+    "scoringSHA256": "d99fbd7a5d34e55aa3f738632b9732845c2b09028b1e3ad4da900d37820949cb",
+    "sources": {
+      "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+      "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+      "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+      "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+      "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+      "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+      "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+      "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+      "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+      "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "f19f7acbe50ad2f30868bba3f722190afb0f50cf8c778e65634b5c4e6002cb47",
+      "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "7c6b16cc9a7363819a7496f28876dec74280c2bd2fa49e37adce7ec1aefa4ac7",
+      "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "e04e011dc458c201c87260d19d285abd7a8ee80c427e35f97a9623ebeb1dacbe",
+      "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "62046d1a2998ca78e899e61aa8b10165b2bb75665e8af9633de7f8564e3f520c",
+      "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+      "experiments/llm-lab/Sources/LLMLab/GrammarValidation.swift": "ac5d617e08c3fe1136163cb30c94674d2b08d23c82c7eefc130e1111ec5bb54a",
+      "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+      "experiments/llm-lab/Sources/LLMLab/Main.swift": "670ab00c676648f0276034440ebbe0d06e16c636d1b69306cd2682f9d1fae43f",
+      "experiments/llm-lab/Sources/LLMLab/Report.swift": "0c0dec41cd37d3f1e6b2363b5830287d1d51cde361676dbd7a106f3e6698e2ef",
+      "experiments/llm-lab/Sources/LLMLab/RequestCapture.swift": "de4e4086459f83f4ab4bedf0839f5c6dc5af5181cad2c186191785d154ca9167",
+      "experiments/llm-lab/Tests/ContractTests.swift": "6058a1704b1a1e553c9347471c0d47bb82d5415cd0e3aea3ceb30f6183ca05b9",
+      "experiments/llm-lab/Tests/GenerationTests.swift": "57a4a6567772e0c41594273930f02ccc6e00114db112a715fdb87a27fa3717a1",
+      "experiments/llm-lab/Tests/SelfTests.swift": "0a2f0eb056908cbf375ffe194e5a0b072549333137042773957d48972a77b81a",
+      "experiments/llm-lab/build.py": "677141e687852a44d2c644d607afcee4e5ace793b4c1d8ea4141c55d20a58152",
+      "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+      "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+    }
+  },
+  "artifacts": {
+    "results": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/results.jsonl",
+      "sha256": "a7cdb9faace4bf09531a0cf6169ad5ee4c28898e01f95347bab32443aaac4c25"
+    },
+    "dataset": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/dataset.json",
+      "sha256": "2c4eb4c6438279eec41ddab395d80e90ac2de71bc4fa4fabf54bbf48bddf37f3"
+    },
+    "buildInfo": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/build-info.json",
+      "sha256": "f586488dc1f700f2f41b2197a4bf8f32e5ccfd92d7d96cbf3cbfbb924090dab7"
+    }
+  },
+  "requests": [
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r01.json",
+      "sha256": "2819dd014be3ca66eb061ed65ec74d4f40d5abb763b034f6e3c26c5b518c77e8"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r02.json",
+      "sha256": "67c703b60e9b3646cfc723a134ff2dfb89d36a6fb9121061253030433f2fc0fa"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r03.json",
+      "sha256": "d8a9c30e1699dbc518ad8802eecab9651b7655d42ec556b98c30fa023726323d"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r04.json",
+      "sha256": "ba0ce81194d877723540607356d10c92c6cf7e792a0846bfd3b2a7a21ccddf87"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r05.json",
+      "sha256": "c6cf62d88782f057289c46ae98fdc71f335cbdb53def49a1a18c7fd71326d4b3"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r06.json",
+      "sha256": "fb2cc20bb507e11d4ada21c63fd8e5638e78247c67d332b9dd2038727c2b4874"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r07.json",
+      "sha256": "4268b67bba4013da4c46932163470b80633f1c3b903d0fbdafea401755cd32a3"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_r08.json",
+      "sha256": "51ae1e429634dbe6f974f653796615d14689a4d4bdadb1f4c2cbb6f012728afc"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v01.json",
+      "sha256": "d6955af7140e185355f226219f9381d74e549058ec2b508a5f7584f177b57b72"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v02.json",
+      "sha256": "414c5d0730fc8ad13130c3b46c51d84eceabb56ea52588a2f4b086fbca5e1e0a"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v03.json",
+      "sha256": "8f6594eed988cbb20b0f5c511ee600e43b4dcd1eaeea5bca6f17d2837a381ecf"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v04.json",
+      "sha256": "52a0e24965092f95f262def6284d432cd82032f664a4832dde8f6c097be96b88"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v05.json",
+      "sha256": "6c2be888d3c8a51133488e3ca72ab82de1c0e8fd9d5c16c46d0f0dfde8e1c78e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v06.json",
+      "sha256": "2e44199259e5423514fa8374425dfded5f8e5d3254577babfb55d66f1d0812fc"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v07.json",
+      "sha256": "98486b201a12e4c0c8313ae865cda9325be1d7f38f6033b79baa81c67c9ded81"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/Requests/heldout_v08.json",
+      "sha256": "4efac23437a39a6c90dc8f658824dcaa4dcb1f8eaf2d94ba05c8ac345ae89254"
+    }
+  ],
+  "unavailable": "Null fields are unavailable in original evidence; declaredGitSHA is supplied metadata, not reconstructed artifact provenance."
+}

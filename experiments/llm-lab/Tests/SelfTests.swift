@@ -1,6 +1,12 @@
 import Foundation
 
 func runSelfTests(root: URL) async throws {
+    try runDeterministicFastPathTests(root:root)
+    try await runGenerationTests(root: root)
+    try await runContractTests(root: root)
+    try await runAdditionalContractTests(root: root)
+    try await runOmissionReviewTests(root: root)
+    try runJSONClassificationTests()
     func check(_ condition: Bool, _ message: String) throws { if !condition { throw LabError("Self-test failed: \(message)") } }
     func snapshot(_ patch: [String:Any] = [:]) throws -> DraftSnapshot {
         var value: [String:Any] = ["title":"Позвонить маме","date":"2026-12-02T07:00:00Z","precision":"time","alarm":true,"calendar":true]

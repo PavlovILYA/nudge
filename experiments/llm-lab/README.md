@@ -1,4 +1,6 @@
-# Nudge LLM Lab — flat contract 0.6.0.6
+# Nudge LLM Lab — three-contract comparison
+
+See [CONTRACTS.md](CONTRACTS.md) for the Flat / Typed Schedule / Temporal Spans architecture, schemas, iOS compilation check and comparison commands. Flat 0.6.0.6 remains the frozen control. The original setup and control details follow.
 
 A terminal-only integration lab for **Intel macOS 15+ / Swift 6.1+**, Python 3 (standard library), and CommandLineTools or Xcode. No SwiftUI, AlarmKit, SwiftData store, Simulator, server or additional inference runtime. App version stays 0.6.0.6. This directory is not an Xcode target and is never packaged in the IPA.
 
@@ -70,15 +72,15 @@ Only platform adapters are generated in ignored build storage, with checked sour
 3. A tiny `Reminder.ValidationError.pastDate` error tag replaces only the SwiftData entity dependency of TaskDateRules. No Reminder persistence behavior is implemented or claimed tested.
 4. Native mode compiles the complete **current production LlamaRuntime.swift**, changing exactly the simulator GPU-offload conditional to the macOS conditional in the generated adapter. There is no separate inference loop. Runtime/model loading, ChatML, non-thinking assistant suffix, tokenizer, GBNF sampler order, greedy, context **2048**, input **1536**, output **512**, batch/microbatch **64**, **4 threads**, memory reset, deadlines and cleanup stay production code.
 
-Source and adapter/build-script SHA-256 hashes, compiler version, host architecture and runtime binary hash are saved in each run's `build-info.json`. Binary cache invalidates when any input changes. There are no production file edits in this development-tool change. If a checked platform boundary changes, the build fails and requires auditing the adapter.
+Source and adapter/build-script SHA-256 hashes, compiler version, host architecture and runtime binary hash are saved in each run's `build-info.json`. Binary cache invalidates when any input changes. There are no production file edits in this development-tool change. New portable contracts compile alongside these domain sources but remain outside the shipping app target. If a checked platform boundary changes, the build fails and requires auditing the adapter.
 
 ## Oracles and scoring
 
 Datasets/regression.json contains **51 independently specified synthetic commands**, fixed current instants/time zones/locales/Calendar availability, exact expected title/date/precision/alarm/Calendar/recurrence, or allowed semantic rejection codes. Foundation weekday numbering stays Sunday=1, Monday=2, Friday=6. Expected dates do not use the computer clock. Smoke IDs reference the same oracles, avoiding duplicated expectations.
 
-Dataset version and contract are explicit. Only `flat-0.6.0.6` is implemented: unknown contracts abort. New contracts can later add an explicitly versioned dataset/runner boundary without modifying these existing oracles. No Typed Schedule/Temporal Spans/alternate interpreter is implemented now.
+Dataset version and contract are explicit. `--contract flat` (default), `typed`, and `spans` share these unchanged final-draft oracles. Unknown contracts abort. Each new format has an independent decoder and semantic resolver; see CONTRACTS.md.
 
-Generation always goes through LocalLLMInterpreter and the production final `ReminderDraft.validated` path. Exact final fields, including date instant and recurrence interval/weekdays/monthDay, are compared. JSON syntax/decodability alone does not count as correct. Original generation is stored separately so a corrected model action is visible rather than attributed to Qwen.
+Flat generation always goes through LocalLLMInterpreter and the production final `ReminderDraft.validated` path. Exact final fields, including date instant and recurrence interval/weekdays/monthDay, are compared. JSON syntax/decodability alone does not count as correct. Original generation is stored separately so a corrected model action is visible rather than attributed to Qwen.
 
 | Classification | Meaning |
 |---|---|

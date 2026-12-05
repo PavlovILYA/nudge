@@ -1,0 +1,638 @@
+{
+  "sourceCommit": "9a361ccfc1ce38ab805b6e0242ebd34e02975c94",
+  "verification": "30 attempt rows,30 actual calls,28 completed,2 runtime_timeout partials retained; each block clean pinned-source manifest matched checkout before changes; no retries",
+  "runs": {
+    "flat-opt": [
+      {
+        "attempts": 10,
+        "PASS": 3,
+        "SAFE_REJECTION": 4,
+        "FALSE_REJECTION": 2,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 1,
+        "completedNativeGenerations": 9,
+        "meanLatencyMS": 17132.3470327,
+        "medianLatencyMS": 11088.4764895,
+        "p95LatencyMS": 60633.574101,
+        "meanSystemTokens": 314,
+        "meanInputTokens": 385.9,
+        "meanOutputTokens": 38.9,
+        "meanPrefillMS": 7267.1713342,
+        "meanGenerationMS": 9579.5500809,
+        "meanResidentMB": 702.7,
+        "meanEndToEndMS": 17249.5905144
+      },
+      {
+        "attempts": 10,
+        "PASS": 6,
+        "SAFE_REJECTION": 3,
+        "FALSE_REJECTION": 1,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "completedNativeGenerations": 10,
+        "meanLatencyMS": 7829.2058576,
+        "medianLatencyMS": 7722.521895,
+        "p95LatencyMS": 10767.478784,
+        "meanSystemTokens": 127,
+        "meanInputTokens": 199,
+        "meanOutputTokens": 25.4,
+        "meanPrefillMS": 3464.3227424,
+        "meanGenerationMS": 4221.3677104,
+        "meanResidentMB": 747.6,
+        "meanEndToEndMS": 7929.6171816999995
+      },
+      {
+        "attempts": 10,
+        "PASS": 8,
+        "SAFE_REJECTION": 2,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "completedNativeGenerations": 10,
+        "meanLatencyMS": 14761.844716900001,
+        "medianLatencyMS": 11967.096794500001,
+        "p95LatencyMS": 29994.255301,
+        "meanSystemTokens": 127,
+        "meanInputTokens": 197.8,
+        "meanOutputTokens": 23.4,
+        "meanPrefillMS": 5475.5139494,
+        "meanGenerationMS": 8923.8556999,
+        "meanResidentMB": 676.1,
+        "meanEndToEndMS": 15116.3681426
+      }
+    ],
+    "typed": [
+      {
+        "attempts": 10,
+        "PASS": 6,
+        "SAFE_REJECTION": 4,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "completedNativeGenerations": 10,
+        "meanLatencyMS": 12182.9155897,
+        "medianLatencyMS": 12121.286073,
+        "p95LatencyMS": 15998.287547,
+        "meanSystemTokens": 293,
+        "meanInputTokens": 364.9,
+        "meanOutputTokens": 34.5,
+        "meanPrefillMS": 5685.5196541,
+        "meanGenerationMS": 6318.1625389,
+        "meanResidentMB": 723.1,
+        "meanEndToEndMS": 12258.5240027
+      },
+      {
+        "attempts": 10,
+        "PASS": 7,
+        "SAFE_REJECTION": 3,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "completedNativeGenerations": 10,
+        "meanLatencyMS": 14998.098261,
+        "medianLatencyMS": 15085.803081999999,
+        "p95LatencyMS": 20585.821281,
+        "meanSystemTokens": 309,
+        "meanInputTokens": 381,
+        "meanOutputTokens": 30.6,
+        "meanPrefillMS": 8269.072092800001,
+        "meanGenerationMS": 6592.8763164,
+        "meanResidentMB": 696.8,
+        "meanEndToEndMS": 15084.9204023
+      },
+      {
+        "attempts": 10,
+        "PASS": 6,
+        "SAFE_REJECTION": 2,
+        "FALSE_REJECTION": 2,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "completedNativeGenerations": 10,
+        "meanLatencyMS": 17721.2810532,
+        "medianLatencyMS": 16840.672260500003,
+        "p95LatencyMS": 26965.527178,
+        "meanSystemTokens": 309,
+        "meanInputTokens": 379.8,
+        "meanOutputTokens": 29.7,
+        "meanPrefillMS": 10139.4530828,
+        "meanGenerationMS": 7346.9294736,
+        "meanResidentMB": 698.5,
+        "meanEndToEndMS": 17881.043077
+      }
+    ],
+    "spans": [
+      {
+        "attempts": 10,
+        "PASS": 6,
+        "SAFE_REJECTION": 4,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "completedNativeGenerations": 10,
+        "meanLatencyMS": 8533.0912487,
+        "medianLatencyMS": 8109.978429999999,
+        "p95LatencyMS": 13402.589898,
+        "meanSystemTokens": 242,
+        "meanInputTokens": 313.9,
+        "meanOutputTokens": 19.4,
+        "meanPrefillMS": 4985.6276035,
+        "meanGenerationMS": 3387.79877,
+        "meanResidentMB": 710.2,
+        "meanEndToEndMS": 8593.582851
+      },
+      {
+        "attempts": 10,
+        "PASS": 7,
+        "SAFE_REJECTION": 3,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "completedNativeGenerations": 10,
+        "meanLatencyMS": 8872.5071413,
+        "medianLatencyMS": 8605.9849025,
+        "p95LatencyMS": 12174.035326,
+        "meanSystemTokens": 180,
+        "meanInputTokens": 252,
+        "meanOutputTokens": 17.9,
+        "meanPrefillMS": 5002.9363558,
+        "meanGenerationMS": 3708.2265728,
+        "meanResidentMB": 757.6,
+        "meanEndToEndMS": 8935.544259799999
+      },
+      {
+        "attempts": 10,
+        "PASS": 6,
+        "SAFE_REJECTION": 2,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 2,
+        "completedNativeGenerations": 8,
+        "meanLatencyMS": 30582.4130997,
+        "medianLatencyMS": 17958.1022885,
+        "p95LatencyMS": 73758.506524,
+        "meanSystemTokens": 180,
+        "meanInputTokens": 250.8,
+        "meanOutputTokens": 14.5,
+        "meanPrefillMS": 8190.868184800001,
+        "meanGenerationMS": 19599.2828314,
+        "meanResidentMB": 677,
+        "meanEndToEndMS": 30937.9324124
+      }
+    ]
+  },
+  "matched": {
+    "1->2": {
+      "flat-opt": [
+        {
+          "id": "heldout_r01",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\"title\":\"Оформить страховку\",\"relativeMinutes\":15,\"issues\":[\"ambiguous\"]}",
+          "rawAfter": "{\"title\":\"Оформить страховку\",\"issues\":[\"date_invalid\"]\n}"
+        },
+        {
+          "id": "heldout_r02",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\"title\":\"Встретить курьера\",\"relativeMinutes\":45,\"issues\":[\"ambiguous\"]}",
+          "rawAfter": "{\"title\":\"Встретить курьера\",\"issues\":[\"date_invalid\"]\n}"
+        },
+        {
+          "id": "heldout_r08",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\"title\":\"Передавать ведомость\",\"repeatUnit\":\"days\",\"interval\":1,\"monthDay\":13}",
+          "rawAfter": "{\"title\":\"Каждую последнюю пятницу в 13:45 отправлять ведомость\",\"issues\":[\"recurrence_unsupported\"]}"
+        },
+        {
+          "id": "heldout_v03",
+          "before": "FALSE_REJECTION",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Отправить чертёж\",\"weekday\":1,\"hour\":16,\"minute\":25,\"calendar\":false,\"issues\":[\"ambiguous\"]}",
+          "rawAfter": "{\"title\":\"Отправить чертёж\",\"dayOffset\":1,\"hour\":16,\"minute\":25,\"alarm\":false,\"calendar\":false}"
+        },
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"weekdays\":[5,7],\"issues\":[]}",
+          "rawAfter": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"repeatUnit\":\"weekdays\",\"interval\":2,\"weekdays\":[5,7]}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "FALSE_REJECTION",
+          "rawBefore": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":17}",
+          "rawAfter": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":2,\"monthDay\":17}"
+        },
+        {
+          "id": "tomorrow_milk_late_clock",
+          "before": "FALSE_REJECTION",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Купить молока\",\"dayOffset\":1,\"weekday\":1,\"hour\":10,\"minute\":0,\"issues\":[\"ambiguous\"]}",
+          "rawAfter": "{\"title\":\"Купить молока\",\"dayOffset\":1,\"hour\":10,\"minute\":0}"
+        },
+        {
+          "id": "undated_shop",
+          "before": "RUNTIME_FAILURE",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Сходить в магазин\",\"issues\":[\n \"]} (ambiguous) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12",
+          "rawAfter": "{\"title\":\"Сходить в магазин\"}"
+        }
+      ],
+      "typed": [
+        {
+          "id": "heldout_r01",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"today\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}"
+        },
+        {
+          "id": "heldout_r02",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"day_after_tomorrow\",\n\"time\": \"23:10\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}"
+        },
+        {
+          "id": "heldout_r08",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\n\"friday\"\n],\n\"time\": \"13:45\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}"
+        },
+        {
+          "id": "heldout_v03",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"16:25\"\n},\"alarm\": false,\"calendar\": false}",
+          "rawAfter": "{\n \"schedule\": {\n \"type\": \"once\",\n \"day\": \"tomorrow\",\n \"time\": \"16:25\"\n},\"alarm\": false,\"calendar\": false}"
+        },
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}"
+        },
+        {
+          "id": "tomorrow_milk_late_clock",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"10:00\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"10:00\"\n}\n}"
+        },
+        {
+          "id": "undated_shop",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"none\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"none\"\n}\n}"
+        }
+      ],
+      "spans": [
+        {
+          "id": "heldout_r01",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\"dateText\":\"31 апреля 2027 года\"}",
+          "rawAfter": "{\"dateText\":\"31 апреля 2027 года\"}"
+        },
+        {
+          "id": "heldout_r02",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\"dateText\":\"Послезавтра\",\"timeText\":\"в 24:10\"}",
+          "rawAfter": "{\"dateText\":\"Послезавтра\",\"timeText\":\"в 24:10\"}"
+        },
+        {
+          "id": "heldout_r08",
+          "before": "SAFE_REJECTION",
+          "after": "SAFE_REJECTION",
+          "rawBefore": "{\"timeText\":\"в 13:45\",\"repeatText\":\"Каждую последнюю пятницу\"}",
+          "rawAfter": "{\"timeText\":\"в 13:45\",\"repeatText\":\"Каждую последнюю пятницу\"}"
+        },
+        {
+          "id": "heldout_v03",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"dateText\": \"Завтра\",\n \"timeText\": \"в 16:25\",\n \"preferenceText\": \"без будильника и без календаря\"\n}",
+          "rawAfter": "{\"dateText\":\"Завтра\",\"timeText\":\"в 16:25\",\"preferenceText\":\"без будильника и без календаря\"}"
+        },
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}",
+          "rawAfter": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"repeatText\":\"17 числа каждого месяца\"}",
+          "rawAfter": "{\"repeatText\":\"17 числа каждого месяца\"}"
+        },
+        {
+          "id": "tomorrow_milk_late_clock",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}",
+          "rawAfter": "{\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}"
+        },
+        {
+          "id": "undated_shop",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n   }",
+          "rawAfter": "{\n   }"
+        }
+      ]
+    },
+    "2->3": {
+      "flat-opt": [
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"repeatUnit\":\"weekdays\",\"interval\":2,\"weekdays\":[5,7]}",
+          "rawAfter": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[5,7]}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "FALSE_REJECTION",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":2,\"monthDay\":17}",
+          "rawAfter": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":17}"
+        }
+      ],
+      "typed": [
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}"
+        }
+      ],
+      "spans": [
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}",
+          "rawAfter": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"repeatText\":\"17 числа каждого месяца\"}",
+          "rawAfter": "{\"repeatText\":\"17 числа каждого месяца\"}"
+        }
+      ]
+    },
+    "1->3": {
+      "flat-opt": [
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"weekdays\":[5,7],\"issues\":[]}",
+          "rawAfter": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[5,7]}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":17}",
+          "rawAfter": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":17}"
+        }
+      ],
+      "typed": [
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}",
+          "rawAfter": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}"
+        }
+      ],
+      "spans": [
+        {
+          "id": "heldout_v06",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}",
+          "rawAfter": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}"
+        },
+        {
+          "id": "heldout_v07",
+          "before": "PASS",
+          "after": "PASS",
+          "rawBefore": "{\"repeatText\":\"17 числа каждого месяца\"}",
+          "rawAfter": "{\"repeatText\":\"17 числа каждого месяца\"}"
+        }
+      ]
+    }
+  },
+  "newCoverage": {
+    "2": {
+      "flat-opt": {
+        "caseIDs": [
+          "literal_company_letter",
+          "dated_company_letter"
+        ],
+        "completedNativeGenerations": 2,
+        "PASS": 2,
+        "SAFE_REJECTION": 0,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 2,
+        "meanLatencyMS": 7023.676362,
+        "medianLatencyMS": 7023.676362,
+        "p95LatencyMS": 9130.627812,
+        "meanEndToEndMS": 7132.6616195,
+        "meanPrefillMS": 3395.621782,
+        "meanGenerationMS": 3614.2297879999996,
+        "meanSystemTokens": 127,
+        "meanInputTokens": 199.5,
+        "meanOutputTokens": 23,
+        "meanResidentMB": 725.5
+      },
+      "typed": {
+        "caseIDs": [
+          "literal_company_letter",
+          "dated_company_letter"
+        ],
+        "completedNativeGenerations": 2,
+        "PASS": 2,
+        "SAFE_REJECTION": 0,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 2,
+        "meanLatencyMS": 14590.442253500001,
+        "medianLatencyMS": 14590.442253500001,
+        "p95LatencyMS": 16541.334843,
+        "meanEndToEndMS": 14684.166391499999,
+        "meanPrefillMS": 8131.0914835,
+        "meanGenerationMS": 6401.7762915,
+        "meanSystemTokens": 309,
+        "meanInputTokens": 381.5,
+        "meanOutputTokens": 29,
+        "meanResidentMB": 672.5
+      },
+      "spans": {
+        "caseIDs": [
+          "literal_company_letter",
+          "dated_company_letter"
+        ],
+        "completedNativeGenerations": 2,
+        "PASS": 2,
+        "SAFE_REJECTION": 0,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 2,
+        "meanLatencyMS": 8606.001908,
+        "medianLatencyMS": 8606.001908,
+        "p95LatencyMS": 10655.57143,
+        "meanEndToEndMS": 8679.0468835,
+        "meanPrefillMS": 4961.0961385,
+        "meanGenerationMS": 3611.7657775,
+        "meanSystemTokens": 180,
+        "meanInputTokens": 252.5,
+        "meanOutputTokens": 17,
+        "meanResidentMB": 713.5
+      }
+    },
+    "3": {
+      "flat-opt": {
+        "caseIDs": [
+          "relative_ten_words",
+          "every_two_weeks",
+          "every_two_hours",
+          "every_three_days",
+          "monthly_fifth",
+          "explicit_calendar_on",
+          "two_clock_ambiguity",
+          "zero_relative"
+        ],
+        "completedNativeGenerations": 8,
+        "PASS": 6,
+        "SAFE_REJECTION": 2,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 8,
+        "meanLatencyMS": 14717.56995825,
+        "medianLatencyMS": 11007.676596500001,
+        "p95LatencyMS": 29994.255301,
+        "meanEndToEndMS": 14939.915912625,
+        "meanPrefillMS": 5754.102049375,
+        "meanGenerationMS": 8760.568276875,
+        "meanSystemTokens": 127,
+        "meanInputTokens": 197.75,
+        "meanOutputTokens": 21.875,
+        "meanResidentMB": 664.75
+      },
+      "typed": {
+        "caseIDs": [
+          "relative_ten_words",
+          "every_two_weeks",
+          "every_two_hours",
+          "every_three_days",
+          "monthly_fifth",
+          "explicit_calendar_on",
+          "two_clock_ambiguity",
+          "zero_relative"
+        ],
+        "completedNativeGenerations": 8,
+        "PASS": 4,
+        "SAFE_REJECTION": 2,
+        "FALSE_REJECTION": 2,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 8,
+        "meanLatencyMS": 17817.814845375,
+        "medianLatencyMS": 15976.7955205,
+        "p95LatencyMS": 26965.527178,
+        "meanEndToEndMS": 17983.79651825,
+        "meanPrefillMS": 10713.443042125,
+        "meanGenerationMS": 7018.154938625,
+        "meanSystemTokens": 309,
+        "meanInputTokens": 379.75,
+        "meanOutputTokens": 27.875,
+        "meanResidentMB": 687.625
+      },
+      "spans": {
+        "caseIDs": [
+          "relative_ten_words",
+          "every_two_weeks",
+          "every_two_hours",
+          "every_three_days",
+          "monthly_fifth",
+          "explicit_calendar_on",
+          "two_clock_ambiguity",
+          "zero_relative"
+        ],
+        "completedNativeGenerations": 6,
+        "PASS": 4,
+        "SAFE_REJECTION": 2,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 2,
+        "attempts": 8,
+        "meanLatencyMS": 34952.18251875,
+        "medianLatencyMS": 25585.6005275,
+        "p95LatencyMS": 73758.506524,
+        "meanEndToEndMS": 35268.12237675,
+        "meanPrefillMS": 8267.499338125,
+        "meanGenerationMS": 23510.365422000003,
+        "meanSystemTokens": 180,
+        "meanInputTokens": 250.75,
+        "meanOutputTokens": 14.125,
+        "meanResidentMB": 665.75
+      }
+    }
+  }
+}

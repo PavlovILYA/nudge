@@ -1,0 +1,44 @@
+{
+  "schemaVersion": 1,
+  "experiment": "chat-heldout-400",
+  "fastPath": "deterministic-spans-v1",
+  "llmContracts": [
+    "flat-opt-v3",
+    "typed-v6",
+    "spans-v5"
+  ],
+  "developmentSuites": [
+    "full-regression-67",
+    "optimization-extras"
+  ],
+  "unseenCorpusContentReadBeforeFreeze": false,
+  "readBeforeFreeze": "Archive member names and README only; source ZIP still opaque/unmodified",
+  "semanticSources": {
+    "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "8e55308549c68d387178ab2c5b780ee7d60691e54ad3fb05e10cd69db6b5c046",
+    "experiments/llm-lab/Sources/Contracts/DeterministicFastPath.swift": "8337ed0285653b2b77b4f905797b919ebff628bc5680cfd04886dd043e5b37cd",
+    "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "840a8eace6313166bc596fae3893f9e545c58bf67baee47c17ad13d430c77d37",
+    "experiments/llm-lab/Sources/Contracts/OptimizedFlatContract.swift": "208e56321e879e6a06a1c7889cc8bdc9428e9ee103494df7064bb0d0d42491bc",
+    "experiments/llm-lab/Sources/Contracts/SourceAction.swift": "ce7515b931c23b91ec0d45690ff7649ac676aaf0aa9d900706d8c0cd4516c6b7",
+    "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "2d2728681eb831f2ae47088e95b53ec035d384f690fb316c6d0d45442e492b0a",
+    "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "dfe0aaecf9e1b15d268ab4e956c4479a961ee3c9ebc7de5ec41d01b9f1928786",
+    "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "790bcac5777b6be58c0a5ae4e85c547b653c342df6b19f88e409d4d69e8e468e",
+    "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "62046d1a2998ca78e899e61aa8b10165b2bb75665e8af9633de7f8564e3f520c",
+    "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+    "experiments/llm-lab/Sources/LLMLab/FastPathRun.swift": "777eb55afcefdfa3412fafe7c61c93fb33c15743d085208b08e67686d4d28a54",
+    "experiments/llm-lab/Sources/LLMLab/GrammarValidation.swift": "6bc992500c6a15827baf632de43026f25a48c88c413e7d57de8cdd052dcad5d1",
+    "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+    "experiments/llm-lab/Sources/LLMLab/Main.swift": "435fb7feac08ec94a0fe7a09977fb5ef99c6a0d84fae8eb0b7e61c5e37c0516b",
+    "experiments/llm-lab/Sources/LLMLab/Report.swift": "0c0dec41cd37d3f1e6b2363b5830287d1d51cde361676dbd7a106f3e6698e2ef",
+    "experiments/llm-lab/Sources/LLMLab/RequestCapture.swift": "de4e4086459f83f4ab4bedf0839f5c6dc5af5181cad2c186191785d154ca9167",
+    "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+    "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+    "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+    "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+    "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+    "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+    "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+    "experiments/llm-lab/build.py": "677141e687852a44d2c644d607afcee4e5ace793b4c1d8ea4141c55d20a58152",
+    "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+    "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+  }
+}

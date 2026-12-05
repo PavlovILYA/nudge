@@ -1,0 +1,72 @@
+Run 2026-12-03T17-23-50Z-6759BA63 mode=native contract=spans-v3 cases=51 output=/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/spans/2026-12-03T17-23-50Z-6759BA63
+[PASS] undated_shop
+[PASS] undated_call
+[PASS] undated_clean
+[FALSE_REJECTION] tomorrow_milk_late_clock — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] tomorrow_bread_early_clock — Expected draft; rejected with span_ungrounded
+[PASS] speech_spaced_noon
+[PASS] speech_clean_noon
+[PASS] speech_spaced_nine_thirty
+[PASS] speech_spaced_fourteen
+[FALSE_REJECTION] day_after_tomorrow — Expected draft; rejected with span_ungrounded
+[PASS] today_future
+[PASS] clock_evening_alarm
+[PASS] clock_morning_rollover
+[PASS] midnight_rollover
+[PASS] midnight_tomorrow
+[FALSE_REJECTION] december_day — Expected draft; rejected with span_ungrounded
+[PASS] december_exact
+[PASS] relative_45
+[PASS] relative_ten_words
+[FALSE_REJECTION] relative_hour — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] weekly_monday — Expected draft; rejected with span_ungrounded
+[PASS] weekly_tuesday
+[PASS] weekly_wednesday
+[PASS] weekly_thursday
+[PASS] weekly_friday
+[PASS] weekly_saturday
+[PASS] weekly_sunday_noon
+[PASS] weekly_multiple
+[PASS] daily_nine
+[PASS] every_three_days
+[PASS] every_two_weeks
+[FALSE_REJECTION] monthly_fifth — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] every_two_hours — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] every_five_minutes — Expected draft; rejected with span_ungrounded
+[PASS] tomorrow_alarm_off
+[PASS] clock_calendar_off
+[PASS] day_alarm_off
+[FALSE_REJECTION] day_no_calendar_available — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] explicit_calendar_on — Expected draft; rejected with span_ungrounded
+[SAFE_REJECTION] invalid_february
+[SAFE_REJECTION] zero_relative
+[FALSE_REJECTION] zero_repeat — Expected rejection; rejected with span_ungrounded
+[SAFE_REJECTION] unsupported_ordinal_weekday
+[SAFE_REJECTION] two_clock_ambiguity
+[SAFE_REJECTION] today_past_clock
+[SAFE_REJECTION] invalid_hour
+[SAFE_REJECTION] absolute_relative_conflict
+[FALSE_REJECTION] past_named_day — Expected rejection; rejected with span_ungrounded
+[SAFE_REJECTION] dst_missing_wall_clock
+[FALSE_REJECTION] conversational_prefix — Expected draft; rejected with span_ungrounded
+[PASS] clock_middle_action
+
+# LLM Lab 2026-12-03T17-23-50Z-6759BA63
+
+Contract: spans-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 37/51 (72.5%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 29 |
+| SAFE_REJECTION | 8 |
+| FALSE_REJECTION | 14 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 51/51. Runtime mean: 15313.1 ms; median: 15441.4 ms; p95 (nearest rank): 19269.6 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-regression/spans/2026-12-03T17-23-50Z-6759BA63/report.md

@@ -1,0 +1,29 @@
+{
+  "activeContract": null,
+  "completed": [
+    {
+      "stage": "optimization",
+      "contract": "flat-opt",
+      "expectedCases": 10,
+      "completedCases": 10,
+      "exitCode": 1,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/optimization/flat-opt/2026-12-03T19-56-38Z-E0829FE2/results.jsonl"
+    },
+    {
+      "stage": "optimization",
+      "contract": "typed",
+      "expectedCases": 10,
+      "completedCases": 10,
+      "exitCode": 0,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/optimization/typed/2026-12-03T19-58-03Z-63A064B1/results.jsonl"
+    },
+    {
+      "stage": "optimization",
+      "contract": "spans",
+      "expectedCases": 10,
+      "completedCases": 10,
+      "exitCode": 0,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/optimization/spans/2026-12-03T20-00-41Z-59536503/results.jsonl"
+    }
+  ]
+}

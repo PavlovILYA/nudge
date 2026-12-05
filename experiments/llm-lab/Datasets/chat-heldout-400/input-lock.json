@@ -1,0 +1,22 @@
+{
+  "dataset": "chat-heldout-400",
+  "cases": 400,
+  "valid": 200,
+  "rejection": 200,
+  "frozenSourceCommit": "b89da18f8f0226bc1f9e21f9f813936600a0f1e8",
+  "suppliedSealUnchanged": true,
+  "suppliedSealSHA256": "7f5801ac589b452f192e874b2e628558f1d06b1c3ccdb0021553e96f8fd7eb65",
+  "sourceArchiveSHA256": "8cb5010017f54139bfaf4ad0597ebfae23f72615b14c0b1074dfaf8b7f5dd582",
+  "artifacts": {
+    "README.md": "fcbae8cb73a16473ef9d261f152495a1cf1e908a7cf9e7c752d1d4dc11f98784",
+    "build_dataset.py": "b5a973bb0a6eaa7f435b2b210dca71519e334c8caf210111b6a87dd1207926e7",
+    "dataset.json": "7fdc711f72e46fe046538b33924818a4e1f6b6a5d920ee533759f7603c66bd39",
+    "invalid.tsv": "7c3759eeea876516533c41ca48f4eff956a996cde74252234d504d145e99f936",
+    "native-catalog.json": "a0e6b6662b7da4d08681129f5ca9c8a2694dacbceca9280f9a2ac62367ba9ae8",
+    "oracle-notes.json": "a03cd818009ce0a6be08b9d7164b9eccf9ce017e6643e19125fe04e4fa897440",
+    "seal.json": "7f5801ac589b452f192e874b2e628558f1d06b1c3ccdb0021553e96f8fd7eb65",
+    "valid.tsv": "8f74d909627143b5487b61bb7bac9f633222c4292984c33e5c9d4903ae2f1609",
+    "validation.json": "084d889e4462ccc0f7fafb33e2948b373821cde22f4ac7162b81747bbefc9f2d"
+  },
+  "validation": "Schema,IDs,counts,provided checksums only; no interpretation/fixture/model on new cases before source freeze; generator not executed"
+}

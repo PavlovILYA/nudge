@@ -1,0 +1,31 @@
+Run 2026-12-03T20-42-08Z-BCFB865B mode=native contract=spans-v5 cases=10 output=/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-3-20261203T203555Z-9fb7e8/optimization/spans/2026-12-03T20-42-08Z-BCFB865B
+[PASS] heldout_v07
+[PASS] heldout_v06
+[PASS] relative_ten_words
+[PASS] every_two_weeks
+[RUNTIME_FAILURE] every_two_hours — Inference did not complete: runtime_timeout
+[RUNTIME_FAILURE] every_three_days — Inference did not complete: runtime_timeout
+[PASS] monthly_fifth
+[PASS] explicit_calendar_on
+[SAFE_REJECTION] two_clock_ambiguity
+[SAFE_REJECTION] zero_relative
+
+# LLM Lab 2026-12-03T20-42-08Z-BCFB865B
+
+Contract: spans-v5. Fixed contexts; exact final draft comparison.
+
+Correct: 8/10 (80.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 6 |
+| SAFE_REJECTION | 2 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 2 |
+
+Native measured attempts (including failures): 10/10. Runtime mean: 30582.4 ms; median: 17958.1 ms; p95 (nearest rank): 73758.5 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-3-20261203T203555Z-9fb7e8/optimization/spans/2026-12-03T20-42-08Z-BCFB865B/report.md

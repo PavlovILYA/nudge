@@ -1,0 +1,33 @@
+Building LLM Lab (native) with production sources...
+Run 2026-12-03T12-41-07Z-AE667623 mode=native contract=flat-0.6.0.6 cases=8 output=/Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v1/flat/2026-12-03T12-41-07Z-AE667623
+[PASS] undated_shop
+[PASS] tomorrow_milk_late_clock
+[PASS] speech_spaced_noon
+[PASS] weekly_sunday_noon
+[PASS] weekly_multiple
+[PASS] tomorrow_alarm_off
+[PASS] relative_45
+[PASS] every_five_minutes
+
+# LLM Lab 2026-12-03T12-41-07Z-AE667623
+
+Contract: flat-0.6.0.6. Fixed contexts; exact final draft comparison.
+
+Correct: 8/8 (100.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 8 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 8/8. Runtime mean: 23945.3 ms; median: 25457.1 ms; p95 (nearest rank): 28501.3 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v1/flat/2026-12-03T12-41-07Z-AE667623/report.md
+Run 2026-12-03T12-44-24Z-9CBC5D2C mode=native contract=typed-v1 cases=8 output=/Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v1/typed/2026-12-03T12-44-24Z-9CBC5D2C
+[FALSE_REJECTION] undated_shop — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] tomorrow_milk_late_clock — Expected draft; rejected with parameters_conflict

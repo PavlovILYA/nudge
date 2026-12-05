@@ -1,0 +1,42 @@
+{
+  "heldout_v07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":17}"
+  },
+  "heldout_v06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[5,7]}"
+  },
+  "relative_ten_words": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\",\"relativeMinutes\":10}"
+  },
+  "every_two_weeks": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить отчёт\",\"hour\":15,\"repeatUnit\":\"weeks\",\"interval\":2}"
+  },
+  "every_two_hours": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверять прибор\",\"repeatUnit\":\"hours\",\"interval\":2}"
+  },
+  "every_three_days": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Поливать цветы\",\"hour\":9,\"repeatUnit\":\"days\",\"interval\":3}"
+  },
+  "monthly_fifth": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Оплатить счёт\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":5}"
+  },
+  "explicit_calendar_on": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"month\":12,\"day\":3,\"calendar\":true}"
+  },
+  "two_clock_ambiguity": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\",\"issues\":[\"ambiguous\"]}"
+  },
+  "zero_relative": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Выключить плиту\",\"relativeMinutes\":0}"
+  }
+}

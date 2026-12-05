@@ -1,0 +1,23 @@
+Run 2026-12-03T23-15-19Z-CD96E459 mode=native contract=flat-opt-v3 cases=2 output=/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459
+[PASS] literal_company_letter
+[PASS] dated_company_letter
+
+# LLM Lab 2026-12-03T23-15-19Z-CD96E459
+
+Contract: flat-opt-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 2/2 (100.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 2 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 2/2. Runtime mean: 9094.7 ms; median: 9094.7 ms; p95 (nearest rank): 11446.0 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/report.md

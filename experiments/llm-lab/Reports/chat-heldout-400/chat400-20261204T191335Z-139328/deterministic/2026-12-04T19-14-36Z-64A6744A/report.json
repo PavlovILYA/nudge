@@ -1,0 +1,22 @@
+{
+  "cases" : 400,
+  "classifications" : {
+    "FALSE_REJECTION" : 2,
+    "NEEDS_LLM" : 186,
+    "PASS" : 125,
+    "RUNTIME_FAILURE" : 4,
+    "SAFE_REJECTION" : 79,
+    "UNEXPECTED_SUCCESS" : 2,
+    "WRONG_ACCEPTANCE" : 2
+  },
+  "contract" : "deterministic-spans-v1",
+  "llmCalls" : 0,
+  "needsLLMIsRoutingNotFailure" : true,
+  "routes" : {
+    "draft" : 129,
+    "needsLLM" : 186,
+    "rejected" : 81,
+    "technical_failure" : 4
+  },
+  "runID" : "2026-12-04T19-14-36Z-64A6744A"
+}

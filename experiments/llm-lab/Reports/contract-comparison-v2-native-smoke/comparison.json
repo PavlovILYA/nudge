@@ -1,0 +1,668 @@
+{
+  "mode": "native",
+  "files": [
+    "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v2-native-smoke/flat/2026-12-03T12-51-52Z-737FCE91/results.jsonl",
+    "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v2-native-smoke/spans/2026-12-03T12-56-28Z-04BA544E/results.jsonl",
+    "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v2-native-smoke/typed/2026-12-03T12-54-55Z-E3EEAF50/results.jsonl"
+  ],
+  "summary": {
+    "flat-0.6.0.6": {
+      "PASS": 8,
+      "SAFE_REJECTION": 0,
+      "FALSE_REJECTION": 0,
+      "WRONG_ACCEPTANCE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "RUNTIME_FAILURE": 0,
+      "attempts": 8,
+      "jsonSyntaxRate": 1.0,
+      "schemaRate": 1.0,
+      "meanLatencyMS": 22187.407041375,
+      "medianLatencyMS": 23618.607625,
+      "p95LatencyMS": 24889.798408,
+      "meanEndToEndMS": 22246.9741745,
+      "meanLoadMS": 104.146259,
+      "meanPrefillMS": 13140.47533675,
+      "meanGenerationMS": 8850.278990750001,
+      "meanFirstTokenMS": 13408.569297625,
+      "meanSystemTokens": 758,
+      "meanInputTokens": 828.25,
+      "meanOutputTokens": 42.75,
+      "meanResidentMB": 735.125,
+      "meanSwiftMS": 27.828665,
+      "meanDecodeMS": 0.282572375,
+      "meanResolveMS": null,
+      "meanValidationMS": null,
+      "normalizations": 3,
+      "groundedSpans": 0,
+      "groundedButUnsupported": 0,
+      "groundedButUnsupportedRate": null,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {},
+      "fieldDifferences": {},
+      "errorCategories": {}
+    },
+    "spans-v2": {
+      "PASS": 0,
+      "SAFE_REJECTION": 0,
+      "FALSE_REJECTION": 8,
+      "WRONG_ACCEPTANCE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "RUNTIME_FAILURE": 0,
+      "attempts": 8,
+      "jsonSyntaxRate": 1.0,
+      "schemaRate": 1.0,
+      "meanLatencyMS": 17956.253898625,
+      "medianLatencyMS": 18164.176062500002,
+      "p95LatencyMS": 20890.84589,
+      "meanEndToEndMS": 17966.583184125,
+      "meanLoadMS": 92.42811175,
+      "meanPrefillMS": 4820.938669,
+      "meanGenerationMS": 12996.60837675,
+      "meanFirstTokenMS": 5040.824303875,
+      "meanSystemTokens": 242,
+      "meanInputTokens": 312.25,
+      "meanOutputTokens": 59.625,
+      "meanResidentMB": 743.625,
+      "meanSwiftMS": 3.71616225,
+      "meanDecodeMS": 0.396866125,
+      "meanResolveMS": 3.319296125,
+      "meanValidationMS": null,
+      "normalizations": 1,
+      "groundedSpans": 0,
+      "groundedButUnsupported": 0,
+      "groundedButUnsupportedRate": null,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {
+        "span_ungrounded": 8
+      },
+      "fieldDifferences": {
+        "Expected draft; rejected with span_ungrounded": 8
+      },
+      "errorCategories": {
+        "semantic_processing": 8
+      }
+    },
+    "typed-v2": {
+      "PASS": 0,
+      "SAFE_REJECTION": 0,
+      "FALSE_REJECTION": 8,
+      "WRONG_ACCEPTANCE": 0,
+      "UNEXPECTED_SUCCESS": 0,
+      "RUNTIME_FAILURE": 0,
+      "attempts": 8,
+      "jsonSyntaxRate": 1.0,
+      "schemaRate": 1.0,
+      "meanLatencyMS": 11189.279102625,
+      "medianLatencyMS": 11263.0069975,
+      "p95LatencyMS": 15146.695484,
+      "meanEndToEndMS": 11197.816693625,
+      "meanLoadMS": 85.658562875,
+      "meanPrefillMS": 5021.631958,
+      "meanGenerationMS": 6030.613382375,
+      "meanFirstTokenMS": 5232.19362775,
+      "meanSystemTokens": 254,
+      "meanInputTokens": 324.25,
+      "meanOutputTokens": 29.625,
+      "meanResidentMB": 739.375,
+      "meanSwiftMS": 2.1206213750000003,
+      "meanDecodeMS": 0.3240335,
+      "meanResolveMS": 1.7965878750000002,
+      "meanValidationMS": null,
+      "normalizations": 1,
+      "groundedSpans": 0,
+      "groundedButUnsupported": 0,
+      "groundedButUnsupportedRate": null,
+      "modelErrorsCorrected": null,
+      "swiftErrorsIntroduced": null,
+      "errorCodes": {
+        "parameters_conflict": 7,
+        "source_temporal_omitted": 1
+      },
+      "fieldDifferences": {
+        "Expected draft; rejected with parameters_conflict": 7,
+        "Expected draft; rejected with source_temporal_omitted": 1
+      },
+      "errorCategories": {
+        "parameter_conflict": 7,
+        "semantic_processing": 1
+      }
+    }
+  },
+  "divergences": [
+    {
+      "testID": "every_five_minutes",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:05:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 5,
+              "unit": "minutes",
+              "weekdays": []
+            },
+            "title": "Проверять прибор"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Span missing or repeated: в 2026-12-01T09:00:00Z\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.273736,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.004206,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"parameters_conflict\", detail: \"Preferences omitted, invented or inconsistent with source\")",
+          "differences": [
+            "Expected draft; rejected with parameters_conflict"
+          ],
+          "trace": {
+            "decodeMS": 0.277244,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 0.151712,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    },
+    {
+      "testID": "relative_45",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-01T09:45:00Z",
+            "precision": "time",
+            "title": "Проверить духовку"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Empty span\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.2929,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.074603,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"parameters_conflict\", detail: \"Preferences omitted, invented or inconsistent with source\")",
+          "differences": [
+            "Expected draft; rejected with parameters_conflict"
+          ],
+          "trace": {
+            "decodeMS": 0.273915,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 0.146503,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    },
+    {
+      "testID": "speech_spaced_noon",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T09:00:00Z",
+            "precision": "time",
+            "title": "Позвонить Кире"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Empty span\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.275605,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.156192,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"parameters_conflict\", detail: \"Preferences omitted, invented or inconsistent with source\")",
+          "differences": [
+            "Expected draft; rejected with parameters_conflict"
+          ],
+          "trace": {
+            "decodeMS": 0.274051,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 0.240266,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    },
+    {
+      "testID": "tomorrow_alarm_off",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": false,
+            "calendar": true,
+            "date": "2026-12-02T07:00:00Z",
+            "precision": "time",
+            "title": "Купить хлеб"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Empty span\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.365747,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 2.302901,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"source_temporal_omitted\", detail: \"Invented or omitted condition class\")",
+          "differences": [
+            "Expected draft; rejected with source_temporal_omitted"
+          ],
+          "trace": {
+            "decodeMS": 0.274779,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 12.766222,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    },
+    {
+      "testID": "tomorrow_milk_late_clock",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-02T07:00:00Z",
+            "precision": "time",
+            "title": "Купить молока"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Empty span\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.342009,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 4.178009,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"parameters_conflict\", detail: \"Preferences omitted, invented or inconsistent with source\")",
+          "differences": [
+            "Expected draft; rejected with parameters_conflict"
+          ],
+          "trace": {
+            "decodeMS": 0.495276,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 0.316864,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    },
+    {
+      "testID": "undated_shop",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": false,
+            "calendar": false,
+            "precision": "none",
+            "title": "Сходить в магазин"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Span missing or repeated: в 10 утра\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.49679,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 3.301167,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"parameters_conflict\", detail: \"Preferences omitted, invented or inconsistent with source\")",
+          "differences": [
+            "Expected draft; rejected with parameters_conflict"
+          ],
+          "trace": {
+            "decodeMS": 0.460431,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 0.441374,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_multiple",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-04T06:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                2,
+                6
+              ]
+            },
+            "title": "Заниматься спортом"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Span missing or repeated: без будильника\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.454318,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 4.851214,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"parameters_conflict\", detail: \"Preferences omitted, invented or inconsistent with source\")",
+          "differences": [
+            "Expected draft; rejected with parameters_conflict"
+          ],
+          "trace": {
+            "decodeMS": 0.272448,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 0.16019,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    },
+    {
+      "testID": "weekly_sunday_noon",
+      "contracts": {
+        "flat-0.6.0.6": {
+          "classification": "PASS",
+          "actual": {
+            "alarm": true,
+            "calendar": true,
+            "date": "2026-12-06T09:00:00Z",
+            "precision": "time",
+            "recurrence": {
+              "interval": 1,
+              "unit": "weekdays",
+              "weekdays": [
+                1
+              ]
+            },
+            "title": "Позвонить маме"
+          },
+          "error": null,
+          "differences": [],
+          "trace": null
+        },
+        "spans-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"span_ungrounded\", detail: \"Span missing or repeated: без будильника\")",
+          "differences": [
+            "Expected draft; rejected with span_ungrounded"
+          ],
+          "trace": {
+            "decodeMS": 0.673824,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 5.686077,
+            "schemaValid": true,
+            "stage": "grounding"
+          }
+        },
+        "typed-v2": {
+          "classification": "FALSE_REJECTION",
+          "actual": null,
+          "error": "ContractError(code: \"parameters_conflict\", detail: \"Preferences omitted, invented or inconsistent with source\")",
+          "differences": [
+            "Expected draft; rejected with parameters_conflict"
+          ],
+          "trace": {
+            "decodeMS": 0.264124,
+            "jsonValid": true,
+            "normalizations": [],
+            "parserUnsupported": false,
+            "resolveMS": 0.149572,
+            "schemaValid": true,
+            "stage": "resolve"
+          }
+        }
+      }
+    }
+  ],
+  "builds": [
+    {
+      "mode": "native",
+      "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+      "architecture": "x86_64",
+      "sources": {
+        "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+        "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+        "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+        "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+        "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+        "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+        "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+        "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+        "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+        "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "e417c4a287e4ceb5d93ac8da5582611cd62c6ea28b3277098cbc875e50d77252",
+        "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "7d45cfb22a431368d5e8b8a793c45ed5c3a6285c79b9d807020ca71e57147354",
+        "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "897db290acb0c659d5b399ad4fc16013be87bb3a2fa8e919ef5cf59de91a05f5",
+        "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+        "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+        "experiments/llm-lab/Sources/LLMLab/Main.swift": "0e372d2daba51d2a538d8705afd5be64cc1830446fb441865c3b407f5e03f8b6",
+        "experiments/llm-lab/Sources/LLMLab/Report.swift": "27d345ec2d6a4536518b4a5dcb0bf6a49c5958cd7fc492d735144afb4a39195a",
+        "experiments/llm-lab/Tests/ContractTests.swift": "8b299ff1ce63d5c31e9cc2de4b81a5641297cfa39516678ffd176b37c73971d0",
+        "experiments/llm-lab/Tests/SelfTests.swift": "90b2baf92e7cf6ee76f645e1f7ed44efe90fcda741ca788ff8b60dd3edc08876",
+        "experiments/llm-lab/build.py": "8375d4a5732296462cecff12d468f779845e568b0863b9db6cb5689001de6c2f",
+        "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+        "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+      },
+      "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+      "framework": "/Users/pavlov/Projects/nudge/build/llm-lab/vendor/build-apple/llama.xcframework/macos-arm64_x86_64"
+    },
+    {
+      "mode": "native",
+      "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+      "architecture": "x86_64",
+      "sources": {
+        "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+        "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+        "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+        "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+        "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+        "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+        "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+        "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+        "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+        "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "e417c4a287e4ceb5d93ac8da5582611cd62c6ea28b3277098cbc875e50d77252",
+        "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "7d45cfb22a431368d5e8b8a793c45ed5c3a6285c79b9d807020ca71e57147354",
+        "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "897db290acb0c659d5b399ad4fc16013be87bb3a2fa8e919ef5cf59de91a05f5",
+        "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+        "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+        "experiments/llm-lab/Sources/LLMLab/Main.swift": "0e372d2daba51d2a538d8705afd5be64cc1830446fb441865c3b407f5e03f8b6",
+        "experiments/llm-lab/Sources/LLMLab/Report.swift": "27d345ec2d6a4536518b4a5dcb0bf6a49c5958cd7fc492d735144afb4a39195a",
+        "experiments/llm-lab/Tests/ContractTests.swift": "8b299ff1ce63d5c31e9cc2de4b81a5641297cfa39516678ffd176b37c73971d0",
+        "experiments/llm-lab/Tests/SelfTests.swift": "90b2baf92e7cf6ee76f645e1f7ed44efe90fcda741ca788ff8b60dd3edc08876",
+        "experiments/llm-lab/build.py": "8375d4a5732296462cecff12d468f779845e568b0863b9db6cb5689001de6c2f",
+        "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+        "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+      },
+      "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+      "framework": "/Users/pavlov/Projects/nudge/build/llm-lab/vendor/build-apple/llama.xcframework/macos-arm64_x86_64"
+    },
+    {
+      "mode": "native",
+      "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+      "architecture": "x86_64",
+      "sources": {
+        "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+        "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+        "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+        "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+        "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+        "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+        "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+        "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "64ad60487993384c310c559448afda9c8d3c068150c193fbb62fc1d8aa0426b5",
+        "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "b3cd3d4f2401caff7d63fd2b5f3a1de00879d27a2f35c113d42c729ec82637a7",
+        "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "e417c4a287e4ceb5d93ac8da5582611cd62c6ea28b3277098cbc875e50d77252",
+        "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "7d45cfb22a431368d5e8b8a793c45ed5c3a6285c79b9d807020ca71e57147354",
+        "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "897db290acb0c659d5b399ad4fc16013be87bb3a2fa8e919ef5cf59de91a05f5",
+        "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+        "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+        "experiments/llm-lab/Sources/LLMLab/Main.swift": "0e372d2daba51d2a538d8705afd5be64cc1830446fb441865c3b407f5e03f8b6",
+        "experiments/llm-lab/Sources/LLMLab/Report.swift": "27d345ec2d6a4536518b4a5dcb0bf6a49c5958cd7fc492d735144afb4a39195a",
+        "experiments/llm-lab/Tests/ContractTests.swift": "8b299ff1ce63d5c31e9cc2de4b81a5641297cfa39516678ffd176b37c73971d0",
+        "experiments/llm-lab/Tests/SelfTests.swift": "90b2baf92e7cf6ee76f645e1f7ed44efe90fcda741ca788ff8b60dd3edc08876",
+        "experiments/llm-lab/build.py": "8375d4a5732296462cecff12d468f779845e568b0863b9db6cb5689001de6c2f",
+        "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+        "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+      },
+      "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+      "framework": "/Users/pavlov/Projects/nudge/build/llm-lab/vendor/build-apple/llama.xcframework/macos-arm64_x86_64"
+    }
+  ],
+  "conditions": "Serial contract blocks, fresh process/cold first load per block; warm model reuse within block; fixed order flat/typed/spans. Compilation excluded. No retries. CPU is not an iPhone benchmark.",
+  "limitations": [
+    "Causal Swift corrections/harm require independently annotated raw semantic intent; unavailable, never inferred from PASS.",
+    "Grounded spans are source-consistent annotations, not proof of correct model role classification.",
+    "Flat production diagnostics combine semantic resolution and validation; split timings unavailable for control."
+  ]
+}

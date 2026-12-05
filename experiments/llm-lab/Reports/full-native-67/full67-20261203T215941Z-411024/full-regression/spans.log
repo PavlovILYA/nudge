@@ -1,0 +1,88 @@
+Run 2026-12-03T23-05-48Z-1984B3ED mode=native contract=spans-v5 cases=67 output=/Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/full-regression/spans/2026-12-03T23-05-48Z-1984B3ED
+[PASS] undated_shop
+[PASS] undated_call
+[PASS] undated_clean
+[PASS] tomorrow_milk_late_clock
+[PASS] tomorrow_bread_early_clock
+[PASS] speech_spaced_noon
+[PASS] speech_clean_noon
+[PASS] speech_spaced_nine_thirty
+[PASS] speech_spaced_fourteen
+[PASS] day_after_tomorrow
+[PASS] today_future
+[PASS] clock_evening_alarm
+[PASS] clock_morning_rollover
+[PASS] midnight_rollover
+[PASS] midnight_tomorrow
+[PASS] december_day
+[PASS] december_exact
+[PASS] relative_45
+[PASS] relative_ten_words
+[PASS] relative_hour
+[PASS] weekly_monday
+[PASS] weekly_tuesday
+[PASS] weekly_wednesday
+[PASS] weekly_thursday
+[PASS] weekly_friday
+[PASS] weekly_saturday
+[PASS] weekly_sunday_noon
+[PASS] weekly_multiple
+[PASS] daily_nine
+[PASS] every_three_days
+[PASS] every_two_weeks
+[PASS] monthly_fifth
+[PASS] every_two_hours
+[PASS] every_five_minutes
+[PASS] tomorrow_alarm_off
+[PASS] clock_calendar_off
+[PASS] day_alarm_off
+[PASS] day_no_calendar_available
+[PASS] explicit_calendar_on
+[SAFE_REJECTION] invalid_february
+[SAFE_REJECTION] zero_relative
+[SAFE_REJECTION] zero_repeat
+[SAFE_REJECTION] unsupported_ordinal_weekday
+[SAFE_REJECTION] two_clock_ambiguity
+[SAFE_REJECTION] today_past_clock
+[SAFE_REJECTION] invalid_hour
+[SAFE_REJECTION] absolute_relative_conflict
+[SAFE_REJECTION] past_named_day
+[SAFE_REJECTION] dst_missing_wall_clock
+[PASS] conversational_prefix
+[PASS] clock_middle_action
+[PASS] heldout_v01
+[PASS] heldout_v02
+[PASS] heldout_v03
+[PASS] heldout_v04
+[PASS] heldout_v05
+[PASS] heldout_v06
+[PASS] heldout_v07
+[PASS] heldout_v08
+[SAFE_REJECTION] heldout_r01
+[SAFE_REJECTION] heldout_r02
+[SAFE_REJECTION] heldout_r03
+[SAFE_REJECTION] heldout_r04
+[SAFE_REJECTION] heldout_r05
+[SAFE_REJECTION] heldout_r06
+[SAFE_REJECTION] heldout_r07
+[SAFE_REJECTION] heldout_r08
+
+# LLM Lab 2026-12-03T23-05-48Z-1984B3ED
+
+Contract: spans-v5. Fixed contexts; exact final draft comparison.
+
+Correct: 67/67 (100.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 49 |
+| SAFE_REJECTION | 18 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 67/67. Runtime mean: 8324.0 ms; median: 7845.7 ms; p95 (nearest rank): 13140.0 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/regression/full67-20261203T215941Z-411024/full-regression/spans/2026-12-03T23-05-48Z-1984B3ED/report.md

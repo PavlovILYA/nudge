@@ -1,0 +1,130 @@
+Building LLM Lab (native) with production sources...
+Run 2026-12-03T12-51-52Z-737FCE91 mode=native contract=flat-0.6.0.6 cases=8 output=/Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v2/flat/2026-12-03T12-51-52Z-737FCE91
+[PASS] undated_shop
+[PASS] tomorrow_milk_late_clock
+[PASS] speech_spaced_noon
+[PASS] weekly_sunday_noon
+[PASS] weekly_multiple
+[PASS] tomorrow_alarm_off
+[PASS] relative_45
+[PASS] every_five_minutes
+
+# LLM Lab 2026-12-03T12-51-52Z-737FCE91
+
+Contract: flat-0.6.0.6. Fixed contexts; exact final draft comparison.
+
+Correct: 8/8 (100.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 8 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 8/8. Runtime mean: 22187.4 ms; median: 23618.6 ms; p95 (nearest rank): 24889.8 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v2/flat/2026-12-03T12-51-52Z-737FCE91/report.md
+Run 2026-12-03T12-54-55Z-E3EEAF50 mode=native contract=typed-v2 cases=8 output=/Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v2/typed/2026-12-03T12-54-55Z-E3EEAF50
+[FALSE_REJECTION] undated_shop — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] tomorrow_milk_late_clock — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] speech_spaced_noon — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] weekly_sunday_noon — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] weekly_multiple — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] tomorrow_alarm_off — Expected draft; rejected with source_temporal_omitted
+[FALSE_REJECTION] relative_45 — Expected draft; rejected with parameters_conflict
+[FALSE_REJECTION] every_five_minutes — Expected draft; rejected with parameters_conflict
+
+# LLM Lab 2026-12-03T12-54-55Z-E3EEAF50
+
+Contract: typed-v2. Fixed contexts; exact final draft comparison.
+
+Correct: 0/8 (0.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 0 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 8 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 8/8. Runtime mean: 11189.3 ms; median: 11263.0 ms; p95 (nearest rank): 15146.7 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v2/typed/2026-12-03T12-54-55Z-E3EEAF50/report.md
+Run 2026-12-03T12-56-28Z-04BA544E mode=native contract=spans-v2 cases=8 output=/Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v2/spans/2026-12-03T12-56-28Z-04BA544E
+[FALSE_REJECTION] undated_shop — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] tomorrow_milk_late_clock — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] speech_spaced_noon — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] weekly_sunday_noon — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] weekly_multiple — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] tomorrow_alarm_off — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] relative_45 — Expected draft; rejected with span_ungrounded
+[FALSE_REJECTION] every_five_minutes — Expected draft; rejected with span_ungrounded
+
+# LLM Lab 2026-12-03T12-56-28Z-04BA544E
+
+Contract: spans-v2. Fixed contexts; exact final draft comparison.
+
+Correct: 0/8 (0.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 0 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 8 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 8/8. Runtime mean: 17956.3 ms; median: 18164.2 ms; p95 (nearest rank): 20890.8 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v2/spans/2026-12-03T12-56-28Z-04BA544E/report.md
+# Nudge contract comparison
+
+Mode: native
+
+Serial contract blocks, fresh process/cold first load per block; warm model reuse within block; fixed order flat/typed/spans. Compilation excluded. No retries. CPU is not an iPhone benchmark.
+
+| Metric | flat-0.6.0.6 | typed-v2 | spans-v2 |
+|---|---:|---:|---:|
+| PASS | 8 | 0 | 0 |
+| SAFE_REJECTION | 0 | 0 | 0 |
+| FALSE_REJECTION | 0 | 8 | 8 |
+| WRONG_ACCEPTANCE | 0 | 0 | 0 |
+| UNEXPECTED_SUCCESS | 0 | 0 | 0 |
+| RUNTIME_FAILURE | 0 | 0 | 0 |
+| jsonSyntaxRate | 1.000 | 1.000 | 1.000 |
+| schemaRate | 1.000 | 1.000 | 1.000 |
+| meanLatencyMS | 22187.407 | 11189.279 | 17956.254 |
+| medianLatencyMS | 23618.608 | 11263.007 | 18164.176 |
+| p95LatencyMS | 24889.798 | 15146.695 | 20890.846 |
+| meanEndToEndMS | 22246.974 | 11197.817 | 17966.583 |
+| meanLoadMS | 104.146 | 85.659 | 92.428 |
+| meanPrefillMS | 13140.475 | 5021.632 | 4820.939 |
+| meanGenerationMS | 8850.279 | 6030.613 | 12996.608 |
+| meanFirstTokenMS | 13408.569 | 5232.194 | 5040.824 |
+| meanSystemTokens | 758 | 254 | 242 |
+| meanInputTokens | 828.250 | 324.250 | 312.250 |
+| meanOutputTokens | 42.750 | 29.625 | 59.625 |
+| meanResidentMB | 735.125 | 739.375 | 743.625 |
+| meanSwiftMS | 27.829 | 2.121 | 3.716 |
+| meanDecodeMS | unavailable | 0.324 | 0.397 |
+| meanResolveMS | unavailable | 1.797 | 3.319 |
+| meanValidationMS | unavailable | unavailable | unavailable |
+| normalizations | 3 | 1 | 1 |
+| groundedButUnsupported | 0 | 0 | 0 |
+| groundedButUnsupportedRate | unavailable | unavailable | unavailable |
+
+- Causal Swift corrections/harm require independently annotated raw semantic intent; unavailable, never inferred from PASS.
+- Grounded spans are source-consistent annotations, not proof of correct model role classification.
+- Flat production diagnostics combine semantic resolution and validation; split timings unavailable for control.
+
+
+Comparison: /Users/pavlov/Projects/nudge/build/llm-lab/comparison-native-smoke-v2/comparison.md

@@ -1,0 +1,218 @@
+[
+  {
+    "caseID" : "undated_shop",
+    "contract" : "flat",
+    "fileSHA256" : "6bcc0201357850dd4bcfea24e2b2635d7791fa847dda3e0bda4ebd5bb4052b06",
+    "grammarSHA256" : "6b66f92bfb7630e2daf98dbea8618cf1d77f40c3405c729f8b265744691fd6d2",
+    "path" : "flat/undated_shop.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "ccc4cb6ac40bf916a58387b69633d4ecf7ab3989ce10d02e5f50d598dd1ae2d1"
+  },
+  {
+    "caseID" : "tomorrow_milk_late_clock",
+    "contract" : "flat",
+    "fileSHA256" : "a8d157d65eb5bea545e7707ef44978d3ae0e2f0bafde355bd4329157e3407b81",
+    "grammarSHA256" : "dd0e7663a17a92b6ee1d9af83c77f11124d5ca5ea3eb88f803ed647add60f0f1",
+    "path" : "flat/tomorrow_milk_late_clock.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "4201a105fec3a85e40dc3bf6727fc203880dbb880186709a933154cd03080443"
+  },
+  {
+    "caseID" : "speech_spaced_noon",
+    "contract" : "flat",
+    "fileSHA256" : "f42c191af475116c97fd2a5ba17343bbf08bd0e7cf0af6d42ec7b707f668d046",
+    "grammarSHA256" : "dd0e7663a17a92b6ee1d9af83c77f11124d5ca5ea3eb88f803ed647add60f0f1",
+    "path" : "flat/speech_spaced_noon.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "85eb5b65494d9c157cc9b701e8f1b1828d0464f0b4c38c0eaf23145f8d330e82"
+  },
+  {
+    "caseID" : "weekly_sunday_noon",
+    "contract" : "flat",
+    "fileSHA256" : "669ac8375aff99bf7bf7dc2173fbffc505183a7da577bf2a6b32d13008050587",
+    "grammarSHA256" : "f27dfcf4af18b5b4896629b8cd1b3ef73bc13186dcc8349c36643522856cab59",
+    "path" : "flat/weekly_sunday_noon.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "ee55a5bf992263ad5f4e91beeda32f9cf0a1858b5bc9c55007b91b54e58e088c"
+  },
+  {
+    "caseID" : "weekly_multiple",
+    "contract" : "flat",
+    "fileSHA256" : "6519b0aa3c3636007ed0a5cb73bb8012d734d2086aa98e87909bacd7c1190efa",
+    "grammarSHA256" : "94b29ec0063314677fb8aa68fbdabb66223abf040f61a3b4b7c40370c34b497c",
+    "path" : "flat/weekly_multiple.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "e3bd73f31cd556d8c04e87b4d4f6336fef018a34aa076715973dac7c619c8876"
+  },
+  {
+    "caseID" : "tomorrow_alarm_off",
+    "contract" : "flat",
+    "fileSHA256" : "135e8a098aff5418ff302d9cabb81ac8555d0daddf327776a9fed6dc6fe25063",
+    "grammarSHA256" : "b1d8376fdb2f316fa066fab936f4c74ffe8bc4231b05392a9b1cbfc3ce2a2293",
+    "path" : "flat/tomorrow_alarm_off.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "8b4e3a3d299080fc3f72e7de7d283f4145857e397424ca2cd929f71ead119884"
+  },
+  {
+    "caseID" : "relative_45",
+    "contract" : "flat",
+    "fileSHA256" : "e4bc08bff1d1d2aed1234ec7fcd5a1d72d61013d8b2bc54935a0784d08983461",
+    "grammarSHA256" : "078528910ccf1acabbcb5b32fc0e81e72eacfa217b5421b78aa8ddbc8b560202",
+    "path" : "flat/relative_45.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "9ea71328eebd0b225cb35de1c897eab352ca2135e855c3c4684c59a63a8c50d6"
+  },
+  {
+    "caseID" : "every_five_minutes",
+    "contract" : "flat",
+    "fileSHA256" : "7602c35406289bd865fb4de6c9b7a7f8938e2198882b81223a64016b7581736c",
+    "grammarSHA256" : "a08fc0df13b45a9ac914e20e262ce1181767f16b7ee96dc972f28ddf998d2733",
+    "path" : "flat/every_five_minutes.json",
+    "systemSHA256" : "974e2563c133bc62c18311b83ef4103c7d1cea9536016e58feb273dee2984121",
+    "userSHA256" : "7cb1b33b344af59ffc218bf25d7b5d21410db7b3c90a4ef3c96cfd0998d4cf13"
+  },
+  {
+    "caseID" : "undated_shop",
+    "contract" : "typed",
+    "fileSHA256" : "b6068ec7060301d8c0d92f4fd8ce16df57a0990a87f55b317a41d8b0bb5d9ccf",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/undated_shop.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "ccc4cb6ac40bf916a58387b69633d4ecf7ab3989ce10d02e5f50d598dd1ae2d1"
+  },
+  {
+    "caseID" : "tomorrow_milk_late_clock",
+    "contract" : "typed",
+    "fileSHA256" : "f8aa17d02ac4aa738ecdc078c970a48cd532db497b7591581fbb080b220069b6",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/tomorrow_milk_late_clock.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "4201a105fec3a85e40dc3bf6727fc203880dbb880186709a933154cd03080443"
+  },
+  {
+    "caseID" : "speech_spaced_noon",
+    "contract" : "typed",
+    "fileSHA256" : "52be634a21602e583cd14ad3216b7026f0c31a7e4968bf3dc059b7bf7d7c6b49",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/speech_spaced_noon.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "85eb5b65494d9c157cc9b701e8f1b1828d0464f0b4c38c0eaf23145f8d330e82"
+  },
+  {
+    "caseID" : "weekly_sunday_noon",
+    "contract" : "typed",
+    "fileSHA256" : "88346f65f426cc4151e1c29255cb4379bb87cfd38af582450fcd783f5e65c2ba",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/weekly_sunday_noon.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "ee55a5bf992263ad5f4e91beeda32f9cf0a1858b5bc9c55007b91b54e58e088c"
+  },
+  {
+    "caseID" : "weekly_multiple",
+    "contract" : "typed",
+    "fileSHA256" : "2204b13812dc8f3140161dd7e9d0ae8945ac6193e3a06d47d53ef4b356d7f1ef",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/weekly_multiple.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "e3bd73f31cd556d8c04e87b4d4f6336fef018a34aa076715973dac7c619c8876"
+  },
+  {
+    "caseID" : "tomorrow_alarm_off",
+    "contract" : "typed",
+    "fileSHA256" : "4b35e37d90d00df18e992fbad97346387abc4b8a5d6b7b9ad8672bff8de84a1b",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/tomorrow_alarm_off.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "8b4e3a3d299080fc3f72e7de7d283f4145857e397424ca2cd929f71ead119884"
+  },
+  {
+    "caseID" : "relative_45",
+    "contract" : "typed",
+    "fileSHA256" : "fca452a6bce58d030202aaf9d81e8154d1ed1962af50b12d8ab3d7bca2780cb1",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/relative_45.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "9ea71328eebd0b225cb35de1c897eab352ca2135e855c3c4684c59a63a8c50d6"
+  },
+  {
+    "caseID" : "every_five_minutes",
+    "contract" : "typed",
+    "fileSHA256" : "f2c7ea6c6ad2ee6cdf9d1c5c8ff7810c79c4eee03e64cfab2a7a399d268a4229",
+    "grammarSHA256" : "484539c6c26a52484901761ccce0296036b2712b9943261541592e7fb2916f9d",
+    "path" : "typed/every_five_minutes.json",
+    "systemSHA256" : "c8fdc658be88aaa4737f4e5f90d56c23b0d42ad8c05c391e137829a44be8b56b",
+    "userSHA256" : "7cb1b33b344af59ffc218bf25d7b5d21410db7b3c90a4ef3c96cfd0998d4cf13"
+  },
+  {
+    "caseID" : "undated_shop",
+    "contract" : "spans",
+    "fileSHA256" : "29077c6ff4d5f4d89839176f4696553077d9cfbb288b3413d96e0958a771b08b",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/undated_shop.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "ccc4cb6ac40bf916a58387b69633d4ecf7ab3989ce10d02e5f50d598dd1ae2d1"
+  },
+  {
+    "caseID" : "tomorrow_milk_late_clock",
+    "contract" : "spans",
+    "fileSHA256" : "005538235072a1abcace3d89f34a8e8854f403cb15ce474f1db1f481b61670ba",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/tomorrow_milk_late_clock.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "4201a105fec3a85e40dc3bf6727fc203880dbb880186709a933154cd03080443"
+  },
+  {
+    "caseID" : "speech_spaced_noon",
+    "contract" : "spans",
+    "fileSHA256" : "c4497a2ab6ebbcbb6541bd129a3cc3a5a28b54f314841c210aed2b976e9cf971",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/speech_spaced_noon.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "85eb5b65494d9c157cc9b701e8f1b1828d0464f0b4c38c0eaf23145f8d330e82"
+  },
+  {
+    "caseID" : "weekly_sunday_noon",
+    "contract" : "spans",
+    "fileSHA256" : "4ec12bf152561cf67d8c949d33c064f8bf2c6243ed80c07eda4384198f3ab901",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/weekly_sunday_noon.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "ee55a5bf992263ad5f4e91beeda32f9cf0a1858b5bc9c55007b91b54e58e088c"
+  },
+  {
+    "caseID" : "weekly_multiple",
+    "contract" : "spans",
+    "fileSHA256" : "bc9b5aaf75a575b4526b5dc47f1701c6f193e662be418ef4d4e2a6a461411f2a",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/weekly_multiple.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "e3bd73f31cd556d8c04e87b4d4f6336fef018a34aa076715973dac7c619c8876"
+  },
+  {
+    "caseID" : "tomorrow_alarm_off",
+    "contract" : "spans",
+    "fileSHA256" : "f86b7082c2f1f45c5d76b86355d73add7590f71050563b80e5fad3fb610e6cc8",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/tomorrow_alarm_off.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "8b4e3a3d299080fc3f72e7de7d283f4145857e397424ca2cd929f71ead119884"
+  },
+  {
+    "caseID" : "relative_45",
+    "contract" : "spans",
+    "fileSHA256" : "79d841e07287ab3dbf753b237d82abfc49b49f5a1fb83535befa695ef3b52d01",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/relative_45.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "9ea71328eebd0b225cb35de1c897eab352ca2135e855c3c4684c59a63a8c50d6"
+  },
+  {
+    "caseID" : "every_five_minutes",
+    "contract" : "spans",
+    "fileSHA256" : "4b3c3ab032f8a18b8e021c1f9561c04025a146f2880d80f4ec0e2ec638f0f9aa",
+    "grammarSHA256" : "c46944aa9a88c03afe72a7d145082b0259e37c91548549388839ec4b779dc5c1",
+    "path" : "spans/every_five_minutes.json",
+    "systemSHA256" : "1c77be49a0dfd39782c660903e481f997eeaa36b5d2ed645c3c5bf47e2a988d3",
+    "userSHA256" : "7cb1b33b344af59ffc218bf25d7b5d21410db7b3c90a4ef3c96cfd0998d4cf13"
+  }
+]

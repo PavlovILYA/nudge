@@ -1,0 +1,7 @@
+# Sealed independent evaluation — DO NOT RUN YET
+
+20 new source phrases,12 valid+8 reject. Fixed now2026-12-01T09Z,Europe/Moscow,Gregorian,ru_RU,calendar available. Goldens authored directly from source meaning/calendar arithmetic before any model output; not produced by or used to tune a resolver. No phrase duplicates in existing dataset files. Coverage:undated spoken numerals, interrupted actions, tomorrow/day-after, explicit year/date, relative hours/minutes, Apple Speech clock spacing/rollover, midnight, selected weekdays, calendar/elapsed/monthly recurrence, explicit alarm/calendar and impossible/past/zero/alternative/conflicting/ordinal requests.
+
+seal.json records immutable SHA256 of dataset.json/native-catalog.json. Neither native nor fixture execution has occurred. Do not edit these goldens after seeing model results. The only post-optimization source fix comes from the two observed original-corpus Typed interval failures, not these held-out commands. Full-regression runner explicitly excludes this directory; request a held-out run only after reviewing full results.
+
+Existing native CLI requires registered fixture IDs. native-catalog.json contains ID registrations with deliberately invalid null placeholders, clearly labelled NOT fixture/model answers. It is for `--mode native --catalog` only; no fixture answers are prepared or executed. Placeholders cannot produce valid tasks or count as inference. All future held-out answers must come from real GGUF generation. Do not use this catalog in fixture mode.

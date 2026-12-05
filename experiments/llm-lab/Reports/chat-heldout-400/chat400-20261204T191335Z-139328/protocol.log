@@ -1,0 +1,8 @@
+START pinned grammar preflight (no GGUF); Native datasets queued after success
+START chat-heldout-400 spans expected 400 (one process; no retry)
+FINISH chat-heldout-400 spans completed 400 exit 1
+START chat-heldout-400 typed expected 400 (one process; no retry)
+FINISH chat-heldout-400 typed completed 400 exit 1
+START chat-heldout-400 flat-opt expected 400 (one process; no retry)
+FINISH chat-heldout-400 flat-opt completed 400 exit 1
+Protocol finished. Quality failures remain in original JSONL; no tuning performed.

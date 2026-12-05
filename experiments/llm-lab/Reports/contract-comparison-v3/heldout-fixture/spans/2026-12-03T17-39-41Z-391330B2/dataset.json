@@ -1,0 +1,342 @@
+{
+  "schemaVersion": 1,
+  "contract": "flat-0.6.0.6",
+  "cases": [
+    {
+      "id": "heldout_v01",
+      "category": "heldout_undated",
+      "text": "Заменить фильтр в кувшине",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v01",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Заменить фильтр в кувшине",
+          "date": null,
+          "precision": "none",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Заменить фильтр в кувшине"
+      }
+    },
+    {
+      "id": "heldout_v02",
+      "category": "heldout_named_day_preference",
+      "text": "12 января 2027 года продлить абонемент, добавь в календарь",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v02",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Продлить абонемент",
+          "date": "2027-01-11T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "12 января 2027 года продлить абонемент, добавь в календарь"
+      }
+    },
+    {
+      "id": "heldout_v03",
+      "category": "heldout_timed_preferences",
+      "text": "Завтра в 16:25 отправить чертёж без будильника и без календаря",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v03",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Отправить чертёж",
+          "date": "2026-12-02T13:25:00Z",
+          "precision": "time",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Завтра в 16:25 отправить чертёж без будильника и без календаря"
+      }
+    },
+    {
+      "id": "heldout_v04",
+      "category": "heldout_clock_rollover",
+      "text": "В 07:40 забрать костюм из ателье",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v04",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Забрать костюм из ателье",
+          "date": "2026-12-02T04:40:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "В 07:40 забрать костюм из ателье"
+      }
+    },
+    {
+      "id": "heldout_v05",
+      "category": "heldout_elapsed",
+      "text": "Через 95 минут достать тесто",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v05",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Достать тесто",
+          "date": "2026-12-01T10:35:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Через 95 минут достать тесто"
+      }
+    },
+    {
+      "id": "heldout_v06",
+      "category": "heldout_weekday_set",
+      "text": "Каждый четверг и субботу в 19:15 разбирать архив",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v06",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Разбирать архив",
+          "date": "2026-12-03T16:15:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": {
+            "unit": "weekdays",
+            "interval": 1,
+            "weekdays": [
+              5,
+              7
+            ],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждый четверг и субботу в 19:15 разбирать архив"
+      }
+    },
+    {
+      "id": "heldout_v07",
+      "category": "heldout_monthly_day",
+      "text": "17 числа каждого месяца передавать показания воды",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v07",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Передавать показания воды",
+          "date": "2026-12-16T21:00:00Z",
+          "precision": "day",
+          "alarm": false,
+          "calendar": true,
+          "recurrence": {
+            "unit": "months",
+            "interval": 1,
+            "weekdays": [],
+            "monthDay": 17
+          }
+        },
+        "normalizedText": "17 числа каждого месяца передавать показания воды"
+      }
+    },
+    {
+      "id": "heldout_v08",
+      "category": "heldout_elapsed_recurrence",
+      "text": "Каждые 3 часа протирать датчик без календаря",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_v08",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Протирать датчик",
+          "date": "2026-12-01T12:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": false,
+          "recurrence": {
+            "unit": "hours",
+            "interval": 3,
+            "weekdays": [],
+            "monthDay": null
+          }
+        },
+        "normalizedText": "Каждые 3 часа протирать датчик без календаря"
+      }
+    },
+    {
+      "id": "heldout_r01",
+      "category": "heldout_impossible_date",
+      "text": "31 апреля 2027 года оформить страховку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r01",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "31 апреля 2027 года оформить страховку"
+      }
+    },
+    {
+      "id": "heldout_r02",
+      "category": "heldout_invalid_clock",
+      "text": "Послезавтра в 24:10 встретить курьера",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r02",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_invalid"
+        ],
+        "normalizedText": "Послезавтра в 24:10 встретить курьера"
+      }
+    },
+    {
+      "id": "heldout_r03",
+      "category": "heldout_past_clock",
+      "text": "Сегодня в 11:20 вернуть ключи",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r03",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_past"
+        ],
+        "normalizedText": "Сегодня в 11:20 вернуть ключи"
+      }
+    },
+    {
+      "id": "heldout_r04",
+      "category": "heldout_past_year",
+      "text": "15 июня 2025 года обновить пропуск",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r04",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "date_past"
+        ],
+        "normalizedText": "15 июня 2025 года обновить пропуск"
+      }
+    },
+    {
+      "id": "heldout_r05",
+      "category": "heldout_ambiguous_day",
+      "text": "Завтра или послезавтра отнести книги в библиотеку",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r05",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "request_incomplete",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Завтра или послезавтра отнести книги в библиотеку"
+      }
+    },
+    {
+      "id": "heldout_r06",
+      "category": "heldout_conflicting_schedule",
+      "text": "Через 20 минут завтра в 17:00 полить рассаду",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r06",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete"
+        ],
+        "normalizedText": "Через 20 минут завтра в 17:00 полить рассаду"
+      }
+    },
+    {
+      "id": "heldout_r07",
+      "category": "heldout_conflicting_preferences",
+      "text": "Завтра в 15:10 проверить насос без будильника и включи будильник",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r07",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "parameters_conflict",
+          "request_incomplete",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Завтра в 15:10 проверить насос без будильника и включи будильник"
+      }
+    },
+    {
+      "id": "heldout_r08",
+      "category": "heldout_unsupported_recurrence",
+      "text": "Каждую последнюю пятницу в 13:45 отправлять ведомость",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "heldout_r08",
+      "expected": {
+        "outcome": "rejection",
+        "errorCodes": [
+          "request_incomplete",
+          "recurrence_unsupported",
+          "model_reported_issues"
+        ],
+        "normalizedText": "Каждую последнюю пятницу в 13:45 отправлять ведомость"
+      }
+    }
+  ]
+}

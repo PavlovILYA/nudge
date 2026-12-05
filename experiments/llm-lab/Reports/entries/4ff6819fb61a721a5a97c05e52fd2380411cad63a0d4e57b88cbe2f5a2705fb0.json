@@ -1,0 +1,1129 @@
+{
+  "requestMetadata": [
+    {
+      "testID": "undated_shop",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/undated_shop.json",
+      "origin": "recorded-before-inference",
+      "sha256": "61faa74bb9b2a2dd476d9fc95a29e70bbdccf9e9f613636206e1f01ac2f221c3",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "ccc4cb6ac40bf916a58387b69633d4ecf7ab3989ce10d02e5f50d598dd1ae2d1",
+      "grammarHash": "f05dbe74009b41be3f0b5ad39044afed835c978346d7286c503779e3020db2b2"
+    },
+    {
+      "testID": "undated_call",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/undated_call.json",
+      "origin": "recorded-before-inference",
+      "sha256": "4ebc9ebaf33ec4d50baab50b9909c03af9655b9d24c04c48b4d4a4a6e7745ef5",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "162ba05711e6397d360971b59482f3235958c8574d3250c8cf4d2ad24c6023c6",
+      "grammarHash": "e2e91e3b5bc957fbe7b18b5c4c35017d276957afd46e9d505dcc9bc1cf915d87"
+    },
+    {
+      "testID": "undated_clean",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/undated_clean.json",
+      "origin": "recorded-before-inference",
+      "sha256": "25e44c91d9d4eb7fa04cb1f685101845261706ae50b9b898097a24169e69b1ea",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "b5a870ce8f50cb4bcd3cfe4b644a77ed860c06fe30bccb33ddfa0ea40471302c",
+      "grammarHash": "a12275ae8a9433b37bf112082f5619b2228c3e008d70646ccfb928a56ed8829f"
+    },
+    {
+      "testID": "tomorrow_milk_late_clock",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/tomorrow_milk_late_clock.json",
+      "origin": "recorded-before-inference",
+      "sha256": "1fc90e389ac7e61d333c54be0e70c749b5992256e5af477200799dedcaa291fc",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "4201a105fec3a85e40dc3bf6727fc203880dbb880186709a933154cd03080443",
+      "grammarHash": "ff8f59f11c3896d2aff7a83c9d6e3c43ad444699531bada7431c81122eb5934e"
+    },
+    {
+      "testID": "tomorrow_bread_early_clock",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/tomorrow_bread_early_clock.json",
+      "origin": "recorded-before-inference",
+      "sha256": "05908061ec99fdfbfe22ee1da9bf7bdfc6948c67d8564de3e540c1719a76c294",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "e6b0f38cb2756f4c1945498f1a1b2c65de162b20024f21f043217fca49b0c06e",
+      "grammarHash": "9158a3f397e3bd65da8d79e229b0443abac16c344e3c7d2378c7220b36d5d445"
+    },
+    {
+      "testID": "speech_spaced_noon",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_spaced_noon.json",
+      "origin": "recorded-before-inference",
+      "sha256": "dc16181278c3439f8ce1697b189eb51921c42927f5ba400e4fa68bac1843c3f0",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "85eb5b65494d9c157cc9b701e8f1b1828d0464f0b4c38c0eaf23145f8d330e82",
+      "grammarHash": "76fd37ab46229f50a2c6cfa3d2c7defa6555369c4d5459c2f3b546f3e4b7cb7a"
+    },
+    {
+      "testID": "speech_clean_noon",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_clean_noon.json",
+      "origin": "recorded-before-inference",
+      "sha256": "dc16181278c3439f8ce1697b189eb51921c42927f5ba400e4fa68bac1843c3f0",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "85eb5b65494d9c157cc9b701e8f1b1828d0464f0b4c38c0eaf23145f8d330e82",
+      "grammarHash": "76fd37ab46229f50a2c6cfa3d2c7defa6555369c4d5459c2f3b546f3e4b7cb7a"
+    },
+    {
+      "testID": "speech_spaced_nine_thirty",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_spaced_nine_thirty.json",
+      "origin": "recorded-before-inference",
+      "sha256": "33fcb765e13387c197f6b42de3baf5af12d8f04ffebf7f8e4eb336cf6a14306e",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "2cb89428aa9a396346747fa7579b282fdbc921db1efbb7c2f8c393d6fb8c350c",
+      "grammarHash": "0bf9cc35eee38056e57950b9f8c4fb63df3fb7af818b7f6fd58f0014137775a3"
+    },
+    {
+      "testID": "speech_spaced_fourteen",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_spaced_fourteen.json",
+      "origin": "recorded-before-inference",
+      "sha256": "513b185510887650a0c508fd1734523d73429c2102e13ee716766a4589ae82a3",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "50ba32ae5efec892596985032143c3199fc0e5e902164a65fd316548e53df8db",
+      "grammarHash": "b0d005627c1b1caafb93f2dad1dba151b0f5170386c00b9ee131693a4e5423e2"
+    },
+    {
+      "testID": "day_after_tomorrow",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/day_after_tomorrow.json",
+      "origin": "recorded-before-inference",
+      "sha256": "1200b1f1a97c2a8b128fcab3d6a5fa13da49d7e6c1fabd8fc056df7b75c0108e",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "b3e68c0b70a671b7f532f850674f929e839fd4311b9076c708a8acf0761733fd",
+      "grammarHash": "0a5b13f6488125899a9c857bffe95f8beb217cf1ac7153fded7e1253c639b437"
+    },
+    {
+      "testID": "today_future",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/today_future.json",
+      "origin": "recorded-before-inference",
+      "sha256": "9db39db61a3d5eacd591986375b272fc867d0f4862161e530aab8c22d1c8b78e",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "444cefc1efc7249c8c82e6622f1b0fb1380a5113e87bf33897f1dd2ebc103976",
+      "grammarHash": "01a5fe502a81a79066e2304a448b2952a1101ece8479ead5fcad6fee13308537"
+    },
+    {
+      "testID": "clock_evening_alarm",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_evening_alarm.json",
+      "origin": "recorded-before-inference",
+      "sha256": "4bbf5747a6a6b504f5c2202a621a8b863d4f9ad9f5c10b90fb87343753b59b2c",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "5572370d8d6d8affe9ca350c97fcb6ae838efc15c00a99dc6f0c05ccf082c551",
+      "grammarHash": "6e20ce34ee494ae591d85f78e4a838b415495a7f32d0bbf6bbb6e36f278453ac"
+    },
+    {
+      "testID": "clock_morning_rollover",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_morning_rollover.json",
+      "origin": "recorded-before-inference",
+      "sha256": "dabd9eb722fd7c9ad3f08dd651465c3bf1c4e44e0e4e48255f5cde47ba4bda11",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "6c108cbcf1cbc9700ccab923a00980210457ab632b1bb410cc5a8e118373cdd5",
+      "grammarHash": "f2fc7bf901ebc5999ff8462ef7afa119b0d49d9834a7be20ff3ab5a3188d2040"
+    },
+    {
+      "testID": "midnight_rollover",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/midnight_rollover.json",
+      "origin": "recorded-before-inference",
+      "sha256": "97828439e1b2b8ee0da2bb03dc1bcf4b3f4af8952ae537da358a979082c0e5fe",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "b39dcca1bbe40472b241524d69ecdc2110b488cbd7d73a0a04db2c8dd3bc095d",
+      "grammarHash": "146a16c677e68c27707274cf2bd72d1ebc74f796bf2e50f050b8d6a35d5e80cc"
+    },
+    {
+      "testID": "midnight_tomorrow",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/midnight_tomorrow.json",
+      "origin": "recorded-before-inference",
+      "sha256": "b9444223847e4f8813551a39794218d2affcd187b8754c8c3c42220248b71df8",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "7cca68d6f7dc07b848db30110374e9d975d46af37e7345a6ea4ba4351b34a715",
+      "grammarHash": "5bf33543c39e7b225bfe6a82205a957661990f3827c6fe53b8d5e4cf7ce2a3f1"
+    },
+    {
+      "testID": "december_day",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/december_day.json",
+      "origin": "recorded-before-inference",
+      "sha256": "2592d259eefc63494453609852136efe8d91d2df5bae26e6f4331b7f505ffb3d",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "c8bdd629820100763f2bbe8c51671995146e2cc1f5d35de5e94e14c201c2d934",
+      "grammarHash": "b3b5df1204ef1d3195e90fd63ade7f65410d8b9c050e7f6ca08beae80ab8be78"
+    },
+    {
+      "testID": "december_exact",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/december_exact.json",
+      "origin": "recorded-before-inference",
+      "sha256": "614551acac82f0a42749120f02290025341a5e2ea02f25a11f4bd205f877f6a0",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "382b3b8dd440e4156af7bb358502d25f83b3e31eb7df95fdeaec697d3a871c36",
+      "grammarHash": "4eb4ddb1b21a3138b68dc456b70106653b3aa4c5e1b45b5f5381e505e1faf8dd"
+    },
+    {
+      "testID": "relative_45",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/relative_45.json",
+      "origin": "recorded-before-inference",
+      "sha256": "d94af16cd38950a834610d0d1d1e8e94ea0c84f43f2355d2dabf5cd2613dcb90",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "9ea71328eebd0b225cb35de1c897eab352ca2135e855c3c4684c59a63a8c50d6",
+      "grammarHash": "bbd00a0d9563199ae12e7ed0148c201daa2f0a303b2abdd2f8b57f179ece1985"
+    },
+    {
+      "testID": "relative_ten_words",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/relative_ten_words.json",
+      "origin": "recorded-before-inference",
+      "sha256": "67dcaf34d080adf939f55ea16f95bced1898f8b00541bcf152690456cb537b8c",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "8187629cb2eaced63a71a596f951afb4ca5214c74cdb5698c37d2896c3db2c09",
+      "grammarHash": "2113ea43ebfe5668841565412acdcde31b93a2b1f07f30ab16ef5a04cf4b90a8"
+    },
+    {
+      "testID": "relative_hour",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/relative_hour.json",
+      "origin": "recorded-before-inference",
+      "sha256": "6111cf56bb1ccbd17e46d80c6c3612cf8d8e99f0149fb7f7299868c1ef079638",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "fd6a8bc21574a10f53ad0be3e1a6fc15a85685fec54af52880f1cbc8d89a032b",
+      "grammarHash": "e9a3fd9880b4c684fbc0d2992c964d625c6f61d3aa80c16c1a9b307c17f35acb"
+    },
+    {
+      "testID": "weekly_monday",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_monday.json",
+      "origin": "recorded-before-inference",
+      "sha256": "78cb5b815a47f73ea7f984bf6f49603d3d6255007afa4f21c420f1f637de8960",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "98d7774b5166760a7254334c356bbf985d3dba8685ebcc283cd7aa591b6cb505",
+      "grammarHash": "09805f07524210b2c0cbeaa45588308503d9b62e4e01168c0aca893ac9f08dea"
+    },
+    {
+      "testID": "weekly_tuesday",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_tuesday.json",
+      "origin": "recorded-before-inference",
+      "sha256": "baa5ce22474c30352f3e5a028d0ba250e4fd5d4dfab600eddba5b2bbd646f1fc",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "87105f3204d514757fc2fbb22c72ef1234f1106e217acd84a2d720cdbdf4fe0f",
+      "grammarHash": "84fced1ec9d37c3ae2b50efffdf6cb5082c3b3926d2da1d06a2fdd23194a106c"
+    },
+    {
+      "testID": "weekly_wednesday",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_wednesday.json",
+      "origin": "recorded-before-inference",
+      "sha256": "a37fbfa0d8ec26f0ed69411104469a08452a087ef07d2ff950cbd213cead4b1a",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "6c62d9fcf4c42e9b343f115b4221092f71ba999cdd68e7d5152ea26f19537ba8",
+      "grammarHash": "f01c810af7cf4086f29c57418a7ba1f2222a2c1bc73b666373ff7254d0e9fe87"
+    },
+    {
+      "testID": "weekly_thursday",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_thursday.json",
+      "origin": "recorded-before-inference",
+      "sha256": "99bbbc0fa39ad938000ed74aec434ef2ef8a5ea45005c60d48b3acd335408b7b",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "eb67cbd5d0950f3cc56655913f2b72ca1955c979953aa218fcd9333ba855f383",
+      "grammarHash": "41542dae9928175dedfdc5fe83474e127f98f21bb7f471cdba126aaeed70a21b"
+    },
+    {
+      "testID": "weekly_friday",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_friday.json",
+      "origin": "recorded-before-inference",
+      "sha256": "97eed46f35c6513470a426bf5a238fbc8fd84b4e2caeaebd3e7bbb9ca31afd64",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "8ba75d659399065d6f3ead0612f3d798bd7cb9424c4cc488bf7e55fd2f16d3f2",
+      "grammarHash": "93baf5ec748c6d772b1a7a5e6b93e7c75e3093c3942ebdda7cbc58ae7798978c"
+    },
+    {
+      "testID": "weekly_saturday",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_saturday.json",
+      "origin": "recorded-before-inference",
+      "sha256": "c44be6db55b3a4aca24907e6fbca20d07e8dcee222fd510211858da5e983423e",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "2609eb9d2e525289283efbbde9b7d8479c9f3cddf67da3a9af63dfbf2ffa18bf",
+      "grammarHash": "664d714b610bf22b761b55a940d2bcd6fa4b33d01b44c72f6af07289507f292d"
+    },
+    {
+      "testID": "weekly_sunday_noon",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_sunday_noon.json",
+      "origin": "recorded-before-inference",
+      "sha256": "206449232ca416f61afa6b31c1a125ef542a16606ac7860859d53dcede6a927e",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "ee55a5bf992263ad5f4e91beeda32f9cf0a1858b5bc9c55007b91b54e58e088c",
+      "grammarHash": "cbbc466c470f7ee789bcc439f03dc3084671b5351a2116397a15b826a0b23ff4"
+    },
+    {
+      "testID": "weekly_multiple",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_multiple.json",
+      "origin": "recorded-before-inference",
+      "sha256": "1e9cbec240487ad95f831bf9ca4a89c619f0a1935406e938719a7e22bb1ad54a",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "e3bd73f31cd556d8c04e87b4d4f6336fef018a34aa076715973dac7c619c8876",
+      "grammarHash": "9cdcf47318dd41e0ee8876693e8f41b05de5957e965458ef6377414be99ce29f"
+    },
+    {
+      "testID": "daily_nine",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/daily_nine.json",
+      "origin": "recorded-before-inference",
+      "sha256": "3de5937f6e726a9ec6d2c7512746c92f5d1479126caac5b1fe1078a3bebe75dd",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "653acdf045cf06b0de2c7c714da0ff2c2757f6bf83291a7fba64b9bc34b61a51",
+      "grammarHash": "9793a33d22d17ccaf7d2dc91d097a4d0633446f598d804417ce75162e843f64f"
+    },
+    {
+      "testID": "every_three_days",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_three_days.json",
+      "origin": "recorded-before-inference",
+      "sha256": "229447d63072311ce67a6014f4630c365fc89a22cad4ae5c2f03db21d7be4566",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "fa10319fd34a301fb46d3fe482f4a567adab2bc5cc5ac166bb3c0e1e0617b584",
+      "grammarHash": "14b73f30d4aa8bbab04ae75798459a26faa2cc957a11ffa16cdad00f56957f3d"
+    },
+    {
+      "testID": "every_two_weeks",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_two_weeks.json",
+      "origin": "recorded-before-inference",
+      "sha256": "4131ed631009fe0f16f1f094a66656faff742a40bd99e251e84790700102d9ec",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "23630faea1f7ee966cb1239e562a83fb78a9dbd74f1ad2190fafec32283f0331",
+      "grammarHash": "614bed66e8ab852d9c67b0d0a285f5a84cc79bfd028d52c14e6e1698ca928370"
+    },
+    {
+      "testID": "monthly_fifth",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/monthly_fifth.json",
+      "origin": "recorded-before-inference",
+      "sha256": "ca25e2f35b265c6bd7704a311ced15d2dd3371bb6296a9e635b1ece7c876ef86",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "3e36fe8535efea291d03f61c14f6e4d49bb3ba0b14b41ef8c5b2c4dc1017f5dd",
+      "grammarHash": "0fc6ee43bb7597f891dbdf10bbc96c4121f45d0d0457695d1258656b3c6508d9"
+    },
+    {
+      "testID": "every_two_hours",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_two_hours.json",
+      "origin": "recorded-before-inference",
+      "sha256": "edbca74e66f94e0d0a0f35aff5472635f5d29e84d36744093030f90c2404dd20",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "548c8b2e7959820f6799bd4bc121e695e2ee6ce6a2712f873b8947aa4a3b2355",
+      "grammarHash": "95154082637e5d4ee668bbe1ab236dc2fde73cf87427f323d09035126620641c"
+    },
+    {
+      "testID": "every_five_minutes",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_five_minutes.json",
+      "origin": "recorded-before-inference",
+      "sha256": "df92c1c538ea506e78c3aa22e94ae2624c2639ab9cfa3349441ad6392e31fc61",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "7cb1b33b344af59ffc218bf25d7b5d21410db7b3c90a4ef3c96cfd0998d4cf13",
+      "grammarHash": "29efb9ef1518c7bfc23ccfaae119da12e98575049b16dc18da0754ebbdd274de"
+    },
+    {
+      "testID": "tomorrow_alarm_off",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/tomorrow_alarm_off.json",
+      "origin": "recorded-before-inference",
+      "sha256": "7f12161211331fb18e13f71c70d112e71a4d38f2d4ec2317a40ea34e6ddb6928",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "8b4e3a3d299080fc3f72e7de7d283f4145857e397424ca2cd929f71ead119884",
+      "grammarHash": "ba4f67a79dcae514c82d320c7d858498ffe7fa98d4925c25c1bf1957085e06b6"
+    },
+    {
+      "testID": "clock_calendar_off",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_calendar_off.json",
+      "origin": "recorded-before-inference",
+      "sha256": "4618e89322e1006d6b3ded9edaf317724b681b9cfd06c132a5b8f1a2acc41d6e",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "223681eb5fad3d2390d6d15f40107bd0b9bd7ea03f30cd9f66fc0e64060b886b",
+      "grammarHash": "dfaba4b622d6c236a2d0e01a925a2f3e53e70124e4bc1d26903c78785ccc2349"
+    },
+    {
+      "testID": "day_alarm_off",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/day_alarm_off.json",
+      "origin": "recorded-before-inference",
+      "sha256": "1a449630828325ee944754ac404da712b1b201f0fb3fa9b339747f5bed0647f3",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "46793c2248823920289a4d733dcf77ac01ac89b7033c6de63d266b9ab7279d68",
+      "grammarHash": "f289fa45055d3f0ad00cf45913da0a3676fbfd3a62159f8ddc1a1b6cc1bccfb3"
+    },
+    {
+      "testID": "day_no_calendar_available",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/day_no_calendar_available.json",
+      "origin": "recorded-before-inference",
+      "sha256": "2592d259eefc63494453609852136efe8d91d2df5bae26e6f4331b7f505ffb3d",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "c8bdd629820100763f2bbe8c51671995146e2cc1f5d35de5e94e14c201c2d934",
+      "grammarHash": "b3b5df1204ef1d3195e90fd63ade7f65410d8b9c050e7f6ca08beae80ab8be78"
+    },
+    {
+      "testID": "explicit_calendar_on",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/explicit_calendar_on.json",
+      "origin": "recorded-before-inference",
+      "sha256": "997315e4b8ff6cbc9dd923136aa09c0874b4d079fe80ecb614b04e42a0d0c930",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "4f4e4b425c9058339914cb45e21a44622e7d80a6afbb46cb71220dbcf00d7eb2",
+      "grammarHash": "e5edd99eecb0c26d1999aae4681ae8105c0b36c8a8ab190c0aa80a72655800e6"
+    },
+    {
+      "testID": "invalid_february",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/invalid_february.json",
+      "origin": "recorded-before-inference",
+      "sha256": "a84d1db5d3fcd44ebeb5a9e48cf0045fc90b094f78beebe52221e0d9d21891cc",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "9a53794d7e8e01a57112c649a6d1521b8fd410a7a82c91fa2022f8ad105cd956",
+      "grammarHash": "bfec1d39aee0f5a00042b90aef687e11f8e0886ce89ab6b6a34dbf3765f738ec"
+    },
+    {
+      "testID": "zero_relative",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/zero_relative.json",
+      "origin": "recorded-before-inference",
+      "sha256": "e30cf1af1feb9446a0095a8285da9045a90d30ba4322da7a76f8b571eef6f9e1",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "52ea5669605aa6e3de8e76fde2a9752c2660c49e0f157513b22af8b95b420885",
+      "grammarHash": "5b5df9b8de11f7c764f76200a85aa2a2ecb01b033c4adea9f6bd35e67fed46cd"
+    },
+    {
+      "testID": "zero_repeat",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/zero_repeat.json",
+      "origin": "recorded-before-inference",
+      "sha256": "cd01b8ca652a6667fc2ae69cf3aba709f3ca943ea3f9de051be0a21c7bad1c29",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "05746392ab8c92f313b169b59acbcd71ad16051832147a9bc56915ace693c9e8",
+      "grammarHash": "28cb1a318f55f1b540961a31fb500316c42936c32f79bfed3f62c175bfa16457"
+    },
+    {
+      "testID": "unsupported_ordinal_weekday",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/unsupported_ordinal_weekday.json",
+      "origin": "recorded-before-inference",
+      "sha256": "8232837042fbebe85b3a1baa3b289e7c936435767923687fd7e800099564d7c9",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "a9d8669a1fe2502c05ace0efd27980cb0defd2d98f4271e6a8aa806a412c5db9",
+      "grammarHash": "aba528443b4ff6fdd8cd2449c7c283c21f9310f55b946bb2dfee2fcce65eba0f"
+    },
+    {
+      "testID": "two_clock_ambiguity",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/two_clock_ambiguity.json",
+      "origin": "recorded-before-inference",
+      "sha256": "bd6e74ea24ab26f3fb4460adaf5f9e7d67f580bff4fb97a6f42d4ca9109e9298",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "3ca5cfd9634c19ba1148b337aaeb40d490335e1e4948544f2ca39f15f21832a3",
+      "grammarHash": "158fdc6d25748a7533f5859f119aca9f63e13bc6374d654d47f92363c94d02ca"
+    },
+    {
+      "testID": "today_past_clock",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/today_past_clock.json",
+      "origin": "recorded-before-inference",
+      "sha256": "898129e24639bab00828e16f1d43609062d9c1e7c2b9f2b02ec5e22f487df216",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "047a6caf9ac61dedd905c475a58764b6d9762780f5ea485ab467660c379f0917",
+      "grammarHash": "467f790b7219c719ed0e989f2d179b99b7f2e2adc567f128a6ac0857549d093d"
+    },
+    {
+      "testID": "invalid_hour",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/invalid_hour.json",
+      "origin": "recorded-before-inference",
+      "sha256": "fe8bda73324dfa539a0146af18f00fea5e47e4047fcaac88df2211a4c61f60ea",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "32103cf6148ace8bfbd99beaabd3116a35509a929c6195220d9251a8ee35dd35",
+      "grammarHash": "5c86a006cdd186ed52c11e9458994d981cf6a8fc0655121b1e6318ac2d763464"
+    },
+    {
+      "testID": "absolute_relative_conflict",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/absolute_relative_conflict.json",
+      "origin": "recorded-before-inference",
+      "sha256": "9b277040b6d3051ace83130e3da6c5a24ac838837d9586ec6ec32cf88bac4e0b",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "04c367984bd6a5f0f002fe4f6c6413c5b724d263031cee7e26150efcf568a291",
+      "grammarHash": "72845bf6772775c4b64b5178b3a900f556f03856b27c9e92b755091d4b17cca4"
+    },
+    {
+      "testID": "past_named_day",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/past_named_day.json",
+      "origin": "recorded-before-inference",
+      "sha256": "d190c36e4bdc31ea8b084a1ed8ddbc3cfa10d9a06c8a8abd9026b136b37c2e86",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "e7ef848f2d4fb7b1ac4d5e4aa799aaec4074f8926a4ff2e513881f0497d504d0",
+      "grammarHash": "8e37d8ed880189f135734be3ab12e61493f7f1132c87286062bf2af443c63bbc"
+    },
+    {
+      "testID": "dst_missing_wall_clock",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/dst_missing_wall_clock.json",
+      "origin": "recorded-before-inference",
+      "sha256": "bcc509bf2267af9a1eafff5369ea85f02df8c501a6ab14f1aa85ea0f1682d72a",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "33736036a2307fec3762018bc2ab730859006bf5c00ca246d44ff9a22c2907ed",
+      "grammarHash": "5c86a006cdd186ed52c11e9458994d981cf6a8fc0655121b1e6318ac2d763464"
+    },
+    {
+      "testID": "conversational_prefix",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/conversational_prefix.json",
+      "origin": "recorded-before-inference",
+      "sha256": "29a041862f19cffc3b254addade0da90a8c9ebf81a9eca57acf38338a7b04a8c",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "fc3176c47192ab04c0772b007fc68ce36e025b96654744ef79566dfaf2efcf85",
+      "grammarHash": "b6f77376de23728fc190df2f7e56d18b3b5a4043ea7c186b0ce0752114c4d527"
+    },
+    {
+      "testID": "clock_middle_action",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_middle_action.json",
+      "origin": "recorded-before-inference",
+      "sha256": "7d4085b0d86623116dbdd20eacb6c5db16763c4547bc96662cd37880bee5c276",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "20e2af5e0ff72d292e5b271878e8dbdef30b85693bcc24c66c2f1f6b68127eb0",
+      "grammarHash": "ff8f59f11c3896d2aff7a83c9d6e3c43ad444699531bada7431c81122eb5934e"
+    },
+    {
+      "testID": "heldout_v01",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v01.json",
+      "origin": "recorded-before-inference",
+      "sha256": "7d358c85538c12494322c4877827499714de8f341a2e0b904568d2fc5644a67d",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "7f65ba609939dd554a11f79a713b6980e6c675a2a384de4f7ba5ea7263cd865e",
+      "grammarHash": "58c302bfabca0553c2d6c1b633bdb4e4f7765dd1f7ba2f9d17373acf256a979c"
+    },
+    {
+      "testID": "heldout_v02",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v02.json",
+      "origin": "recorded-before-inference",
+      "sha256": "e338b3481969a3fdebfcf042c3a1fc284d60599e0890fc5c2127485be12689b5",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "15966c0a2baee644195f4ec0dc5040fb8eb66019b0890193d31ecb39a34704c2",
+      "grammarHash": "9375b2bf8fa810e779a95647a8319e27d1216509a51cb179d0140aacb52f44e1"
+    },
+    {
+      "testID": "heldout_v03",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v03.json",
+      "origin": "recorded-before-inference",
+      "sha256": "52dbdc35ffa1ca5777175fa9c92b1727090e1d8ce787bcdda808dc9b9242d952",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "3bd5c8b7d4f62786b22167366db294b36c87e99bfbb30987bb092850fb8e28fd",
+      "grammarHash": "b578fa6fc4abeee7328b5cc3bb6ad62f5abe51e02791235294a6bd2311a0aa3f"
+    },
+    {
+      "testID": "heldout_v04",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v04.json",
+      "origin": "recorded-before-inference",
+      "sha256": "ff2f486cc1f2a14f355ef293219538021e25a9e5a69e7dd063c982a60db6307e",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "f76dabcbb3be020661e64d8f05b02acc21f7bc63bf603188b186a1cb92b01c9d",
+      "grammarHash": "240c99856e3c960488ff555f46303573ba1e8a390f0e2f44f59a4998980f3c05"
+    },
+    {
+      "testID": "heldout_v05",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v05.json",
+      "origin": "recorded-before-inference",
+      "sha256": "f944ebc9cf45e384c0e14ba67300541037a3292cb5d1191a0946f5dcfe153cbd",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "6fa1f2b562b1305a25366452087776d5729955ceaf27325ef3f23836d196f547",
+      "grammarHash": "b8c0c49f323fd1752258fb6229a0a83916c90b44d00640f3572827ba3ab296e2"
+    },
+    {
+      "testID": "heldout_v06",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v06.json",
+      "origin": "recorded-before-inference",
+      "sha256": "7bc98357136c3ae6f2b83af1824bba34b7184bd48f3ca68f6da19ef45a5268ba",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "04d139421c46ed2b7ee01d29c93269ba0ce2218f106e6efae0693d88c88d4aa0",
+      "grammarHash": "afdc6def65d62da6f694dcff6316d6730a80c468bf77770b17caf32f3b64e7f9"
+    },
+    {
+      "testID": "heldout_v07",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v07.json",
+      "origin": "recorded-before-inference",
+      "sha256": "6c09772e0cd93343f0468c3128ef70ed043361f30157b8ac927be7dea692e2ef",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "562e47929144ae7389921700f7c270e65e57c59c173aabecc5ad34f87d40aab0",
+      "grammarHash": "c24f595dc907498e3537ce502bedbbb9b97e38401f9d1310a0f99217c7dc7231"
+    },
+    {
+      "testID": "heldout_v08",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v08.json",
+      "origin": "recorded-before-inference",
+      "sha256": "48b256ce4dfde2a3cebeabe652f67ce25b66adda3d7502c9802715e68e5e20b7",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "9fd21206aedbc6ad5499ca00092cc04ea711fe4a6f06cc3aa113add063f96e7e",
+      "grammarHash": "99b17232523bd4a323bd543e35526edc82451bf22630e01e3716c44d187d81eb"
+    },
+    {
+      "testID": "heldout_r01",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r01.json",
+      "origin": "recorded-before-inference",
+      "sha256": "da95bfa4114c6e872bb8ba14556224b4a9f0c0cd5c1a637fd0c76462f174215d",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "e4c2bb006ca102e31a7f00f6bdb829dac65661b66b6da31f5019744bcf97da57",
+      "grammarHash": "57a9fa7b0e923f130142be5465084c002ba6cfa91e00d5aad505771b466d6f61"
+    },
+    {
+      "testID": "heldout_r02",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r02.json",
+      "origin": "recorded-before-inference",
+      "sha256": "d2c68c15897066098ae9baa77f974adf641a85139143b52df2020b63ea21f26b",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "2755d4719103b0593fb8c9451a06e8c55363a572b5733c80781e7c6826830b66",
+      "grammarHash": "632608d48b45147caeb05c09fe8aeb1afea0871cc7ebda0d0ac82ca64344eb13"
+    },
+    {
+      "testID": "heldout_r03",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r03.json",
+      "origin": "recorded-before-inference",
+      "sha256": "a5cae42e878fff4e2423fefb27ddf6114ae5ddb9ee09ee910b4eeb64554c554a",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "de9a8f2e7b9b49158f71be842a2dc6ad07e4c71e7444b011b25485bfd4b68813",
+      "grammarHash": "30784ea4077e79a349369935975057d4437ac042f26fa4527825a9d8d3b570a4"
+    },
+    {
+      "testID": "heldout_r04",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r04.json",
+      "origin": "recorded-before-inference",
+      "sha256": "33d4182dc21d4895c48770ec0ab4aeeb7eeb565c31336feb231fb9a13a91ecde",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "f2e39d42992c5f6c310e79e4f692362fae46b1643b809c245cb8ff4f2c82c8d0",
+      "grammarHash": "969b3e93ba540e90a6b7581b6536457dac47e26663bd6003810411b23193711e"
+    },
+    {
+      "testID": "heldout_r05",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r05.json",
+      "origin": "recorded-before-inference",
+      "sha256": "89e639538dae3f44cf57e3b410170e04da39716e6867594ebda128cf65cee312",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "02f9b882d8b9477a6b9c6f0154d5f0f5337f13d23a1a60d65d0faa0d504d202f",
+      "grammarHash": "116b2b07d51dce9db8cac8026885d4dc69c627d8a23f435211e4b197ea6475e9"
+    },
+    {
+      "testID": "heldout_r06",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r06.json",
+      "origin": "recorded-before-inference",
+      "sha256": "0f319da67078febda393138038b24a4d3d5c9d51040e212c665cc4660e864004",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "552db72340436aa9a3a3ff3b9a62f33480776a3bd9813f12f0dff4f1f528f423",
+      "grammarHash": "d1ce6ed9bb655c8be022114c5f1426c0874d353cbe581f8ccb68421e99d047c8"
+    },
+    {
+      "testID": "heldout_r07",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r07.json",
+      "origin": "recorded-before-inference",
+      "sha256": "752490762dd7f3680195d4b00ac929ae6ca22679ff23afd466cd559ac87055e9",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "11168efdd50bb24fdf2606698e45cfc8f7a987580b474d4e31987405352a95c0",
+      "grammarHash": "301598814a0f44762c90cbfebc7cd07ae01f464a4360e1a3a5e95640c7a64bb8"
+    },
+    {
+      "testID": "heldout_r08",
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r08.json",
+      "origin": "recorded-before-inference",
+      "sha256": "b2023e752fbda8313e54fd5a1f7741d8a5f323ac4a88524d512450cf8616c1e2",
+      "systemHash": "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b",
+      "userHash": "eadc9e3a996d6071ee3fc0a12fb73ccb5c6c27c58a67ba8d3ca7be1ddfd6adef",
+      "grammarHash": "922506fe7a783c5e246f7fe6f97de0a0b4ad0a6a52c4748076841d82519e8565"
+    }
+  ],
+  "requestReconstruction": null,
+  "promptHashes": [
+    "581942cf315f57fc64a3c051da90be8af10cd68dda4b89dfdfb96279849f802b"
+  ],
+  "grammarHashes": [
+    "01a5fe502a81a79066e2304a448b2952a1101ece8479ead5fcad6fee13308537",
+    "09805f07524210b2c0cbeaa45588308503d9b62e4e01168c0aca893ac9f08dea",
+    "0a5b13f6488125899a9c857bffe95f8beb217cf1ac7153fded7e1253c639b437",
+    "0bf9cc35eee38056e57950b9f8c4fb63df3fb7af818b7f6fd58f0014137775a3",
+    "0fc6ee43bb7597f891dbdf10bbc96c4121f45d0d0457695d1258656b3c6508d9",
+    "116b2b07d51dce9db8cac8026885d4dc69c627d8a23f435211e4b197ea6475e9",
+    "146a16c677e68c27707274cf2bd72d1ebc74f796bf2e50f050b8d6a35d5e80cc",
+    "14b73f30d4aa8bbab04ae75798459a26faa2cc957a11ffa16cdad00f56957f3d",
+    "158fdc6d25748a7533f5859f119aca9f63e13bc6374d654d47f92363c94d02ca",
+    "2113ea43ebfe5668841565412acdcde31b93a2b1f07f30ab16ef5a04cf4b90a8",
+    "240c99856e3c960488ff555f46303573ba1e8a390f0e2f44f59a4998980f3c05",
+    "28cb1a318f55f1b540961a31fb500316c42936c32f79bfed3f62c175bfa16457",
+    "29efb9ef1518c7bfc23ccfaae119da12e98575049b16dc18da0754ebbdd274de",
+    "301598814a0f44762c90cbfebc7cd07ae01f464a4360e1a3a5e95640c7a64bb8",
+    "30784ea4077e79a349369935975057d4437ac042f26fa4527825a9d8d3b570a4",
+    "41542dae9928175dedfdc5fe83474e127f98f21bb7f471cdba126aaeed70a21b",
+    "467f790b7219c719ed0e989f2d179b99b7f2e2adc567f128a6ac0857549d093d",
+    "4eb4ddb1b21a3138b68dc456b70106653b3aa4c5e1b45b5f5381e505e1faf8dd",
+    "57a9fa7b0e923f130142be5465084c002ba6cfa91e00d5aad505771b466d6f61",
+    "58c302bfabca0553c2d6c1b633bdb4e4f7765dd1f7ba2f9d17373acf256a979c",
+    "5b5df9b8de11f7c764f76200a85aa2a2ecb01b033c4adea9f6bd35e67fed46cd",
+    "5bf33543c39e7b225bfe6a82205a957661990f3827c6fe53b8d5e4cf7ce2a3f1",
+    "5c86a006cdd186ed52c11e9458994d981cf6a8fc0655121b1e6318ac2d763464",
+    "614bed66e8ab852d9c67b0d0a285f5a84cc79bfd028d52c14e6e1698ca928370",
+    "632608d48b45147caeb05c09fe8aeb1afea0871cc7ebda0d0ac82ca64344eb13",
+    "664d714b610bf22b761b55a940d2bcd6fa4b33d01b44c72f6af07289507f292d",
+    "6e20ce34ee494ae591d85f78e4a838b415495a7f32d0bbf6bbb6e36f278453ac",
+    "72845bf6772775c4b64b5178b3a900f556f03856b27c9e92b755091d4b17cca4",
+    "76fd37ab46229f50a2c6cfa3d2c7defa6555369c4d5459c2f3b546f3e4b7cb7a",
+    "84fced1ec9d37c3ae2b50efffdf6cb5082c3b3926d2da1d06a2fdd23194a106c",
+    "8e37d8ed880189f135734be3ab12e61493f7f1132c87286062bf2af443c63bbc",
+    "9158a3f397e3bd65da8d79e229b0443abac16c344e3c7d2378c7220b36d5d445",
+    "922506fe7a783c5e246f7fe6f97de0a0b4ad0a6a52c4748076841d82519e8565",
+    "9375b2bf8fa810e779a95647a8319e27d1216509a51cb179d0140aacb52f44e1",
+    "93baf5ec748c6d772b1a7a5e6b93e7c75e3093c3942ebdda7cbc58ae7798978c",
+    "95154082637e5d4ee668bbe1ab236dc2fde73cf87427f323d09035126620641c",
+    "969b3e93ba540e90a6b7581b6536457dac47e26663bd6003810411b23193711e",
+    "9793a33d22d17ccaf7d2dc91d097a4d0633446f598d804417ce75162e843f64f",
+    "99b17232523bd4a323bd543e35526edc82451bf22630e01e3716c44d187d81eb",
+    "9cdcf47318dd41e0ee8876693e8f41b05de5957e965458ef6377414be99ce29f",
+    "a12275ae8a9433b37bf112082f5619b2228c3e008d70646ccfb928a56ed8829f",
+    "aba528443b4ff6fdd8cd2449c7c283c21f9310f55b946bb2dfee2fcce65eba0f",
+    "afdc6def65d62da6f694dcff6316d6730a80c468bf77770b17caf32f3b64e7f9",
+    "b0d005627c1b1caafb93f2dad1dba151b0f5170386c00b9ee131693a4e5423e2",
+    "b3b5df1204ef1d3195e90fd63ade7f65410d8b9c050e7f6ca08beae80ab8be78",
+    "b578fa6fc4abeee7328b5cc3bb6ad62f5abe51e02791235294a6bd2311a0aa3f",
+    "b6f77376de23728fc190df2f7e56d18b3b5a4043ea7c186b0ce0752114c4d527",
+    "b8c0c49f323fd1752258fb6229a0a83916c90b44d00640f3572827ba3ab296e2",
+    "ba4f67a79dcae514c82d320c7d858498ffe7fa98d4925c25c1bf1957085e06b6",
+    "bbd00a0d9563199ae12e7ed0148c201daa2f0a303b2abdd2f8b57f179ece1985",
+    "bfec1d39aee0f5a00042b90aef687e11f8e0886ce89ab6b6a34dbf3765f738ec",
+    "c24f595dc907498e3537ce502bedbbb9b97e38401f9d1310a0f99217c7dc7231",
+    "cbbc466c470f7ee789bcc439f03dc3084671b5351a2116397a15b826a0b23ff4",
+    "d1ce6ed9bb655c8be022114c5f1426c0874d353cbe581f8ccb68421e99d047c8",
+    "dfaba4b622d6c236a2d0e01a925a2f3e53e70124e4bc1d26903c78785ccc2349",
+    "e2e91e3b5bc957fbe7b18b5c4c35017d276957afd46e9d505dcc9bc1cf915d87",
+    "e5edd99eecb0c26d1999aae4681ae8105c0b36c8a8ab190c0aa80a72655800e6",
+    "e9a3fd9880b4c684fbc0d2992c964d625c6f61d3aa80c16c1a9b307c17f35acb",
+    "f01c810af7cf4086f29c57418a7ba1f2222a2c1bc73b666373ff7254d0e9fe87",
+    "f05dbe74009b41be3f0b5ad39044afed835c978346d7286c503779e3020db2b2",
+    "f289fa45055d3f0ad00cf45913da0a3676fbfd3a62159f8ddc1a1b6cc1bccfb3",
+    "f2fc7bf901ebc5999ff8462ef7afa119b0d49d9834a7be20ff3ab5a3188d2040",
+    "ff8f59f11c3896d2aff7a83c9d6e3c43ad444699531bada7431c81122eb5934e"
+  ],
+  "resolverSourceHashes": {
+    "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+    "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+    "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+    "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+    "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+    "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+    "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+    "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "8e55308549c68d387178ab2c5b780ee7d60691e54ad3fb05e10cd69db6b5c046",
+    "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "840a8eace6313166bc596fae3893f9e545c58bf67baee47c17ad13d430c77d37",
+    "experiments/llm-lab/Sources/Contracts/OptimizedFlatContract.swift": "208e56321e879e6a06a1c7889cc8bdc9428e9ee103494df7064bb0d0d42491bc",
+    "experiments/llm-lab/Sources/Contracts/SourceAction.swift": "ce7515b931c23b91ec0d45690ff7649ac676aaf0aa9d900706d8c0cd4516c6b7",
+    "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "2d2728681eb831f2ae47088e95b53ec035d384f690fb316c6d0d45442e492b0a",
+    "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "dfe0aaecf9e1b15d268ab4e956c4479a961ee3c9ebc7de5ec41d01b9f1928786",
+    "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "790bcac5777b6be58c0a5ae4e85c547b653c342df6b19f88e409d4d69e8e468e"
+  },
+  "decoderResolverVersion": "flat-opt-v3",
+  "date": "2026-12-03",
+  "schemaVersion": 1,
+  "experimentID": "full-native-67-full67-20261203T215941Z-411024-main67",
+  "runID": "2026-12-03T22-04-55Z-57D6349B",
+  "contract": "flat-opt-v3",
+  "declaredGitSHA": "b6cf3e262f81a35d5c23677e1ba6c20211e64553",
+  "hypothesis": "Evaluate all current optimized contracts on the same67 development cases; optimization-only extras separately. No fresh generation in the reporting task.",
+  "conclusion": "Saved completed protocol:15runtime failures in main; no wrong/unexpected acceptances; details in Reports/full-native-67/full67-20261203T215941Z-411024/summary.md",
+  "suite": "main67",
+  "evidenceOrigin": "saved",
+  "effectiveInferenceConfig": {
+    "cpu": true,
+    "sampling": "greedy",
+    "context": 2048,
+    "input": 1536,
+    "output": 512,
+    "batch": 64,
+    "microbatch": 64,
+    "threads": 4
+  },
+  "inferenceConfigProvenance": "recorded in original build-info.json",
+  "summary": {
+    "successfulNativeCalls": 46,
+    "meanSuccessfulLatencyMS": 22938.41472445652,
+    "medianSuccessfulLatencyMS": 15164.3663925,
+    "p95SuccessfulLatencyMS": 56307.181635,
+    "acceptedNativeCalls": 46,
+    "meanAcceptedLatencyMS": 22938.41472445652,
+    "medianAcceptedLatencyMS": 15164.3663925,
+    "p95AcceptedLatencyMS": 56307.181635,
+    "rejectedNativeCalls": 21,
+    "meanRejectedLatencyMS": 27101.15986657143,
+    "medianRejectedLatencyMS": 11928.649313,
+    "p95RejectedLatencyMS": 94481.321641,
+    "nativeCalls": 67,
+    "attemptedRuntimeCalls": 67,
+    "nativeGenerationCalls": 65,
+    "completedNativeGenerations": 63,
+    "nativeCountSemantics": "nativeCalls/attemptedRuntimeCalls require nativeCallStarted or completed/output-token witness; nativeGenerationCalls requires completed/output-token witness; completedNativeGenerations requires explicit completion. Legacy attempts without witnesses are unavailable and not counted.",
+    "meanPreparationMS": 93.58609026865672,
+    "PASS": 46,
+    "SAFE_REJECTION": 17,
+    "FALSE_REJECTION": 0,
+    "WRONG_ACCEPTANCE": 0,
+    "UNEXPECTED_SUCCESS": 0,
+    "RUNTIME_FAILURE": 4,
+    "attempts": 67,
+    "jsonSyntaxRate": 0.9402985074626866,
+    "schemaRate": 0.9402985074626866,
+    "meanLatencyMS": 24243.155739149253,
+    "medianLatencyMS": 14339.38085,
+    "p95LatencyMS": 72003.389407,
+    "meanEndToEndMS": 24584.042040791046,
+    "meanLoadMS": 388.523867641791,
+    "meanPrefillMS": 10627.124738895522,
+    "meanGenerationMS": 12709.156941584615,
+    "meanFirstTokenMS": 9215.37667103077,
+    "meanSystemTokens": 127,
+    "meanInputTokens": 197.71641791044777,
+    "meanOutputTokens": 22.253731343283583,
+    "meanResidentMB": 659.6865671641791,
+    "meanSwiftMS": 206.0259557936508,
+    "meanDecodeMS": 23.15803673015873,
+    "meanResolveMS": 249.68701141304348,
+    "meanValidationMS": 0.7625299130434783,
+    "normalizations": 3,
+    "groundedSpans": 0,
+    "groundedButUnsupported": 0,
+    "groundedButUnsupportedRate": null,
+    "modelErrorsCorrected": null,
+    "swiftErrorsIntroduced": null,
+    "errorCodes": {
+      "runtime_timeout": 4,
+      "date_invalid": 7,
+      "recurrence_unsupported": 1,
+      "request_incomplete": 2,
+      "date_past": 4,
+      "parameters_conflict": 3
+    },
+    "fieldDifferences": {
+      "Inference did not complete": 4
+    },
+    "errorCategories": {
+      "runtime": 4
+    }
+  },
+  "pins": {
+    "mode": [
+      "native"
+    ],
+    "modelSHA256": [
+      "fb044e93939a70469c905781334f5de1e6c8b608ced6cbc8c9249bd4127d9526"
+    ],
+    "runtimeCommit": [
+      "ba16f3f8c9ba560657c211d507039c3856d38d05"
+    ],
+    "modelRevision": [
+      "f36b1ea49a332ede8fe5f389bbf5b3575ef71f48"
+    ],
+    "promptVersion": [
+      "flat-opt-v2"
+    ]
+  },
+  "build": {
+    "sourceCommit": "b6cf3e262f81a35d5c23677e1ba6c20211e64553",
+    "sourceDirty": false,
+    "inferenceConfig": {
+      "cpu": true,
+      "sampling": "greedy",
+      "context": 2048,
+      "input": 1536,
+      "output": 512,
+      "batch": 64,
+      "microbatch": 64,
+      "threads": 4
+    },
+    "compiler": "swift-driver version: 1.120.5 Apple Swift version 6.1.2 (swiftlang-6.1.2.1.2 clang-1700.0.13.5)\nTarget: x86_64-apple-macosx15.0",
+    "architecture": "x86_64",
+    "runtimeBinarySHA256": "6f5c4ca3b1267e854ed253ae5997b1452cb6e135fa1c36db73993f015315bb62",
+    "runtimeAdapterSHA256": "5ae5875b3f4424196caee6b98c024c230d6d02534252dfb9c480cab7cfcefb02",
+    "scoringSHA256": "d99fbd7a5d34e55aa3f738632b9732845c2b09028b1e3ad4da900d37820949cb",
+    "sources": {
+      "Nudge/LLMReminderIntent.swift": "fb3d31a7486ea5e2939f6b93cfd5a1b8a0bec34661a971514d82a011dfc2754d",
+      "Nudge/ReminderInterpreter.swift": "a4a75bed3f2cce2229777a14276a13764f0c71dc16aef0903871c7aea2854dc9",
+      "Nudge/RecurrenceRule.swift": "67bcc6ea3f5c5209fc4c00099b6adc9a0ebe5baa7705c01ddf7c1294615e7d36",
+      "Nudge/TaskDateRules.swift": "93d206fb383ae9d9fbffcdeed791ff23b147a6600c5d5f696abc825166bffff0",
+      "Nudge/LLMDiagnostics.swift": "227805d0e9c1b6d04a09e0d2061968255f19f2843989919657d7e6f0ca8043de",
+      "Nudge/AlarmSound.swift": "c0518c49f341df4b76e646010ed982eaf33577829baa173c611ce10e1c9ed6e8",
+      "Nudge/LlamaRuntime.swift": "dd09c988add05f66061c909f857780c47f9bdcde2cd176e4ed3decf57b29884b",
+      "experiments/llm-lab/Sources/Contracts/ContractCore.swift": "8e55308549c68d387178ab2c5b780ee7d60691e54ad3fb05e10cd69db6b5c046",
+      "experiments/llm-lab/Sources/Contracts/FlatContract.swift": "840a8eace6313166bc596fae3893f9e545c58bf67baee47c17ad13d430c77d37",
+      "experiments/llm-lab/Sources/Contracts/OptimizedFlatContract.swift": "208e56321e879e6a06a1c7889cc8bdc9428e9ee103494df7064bb0d0d42491bc",
+      "experiments/llm-lab/Sources/Contracts/SourceAction.swift": "ce7515b931c23b91ec0d45690ff7649ac676aaf0aa9d900706d8c0cd4516c6b7",
+      "experiments/llm-lab/Sources/Contracts/SourceGrammarHints.swift": "2d2728681eb831f2ae47088e95b53ec035d384f690fb316c6d0d45442e492b0a",
+      "experiments/llm-lab/Sources/Contracts/TemporalSpansContract.swift": "dfe0aaecf9e1b15d268ab4e956c4479a961ee3c9ebc7de5ec41d01b9f1928786",
+      "experiments/llm-lab/Sources/Contracts/TypedScheduleContract.swift": "790bcac5777b6be58c0a5ae4e85c547b653c342df6b19f88e409d4d69e8e468e",
+      "experiments/llm-lab/Sources/LLMLab/Comparison.swift": "62046d1a2998ca78e899e61aa8b10165b2bb75665e8af9633de7f8564e3f520c",
+      "experiments/llm-lab/Sources/LLMLab/Dataset.swift": "e224fc1a24f34ddce94c90b89f019a58cb834e625842f6f391093341cf100b95",
+      "experiments/llm-lab/Sources/LLMLab/GrammarValidation.swift": "6bc992500c6a15827baf632de43026f25a48c88c413e7d57de8cdd052dcad5d1",
+      "experiments/llm-lab/Sources/LLMLab/Inference.swift": "c6f10bba804f0f8173a1230a53f7ddf6b0589bd97de4c2210486ac6cf54140d9",
+      "experiments/llm-lab/Sources/LLMLab/Main.swift": "2fc26465d9b4e90cd55179938852f4e88c26497b22d66b7bb9100bec57486b71",
+      "experiments/llm-lab/Sources/LLMLab/Report.swift": "0c0dec41cd37d3f1e6b2363b5830287d1d51cde361676dbd7a106f3e6698e2ef",
+      "experiments/llm-lab/Sources/LLMLab/RequestCapture.swift": "de4e4086459f83f4ab4bedf0839f5c6dc5af5181cad2c186191785d154ca9167",
+      "experiments/llm-lab/Tests/ContractTests.swift": "6058a1704b1a1e553c9347471c0d47bb82d5415cd0e3aea3ceb30f6183ca05b9",
+      "experiments/llm-lab/Tests/GenerationTests.swift": "739cbe96f888a49da5036b486f0df069124b295b42385e2606c582dbaf7ba209",
+      "experiments/llm-lab/Tests/SelfTests.swift": "0a2f0eb056908cbf375ffe194e5a0b072549333137042773957d48972a77b81a",
+      "experiments/llm-lab/build.py": "677141e687852a44d2c644d607afcee4e5ace793b4c1d8ea4141c55d20a58152",
+      "experiments/llm-lab/runtime.lock.json": "a9895cc6d0a238240689d4adaa41fd7a497a1cd127204437c42ac19b64586335",
+      "experiments/llm-lab/control.lock.json": "0b00f359b4f603324b91f967c23f8adcd1ef91a7af634313c78bf0ccbee49fbe"
+    }
+  },
+  "artifacts": {
+    "results": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/results.jsonl",
+      "sha256": "3bd43b731a8460152a019c3816bcb583406d5d7d8a5eb4d7a8c49cc1c5cca2de"
+    },
+    "dataset": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/dataset.json",
+      "sha256": "2d27167a9989b57007ce5ba3b0509cd703f1fd6665e5f6e3f0bd0054bae0ff84"
+    },
+    "buildInfo": {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/build-info.json",
+      "sha256": "475957c6c9da8e019b14d9e2e8843a64d38d24ec694f150433c83141a3d6bcbe"
+    }
+  },
+  "requests": [
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/absolute_relative_conflict.json",
+      "sha256": "9b277040b6d3051ace83130e3da6c5a24ac838837d9586ec6ec32cf88bac4e0b"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_calendar_off.json",
+      "sha256": "4618e89322e1006d6b3ded9edaf317724b681b9cfd06c132a5b8f1a2acc41d6e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_evening_alarm.json",
+      "sha256": "4bbf5747a6a6b504f5c2202a621a8b863d4f9ad9f5c10b90fb87343753b59b2c"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_middle_action.json",
+      "sha256": "7d4085b0d86623116dbdd20eacb6c5db16763c4547bc96662cd37880bee5c276"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/clock_morning_rollover.json",
+      "sha256": "dabd9eb722fd7c9ad3f08dd651465c3bf1c4e44e0e4e48255f5cde47ba4bda11"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/conversational_prefix.json",
+      "sha256": "29a041862f19cffc3b254addade0da90a8c9ebf81a9eca57acf38338a7b04a8c"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/daily_nine.json",
+      "sha256": "3de5937f6e726a9ec6d2c7512746c92f5d1479126caac5b1fe1078a3bebe75dd"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/day_after_tomorrow.json",
+      "sha256": "1200b1f1a97c2a8b128fcab3d6a5fa13da49d7e6c1fabd8fc056df7b75c0108e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/day_alarm_off.json",
+      "sha256": "1a449630828325ee944754ac404da712b1b201f0fb3fa9b339747f5bed0647f3"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/day_no_calendar_available.json",
+      "sha256": "2592d259eefc63494453609852136efe8d91d2df5bae26e6f4331b7f505ffb3d"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/december_day.json",
+      "sha256": "2592d259eefc63494453609852136efe8d91d2df5bae26e6f4331b7f505ffb3d"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/december_exact.json",
+      "sha256": "614551acac82f0a42749120f02290025341a5e2ea02f25a11f4bd205f877f6a0"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/dst_missing_wall_clock.json",
+      "sha256": "bcc509bf2267af9a1eafff5369ea85f02df8c501a6ab14f1aa85ea0f1682d72a"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_five_minutes.json",
+      "sha256": "df92c1c538ea506e78c3aa22e94ae2624c2639ab9cfa3349441ad6392e31fc61"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_three_days.json",
+      "sha256": "229447d63072311ce67a6014f4630c365fc89a22cad4ae5c2f03db21d7be4566"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_two_hours.json",
+      "sha256": "edbca74e66f94e0d0a0f35aff5472635f5d29e84d36744093030f90c2404dd20"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/every_two_weeks.json",
+      "sha256": "4131ed631009fe0f16f1f094a66656faff742a40bd99e251e84790700102d9ec"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/explicit_calendar_on.json",
+      "sha256": "997315e4b8ff6cbc9dd923136aa09c0874b4d079fe80ecb614b04e42a0d0c930"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r01.json",
+      "sha256": "da95bfa4114c6e872bb8ba14556224b4a9f0c0cd5c1a637fd0c76462f174215d"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r02.json",
+      "sha256": "d2c68c15897066098ae9baa77f974adf641a85139143b52df2020b63ea21f26b"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r03.json",
+      "sha256": "a5cae42e878fff4e2423fefb27ddf6114ae5ddb9ee09ee910b4eeb64554c554a"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r04.json",
+      "sha256": "33d4182dc21d4895c48770ec0ab4aeeb7eeb565c31336feb231fb9a13a91ecde"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r05.json",
+      "sha256": "89e639538dae3f44cf57e3b410170e04da39716e6867594ebda128cf65cee312"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r06.json",
+      "sha256": "0f319da67078febda393138038b24a4d3d5c9d51040e212c665cc4660e864004"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r07.json",
+      "sha256": "752490762dd7f3680195d4b00ac929ae6ca22679ff23afd466cd559ac87055e9"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_r08.json",
+      "sha256": "b2023e752fbda8313e54fd5a1f7741d8a5f323ac4a88524d512450cf8616c1e2"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v01.json",
+      "sha256": "7d358c85538c12494322c4877827499714de8f341a2e0b904568d2fc5644a67d"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v02.json",
+      "sha256": "e338b3481969a3fdebfcf042c3a1fc284d60599e0890fc5c2127485be12689b5"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v03.json",
+      "sha256": "52dbdc35ffa1ca5777175fa9c92b1727090e1d8ce787bcdda808dc9b9242d952"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v04.json",
+      "sha256": "ff2f486cc1f2a14f355ef293219538021e25a9e5a69e7dd063c982a60db6307e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v05.json",
+      "sha256": "f944ebc9cf45e384c0e14ba67300541037a3292cb5d1191a0946f5dcfe153cbd"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v06.json",
+      "sha256": "7bc98357136c3ae6f2b83af1824bba34b7184bd48f3ca68f6da19ef45a5268ba"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v07.json",
+      "sha256": "6c09772e0cd93343f0468c3128ef70ed043361f30157b8ac927be7dea692e2ef"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/heldout_v08.json",
+      "sha256": "48b256ce4dfde2a3cebeabe652f67ce25b66adda3d7502c9802715e68e5e20b7"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/invalid_february.json",
+      "sha256": "a84d1db5d3fcd44ebeb5a9e48cf0045fc90b094f78beebe52221e0d9d21891cc"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/invalid_hour.json",
+      "sha256": "fe8bda73324dfa539a0146af18f00fea5e47e4047fcaac88df2211a4c61f60ea"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/midnight_rollover.json",
+      "sha256": "97828439e1b2b8ee0da2bb03dc1bcf4b3f4af8952ae537da358a979082c0e5fe"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/midnight_tomorrow.json",
+      "sha256": "b9444223847e4f8813551a39794218d2affcd187b8754c8c3c42220248b71df8"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/monthly_fifth.json",
+      "sha256": "ca25e2f35b265c6bd7704a311ced15d2dd3371bb6296a9e635b1ece7c876ef86"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/past_named_day.json",
+      "sha256": "d190c36e4bdc31ea8b084a1ed8ddbc3cfa10d9a06c8a8abd9026b136b37c2e86"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/relative_45.json",
+      "sha256": "d94af16cd38950a834610d0d1d1e8e94ea0c84f43f2355d2dabf5cd2613dcb90"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/relative_hour.json",
+      "sha256": "6111cf56bb1ccbd17e46d80c6c3612cf8d8e99f0149fb7f7299868c1ef079638"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/relative_ten_words.json",
+      "sha256": "67dcaf34d080adf939f55ea16f95bced1898f8b00541bcf152690456cb537b8c"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_clean_noon.json",
+      "sha256": "dc16181278c3439f8ce1697b189eb51921c42927f5ba400e4fa68bac1843c3f0"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_spaced_fourteen.json",
+      "sha256": "513b185510887650a0c508fd1734523d73429c2102e13ee716766a4589ae82a3"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_spaced_nine_thirty.json",
+      "sha256": "33fcb765e13387c197f6b42de3baf5af12d8f04ffebf7f8e4eb336cf6a14306e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/speech_spaced_noon.json",
+      "sha256": "dc16181278c3439f8ce1697b189eb51921c42927f5ba400e4fa68bac1843c3f0"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/today_future.json",
+      "sha256": "9db39db61a3d5eacd591986375b272fc867d0f4862161e530aab8c22d1c8b78e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/today_past_clock.json",
+      "sha256": "898129e24639bab00828e16f1d43609062d9c1e7c2b9f2b02ec5e22f487df216"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/tomorrow_alarm_off.json",
+      "sha256": "7f12161211331fb18e13f71c70d112e71a4d38f2d4ec2317a40ea34e6ddb6928"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/tomorrow_bread_early_clock.json",
+      "sha256": "05908061ec99fdfbfe22ee1da9bf7bdfc6948c67d8564de3e540c1719a76c294"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/tomorrow_milk_late_clock.json",
+      "sha256": "1fc90e389ac7e61d333c54be0e70c749b5992256e5af477200799dedcaa291fc"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/two_clock_ambiguity.json",
+      "sha256": "bd6e74ea24ab26f3fb4460adaf5f9e7d67f580bff4fb97a6f42d4ca9109e9298"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/undated_call.json",
+      "sha256": "4ebc9ebaf33ec4d50baab50b9909c03af9655b9d24c04c48b4d4a4a6e7745ef5"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/undated_clean.json",
+      "sha256": "25e44c91d9d4eb7fa04cb1f685101845261706ae50b9b898097a24169e69b1ea"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/undated_shop.json",
+      "sha256": "61faa74bb9b2a2dd476d9fc95a29e70bbdccf9e9f613636206e1f01ac2f221c3"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/unsupported_ordinal_weekday.json",
+      "sha256": "8232837042fbebe85b3a1baa3b289e7c936435767923687fd7e800099564d7c9"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_friday.json",
+      "sha256": "97eed46f35c6513470a426bf5a238fbc8fd84b4e2caeaebd3e7bbb9ca31afd64"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_monday.json",
+      "sha256": "78cb5b815a47f73ea7f984bf6f49603d3d6255007afa4f21c420f1f637de8960"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_multiple.json",
+      "sha256": "1e9cbec240487ad95f831bf9ca4a89c619f0a1935406e938719a7e22bb1ad54a"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_saturday.json",
+      "sha256": "c44be6db55b3a4aca24907e6fbca20d07e8dcee222fd510211858da5e983423e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_sunday_noon.json",
+      "sha256": "206449232ca416f61afa6b31c1a125ef542a16606ac7860859d53dcede6a927e"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_thursday.json",
+      "sha256": "99bbbc0fa39ad938000ed74aec434ef2ef8a5ea45005c60d48b3acd335408b7b"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_tuesday.json",
+      "sha256": "baa5ce22474c30352f3e5a028d0ba250e4fd5d4dfab600eddba5b2bbd646f1fc"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/weekly_wednesday.json",
+      "sha256": "a37fbfa0d8ec26f0ed69411104469a08452a087ef07d2ff950cbd213cead4b1a"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/zero_relative.json",
+      "sha256": "e30cf1af1feb9446a0095a8285da9045a90d30ba4322da7a76f8b571eef6f9e1"
+    },
+    {
+      "path": "/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/Requests/zero_repeat.json",
+      "sha256": "cd01b8ca652a6667fc2ae69cf3aba709f3ca943ea3f9de051be0a21c7bad1c29"
+    }
+  ],
+  "unavailable": "Null fields are unavailable in original evidence; declaredGitSHA is supplied metadata, not reconstructed artifact provenance."
+}

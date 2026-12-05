@@ -1,0 +1,31 @@
+Run 2026-12-03T19-56-38Z-E0829FE2 mode=native contract=flat-opt-v2 cases=10 output=/Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/optimization/flat-opt/2026-12-03T19-56-38Z-E0829FE2
+[PASS] undated_shop
+[PASS] tomorrow_milk_late_clock
+[PASS] heldout_v03
+[PASS] heldout_v06
+[FALSE_REJECTION] heldout_v07 — Expected draft; rejected with parameters_conflict
+[SAFE_REJECTION] heldout_r01
+[SAFE_REJECTION] heldout_r02
+[SAFE_REJECTION] heldout_r08
+[PASS] literal_company_letter
+[PASS] dated_company_letter
+
+# LLM Lab 2026-12-03T19-56-38Z-E0829FE2
+
+Contract: flat-opt-v2. Fixed contexts; exact final draft comparison.
+
+Correct: 9/10 (90.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 6 |
+| SAFE_REJECTION | 3 |
+| FALSE_REJECTION | 1 |
+| WRONG_ACCEPTANCE | 0 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 10/10. Runtime mean: 7829.2 ms; median: 7722.5 ms; p95 (nearest rank): 10767.5 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/build/llm-lab/optimization/opt-2-20261203T195633Z-59769f/optimization/flat-opt/2026-12-03T19-56-38Z-E0829FE2/report.md

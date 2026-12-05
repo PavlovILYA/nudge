@@ -1,0 +1,29 @@
+Run 2026-12-03T16-42-43Z-83082E0C mode=native contract=typed-v3 cases=8 output=/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/typed/2026-12-03T16-42-43Z-83082E0C
+[PASS] undated_shop
+[WRONG_ACCEPTANCE] tomorrow_milk_late_clock — title: expected=Купить молока, actual=Напомни мне завтра купить молока в 10 утра
+[WRONG_ACCEPTANCE] speech_spaced_noon — title: expected=Позвонить Кире, actual=Напомни завтра в 12:00 позвонить Кире
+[WRONG_ACCEPTANCE] weekly_sunday_noon — title: expected=Позвонить маме, actual=Каждое воскресенье в 12:00 позвонить маме
+[WRONG_ACCEPTANCE] weekly_multiple — title: expected=Заниматься спортом, actual=Каждый понедельник и пятницу в 09:00 заниматься спортом
+[PASS] tomorrow_alarm_off
+[WRONG_ACCEPTANCE] relative_45 — title: expected=Проверить духовку, actual=Через 45 минут проверить духовку
+[WRONG_ACCEPTANCE] every_five_minutes — title: expected=Проверять прибор, actual=Проверить прибор
+
+# LLM Lab 2026-12-03T16-42-43Z-83082E0C
+
+Contract: typed-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 2/8 (25.0%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 2 |
+| SAFE_REJECTION | 0 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 6 |
+| UNEXPECTED_SUCCESS | 0 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 8/8. Runtime mean: 21796.8 ms; median: 22559.4 ms; p95 (nearest rank): 28597.5 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/typed/2026-12-03T16-42-43Z-83082E0C/report.md

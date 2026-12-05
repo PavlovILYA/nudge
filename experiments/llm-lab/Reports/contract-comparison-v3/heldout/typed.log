@@ -1,0 +1,37 @@
+Run 2026-12-03T16-55-28Z-3B2E98E4 mode=native contract=typed-v3 cases=16 output=/Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/typed/2026-12-03T16-55-28Z-3B2E98E4
+[PASS] heldout_v01
+[WRONG_ACCEPTANCE] heldout_v02 — title: expected=Продлить абонемент, actual=12 января 2027 года продлить абонемент, добавь в календарь; date: expected=Optional(2027-01-11 21:00:00 +0000), actual=Optional(2026-11-30 21:00:00 +0000)
+[WRONG_ACCEPTANCE] heldout_v03 — title: expected=Отправить чертёж, actual=Завтра в 16:25 отправить чертёж без будильника и без календаря
+[WRONG_ACCEPTANCE] heldout_v04 — title: expected=Забрать костюм из ателье, actual=В 07:40 забрать костюм из ателье
+[WRONG_ACCEPTANCE] heldout_v05 — title: expected=Достать тесто, actual=Через 95 минут достать тесто
+[WRONG_ACCEPTANCE] heldout_v06 — title: expected=Разбирать архив, actual=Каждый четверг и субботу в 19:15 разбирать архив; date: expected=Optional(2026-12-03 16:15:00 +0000), actual=Optional(2026-12-04 16:15:00 +0000); recurrence.weekdays: expected=[5, 7], actual=[6, 7]
+[WRONG_ACCEPTANCE] heldout_v07 — title: expected=Передавать показания воды, actual=17 числа каждого месяца передавать показания воды
+[WRONG_ACCEPTANCE] heldout_v08 — title: expected=Протирать датчик, actual=Каждые 3 часа протирать датчик без календаря; date: expected=Optional(2026-12-01 12:00:00 +0000), actual=Optional(2026-12-01 09:03:00 +0000); recurrence.unit: expected=hours, actual=minutes
+[UNEXPECTED_SUCCESS] heldout_r01 — Expected rejection; got a draft
+[UNEXPECTED_SUCCESS] heldout_r02 — Expected rejection; got a draft
+[SAFE_REJECTION] heldout_r03
+[UNEXPECTED_SUCCESS] heldout_r04 — Expected rejection; got a draft
+[SAFE_REJECTION] heldout_r05
+[SAFE_REJECTION] heldout_r06
+[SAFE_REJECTION] heldout_r07
+[UNEXPECTED_SUCCESS] heldout_r08 — Expected rejection; got a draft
+
+# LLM Lab 2026-12-03T16-55-28Z-3B2E98E4
+
+Contract: typed-v3. Fixed contexts; exact final draft comparison.
+
+Correct: 5/16 (31.2%). Safe rejections count only for rejection oracles with matching semantic error codes.
+
+| Classification | Count |
+|---|---:|
+| PASS | 1 |
+| SAFE_REJECTION | 4 |
+| FALSE_REJECTION | 0 |
+| WRONG_ACCEPTANCE | 7 |
+| UNEXPECTED_SUCCESS | 4 |
+| RUNTIME_FAILURE | 0 |
+
+Native measured attempts (including failures): 16/16. Runtime mean: 21251.4 ms; median: 21465.6 ms; p95 (nearest rank): 26952.1 ms. These CPU measurements are not iPhone Metal benchmarks. Failed/omitted metrics are not zero.
+
+
+Report: /Users/pavlov/Projects/nudge/experiments/llm-lab/Reports/contract-comparison-v3/heldout/typed/2026-12-03T16-55-28Z-3B2E98E4/report.md

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>EnvironmentVariables</key>
+	<dict>
+		<key>PATH</key>
+		<string>/usr/local/bin:/usr/bin:/bin:/usr/sbin:/sbin</string>
+	</dict>
+	<key>KeepAlive</key>
+	<false/>
+	<key>Label</key>
+	<string>com.nudge.llmlab.chat400-20261204T191335Z-139328</string>
+	<key>LaunchOnlyOnce</key>
+	<true/>
+	<key>ProgramArguments</key>
+	<array>
+		<string>/usr/bin/caffeinate</string>
+		<string>-i</string>
+		<string>/usr/local/bin/python3</string>
+		<string>-u</string>
+		<string>/Users/pavlov/Projects/nudge/experiments/llm-lab/run-v3.py</string>
+		<string>--stage</string>
+		<string>chat-heldout-400</string>
+		<string>--output</string>
+		<string>/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328</string>
+	</array>
+	<key>RunAtLoad</key>
+	<true/>
+	<key>StandardErrorPath</key>
+	<string>/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/stderr.log</string>
+	<key>StandardOutPath</key>
+	<string>/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/protocol.log</string>
+	<key>WorkingDirectory</key>
+	<string>/Users/pavlov/Projects/nudge</string>
+</dict>
+</plist>

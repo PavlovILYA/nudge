@@ -1,0 +1,854 @@
+{
+  "sourceCommit": "dda62d9d2cfcf17f369560abd7883e115ab93364",
+  "verified": "30 attempts;30 completed; clean source manifests equal pinned git/current compiled inputs before third-iteration edits; exact requests present; runner finished once exit1 for measured Flat quality failure",
+  "contracts": {
+    "flat-opt": {
+      "versions": [
+        "flat-opt-v1",
+        "flat-opt-v2"
+      ],
+      "full": [
+        {
+          "attempts": 10,
+          "PASS": 3,
+          "SAFE_REJECTION": 4,
+          "FALSE_REJECTION": 2,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 1,
+          "completedNativeGenerations": 9,
+          "meanSystemTokens": 314,
+          "meanInputTokens": 385.9,
+          "meanOutputTokens": 38.9,
+          "meanLatencyMS": 17132.3470327,
+          "medianLatencyMS": 11088.4764895,
+          "p95LatencyMS": 60633.574101,
+          "meanPrefillMS": 7267.1713342,
+          "meanGenerationMS": 9579.5500809,
+          "meanEndToEndMS": 17249.5905144,
+          "meanSwiftMS": 26.24386377777778
+        },
+        {
+          "attempts": 10,
+          "PASS": 6,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 1,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "completedNativeGenerations": 10,
+          "meanSystemTokens": 127,
+          "meanInputTokens": 199,
+          "meanOutputTokens": 25.4,
+          "meanLatencyMS": 7829.2058576,
+          "medianLatencyMS": 7722.521895,
+          "p95LatencyMS": 10767.478784,
+          "meanPrefillMS": 3464.3227424,
+          "meanGenerationMS": 4221.3677104,
+          "meanEndToEndMS": 7929.6171816999995,
+          "meanSwiftMS": 43.911881900000004
+        }
+      ],
+      "matchedIDs": [
+        "heldout_r01",
+        "heldout_r02",
+        "heldout_r08",
+        "heldout_v03",
+        "heldout_v06",
+        "heldout_v07",
+        "tomorrow_milk_late_clock",
+        "undated_shop"
+      ],
+      "newIDs": [
+        "dated_company_letter",
+        "literal_company_letter"
+      ],
+      "matched": [
+        {
+          "completedNativeGenerations": 7,
+          "PASS": 2,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 2,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 1,
+          "attempts": 8,
+          "meanLatencyMS": 18901.190924625,
+          "medianLatencyMS": 12488.789277,
+          "p95LatencyMS": 60633.574101,
+          "meanEndToEndMS": 19015.93851525,
+          "meanPrefillMS": 7436.7779,
+          "meanGenerationMS": 11228.023084,
+          "meanSystemTokens": 314,
+          "meanInputTokens": 385.875,
+          "meanOutputTokens": 44.5,
+          "meanSwiftMS": 18.725234571428572
+        },
+        {
+          "completedNativeGenerations": 8,
+          "PASS": 4,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 1,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "attempts": 8,
+          "meanLatencyMS": 8030.5882315,
+          "medianLatencyMS": 7722.521895,
+          "p95LatencyMS": 10767.478784,
+          "meanEndToEndMS": 8128.85607225,
+          "meanPrefillMS": 3481.4979825,
+          "meanGenerationMS": 4373.152191,
+          "meanSystemTokens": 127,
+          "meanInputTokens": 198.875,
+          "meanOutputTokens": 26,
+          "meanSwiftMS": 37.789922375
+        }
+      ],
+      "new": {
+        "completedNativeGenerations": 2,
+        "PASS": 2,
+        "SAFE_REJECTION": 0,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 2,
+        "meanLatencyMS": 7023.676362,
+        "medianLatencyMS": 7023.676362,
+        "p95LatencyMS": 9130.627812,
+        "meanEndToEndMS": 7132.6616195,
+        "meanPrefillMS": 3395.621782,
+        "meanGenerationMS": 3614.2297879999996,
+        "meanSystemTokens": 127,
+        "meanInputTokens": 199.5,
+        "meanOutputTokens": 23,
+        "meanSwiftMS": 68.39972
+      }
+    },
+    "typed": {
+      "versions": [
+        "typed-v4",
+        "typed-v5"
+      ],
+      "full": [
+        {
+          "attempts": 10,
+          "PASS": 6,
+          "SAFE_REJECTION": 4,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "completedNativeGenerations": 10,
+          "meanSystemTokens": 293,
+          "meanInputTokens": 364.9,
+          "meanOutputTokens": 34.5,
+          "meanLatencyMS": 12182.9155897,
+          "medianLatencyMS": 12121.286073,
+          "p95LatencyMS": 15998.287547,
+          "meanPrefillMS": 5685.5196541,
+          "meanGenerationMS": 6318.1625389,
+          "meanEndToEndMS": 12258.5240027,
+          "meanSwiftMS": 48.6849869
+        },
+        {
+          "attempts": 10,
+          "PASS": 7,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "completedNativeGenerations": 10,
+          "meanSystemTokens": 309,
+          "meanInputTokens": 381,
+          "meanOutputTokens": 30.6,
+          "meanLatencyMS": 14998.098261,
+          "medianLatencyMS": 15085.803081999999,
+          "p95LatencyMS": 20585.821281,
+          "meanPrefillMS": 8269.072092800001,
+          "meanGenerationMS": 6592.8763164,
+          "meanEndToEndMS": 15084.9204023,
+          "meanSwiftMS": 49.4488396
+        }
+      ],
+      "matchedIDs": [
+        "heldout_r01",
+        "heldout_r02",
+        "heldout_r08",
+        "heldout_v03",
+        "heldout_v06",
+        "heldout_v07",
+        "tomorrow_milk_late_clock",
+        "undated_shop"
+      ],
+      "newIDs": [
+        "dated_company_letter",
+        "literal_company_letter"
+      ],
+      "matched": [
+        {
+          "completedNativeGenerations": 8,
+          "PASS": 5,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "attempts": 8,
+          "meanLatencyMS": 12379.870929375,
+          "medianLatencyMS": 12121.286073,
+          "p95LatencyMS": 15998.287547,
+          "meanEndToEndMS": 12461.998015625,
+          "meanPrefillMS": 5643.530416125,
+          "meanGenerationMS": 6528.250946375,
+          "meanSystemTokens": 293,
+          "meanInputTokens": 364.875,
+          "meanOutputTokens": 34.375,
+          "meanSwiftMS": 54.028522375
+        },
+        {
+          "completedNativeGenerations": 8,
+          "PASS": 5,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "attempts": 8,
+          "meanLatencyMS": 15100.012262875,
+          "medianLatencyMS": 15085.803081999999,
+          "p95LatencyMS": 20585.821281,
+          "meanEndToEndMS": 15185.108905000001,
+          "meanPrefillMS": 8303.567245125,
+          "meanGenerationMS": 6640.651322625,
+          "meanSystemTokens": 309,
+          "meanInputTokens": 380.875,
+          "meanOutputTokens": 31,
+          "meanSwiftMS": 46.33455275
+        }
+      ],
+      "new": {
+        "completedNativeGenerations": 2,
+        "PASS": 2,
+        "SAFE_REJECTION": 0,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 2,
+        "meanLatencyMS": 14590.442253500001,
+        "medianLatencyMS": 14590.442253500001,
+        "p95LatencyMS": 16541.334843,
+        "meanEndToEndMS": 14684.166391499999,
+        "meanPrefillMS": 8131.0914835,
+        "meanGenerationMS": 6401.7762915,
+        "meanSystemTokens": 309,
+        "meanInputTokens": 381.5,
+        "meanOutputTokens": 29,
+        "meanSwiftMS": 61.905987
+      }
+    },
+    "spans": {
+      "versions": [
+        "spans-v4",
+        "spans-v5"
+      ],
+      "full": [
+        {
+          "attempts": 10,
+          "PASS": 6,
+          "SAFE_REJECTION": 4,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "completedNativeGenerations": 10,
+          "meanSystemTokens": 242,
+          "meanInputTokens": 313.9,
+          "meanOutputTokens": 19.4,
+          "meanLatencyMS": 8533.0912487,
+          "medianLatencyMS": 8109.978429999999,
+          "p95LatencyMS": 13402.589898,
+          "meanPrefillMS": 4985.6276035,
+          "meanGenerationMS": 3387.79877,
+          "meanEndToEndMS": 8593.582851,
+          "meanSwiftMS": 35.7825327
+        },
+        {
+          "attempts": 10,
+          "PASS": 7,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "completedNativeGenerations": 10,
+          "meanSystemTokens": 180,
+          "meanInputTokens": 252,
+          "meanOutputTokens": 17.9,
+          "meanLatencyMS": 8872.5071413,
+          "medianLatencyMS": 8605.9849025,
+          "p95LatencyMS": 12174.035326,
+          "meanPrefillMS": 5002.9363558,
+          "meanGenerationMS": 3708.2265728,
+          "meanEndToEndMS": 8935.544259799999,
+          "meanSwiftMS": 32.2061822
+        }
+      ],
+      "matchedIDs": [
+        "heldout_r01",
+        "heldout_r02",
+        "heldout_r08",
+        "heldout_v03",
+        "heldout_v06",
+        "heldout_v07",
+        "tomorrow_milk_late_clock",
+        "undated_shop"
+      ],
+      "newIDs": [
+        "dated_company_letter",
+        "literal_company_letter"
+      ],
+      "matched": [
+        {
+          "completedNativeGenerations": 8,
+          "PASS": 5,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "attempts": 8,
+          "meanLatencyMS": 8560.065694249999,
+          "medianLatencyMS": 8109.978429999999,
+          "p95LatencyMS": 13402.589898,
+          "meanEndToEndMS": 8627.262458875,
+          "meanPrefillMS": 4914.84617525,
+          "meanGenerationMS": 3449.4107050000002,
+          "meanSystemTokens": 242,
+          "meanInputTokens": 313.875,
+          "meanOutputTokens": 19.75,
+          "meanSwiftMS": 39.650770875
+        },
+        {
+          "completedNativeGenerations": 8,
+          "PASS": 5,
+          "SAFE_REJECTION": 3,
+          "FALSE_REJECTION": 0,
+          "WRONG_ACCEPTANCE": 0,
+          "UNEXPECTED_SUCCESS": 0,
+          "RUNTIME_FAILURE": 0,
+          "attempts": 8,
+          "meanLatencyMS": 8939.133449625,
+          "medianLatencyMS": 8605.9849025,
+          "p95LatencyMS": 12174.035326,
+          "meanEndToEndMS": 8999.668603875,
+          "meanPrefillMS": 5013.396410125,
+          "meanGenerationMS": 3732.341771625,
+          "meanSystemTokens": 180,
+          "meanInputTokens": 251.875,
+          "meanOutputTokens": 18.125,
+          "meanSwiftMS": 33.025707624999995
+        }
+      ],
+      "new": {
+        "completedNativeGenerations": 2,
+        "PASS": 2,
+        "SAFE_REJECTION": 0,
+        "FALSE_REJECTION": 0,
+        "WRONG_ACCEPTANCE": 0,
+        "UNEXPECTED_SUCCESS": 0,
+        "RUNTIME_FAILURE": 0,
+        "attempts": 2,
+        "meanLatencyMS": 8606.001908,
+        "medianLatencyMS": 8606.001908,
+        "p95LatencyMS": 10655.57143,
+        "meanEndToEndMS": 8679.0468835,
+        "meanPrefillMS": 4961.0961385,
+        "meanGenerationMS": 3611.7657775,
+        "meanSystemTokens": 180,
+        "meanInputTokens": 252.5,
+        "meanOutputTokens": 17,
+        "meanSwiftMS": 28.9280805
+      }
+    }
+  },
+  "caseTransitions": [
+    {
+      "contract": "flat-opt",
+      "id": "heldout_r01",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\"title\":\"Оформить страховку\",\"relativeMinutes\":15,\"issues\":[\"ambiguous\"]}",
+      "rawJSONAfter": "{\"title\":\"Оформить страховку\",\"issues\":[\"date_invalid\"]\n}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "flat-opt",
+      "id": "heldout_r02",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\"title\":\"Встретить курьера\",\"relativeMinutes\":45,\"issues\":[\"ambiguous\"]}",
+      "rawJSONAfter": "{\"title\":\"Встретить курьера\",\"issues\":[\"date_invalid\"]\n}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "flat-opt",
+      "id": "heldout_r08",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\"title\":\"Передавать ведомость\",\"repeatUnit\":\"days\",\"interval\":1,\"monthDay\":13}",
+      "rawJSONAfter": "{\"title\":\"Каждую последнюю пятницу в 13:45 отправлять ведомость\",\"issues\":[\"recurrence_unsupported\"]}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "flat-opt",
+      "id": "heldout_v03",
+      "before": "FALSE_REJECTION",
+      "after": "PASS",
+      "rawJSONBefore": "{\"title\":\"Отправить чертёж\",\"weekday\":1,\"hour\":16,\"minute\":25,\"calendar\":false,\"issues\":[\"ambiguous\"]}",
+      "rawJSONAfter": "{\"title\":\"Отправить чертёж\",\"dayOffset\":1,\"hour\":16,\"minute\":25,\"alarm\":false,\"calendar\":false}",
+      "actualBefore": null,
+      "actualAfter": {
+        "alarm": false,
+        "calendar": false,
+        "date": "2026-12-02T13:25:00Z",
+        "precision": "time",
+        "title": "Отправить чертёж"
+      }
+    },
+    {
+      "contract": "flat-opt",
+      "id": "heldout_v06",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"weekdays\":[5,7],\"issues\":[]}",
+      "rawJSONAfter": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"repeatUnit\":\"weekdays\",\"interval\":2,\"weekdays\":[5,7]}",
+      "actualBefore": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-03T16:15:00Z",
+        "precision": "time",
+        "recurrence": {
+          "interval": 1,
+          "unit": "weekdays",
+          "weekdays": [
+            5,
+            7
+          ]
+        },
+        "title": "Разбирать архив"
+      },
+      "actualAfter": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-03T16:15:00Z",
+        "precision": "time",
+        "recurrence": {
+          "interval": 1,
+          "unit": "weekdays",
+          "weekdays": [
+            5,
+            7
+          ]
+        },
+        "title": "Разбирать архив"
+      }
+    },
+    {
+      "contract": "flat-opt",
+      "id": "heldout_v07",
+      "before": "PASS",
+      "after": "FALSE_REJECTION",
+      "rawJSONBefore": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":17}",
+      "rawJSONAfter": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":2,\"monthDay\":17}",
+      "actualBefore": {
+        "alarm": false,
+        "calendar": true,
+        "date": "2026-12-16T21:00:00Z",
+        "precision": "day",
+        "recurrence": {
+          "interval": 1,
+          "monthDay": 17,
+          "unit": "months",
+          "weekdays": []
+        },
+        "title": "Передавать показания воды"
+      },
+      "actualAfter": null
+    },
+    {
+      "contract": "flat-opt",
+      "id": "tomorrow_milk_late_clock",
+      "before": "FALSE_REJECTION",
+      "after": "PASS",
+      "rawJSONBefore": "{\"title\":\"Купить молока\",\"dayOffset\":1,\"weekday\":1,\"hour\":10,\"minute\":0,\"issues\":[\"ambiguous\"]}",
+      "rawJSONAfter": "{\"title\":\"Купить молока\",\"dayOffset\":1,\"hour\":10,\"minute\":0}",
+      "actualBefore": null,
+      "actualAfter": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-02T07:00:00Z",
+        "precision": "time",
+        "title": "Купить молока"
+      }
+    },
+    {
+      "contract": "flat-opt",
+      "id": "undated_shop",
+      "before": "RUNTIME_FAILURE",
+      "after": "PASS",
+      "rawJSONBefore": "{\"title\":\"Сходить в магазин\",\"issues\":[\n \"]} (ambiguous) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12-01) (date: 2026-12",
+      "rawJSONAfter": "{\"title\":\"Сходить в магазин\"}",
+      "actualBefore": null,
+      "actualAfter": {
+        "alarm": false,
+        "calendar": false,
+        "precision": "none",
+        "title": "Сходить в магазин"
+      }
+    },
+    {
+      "contract": "typed",
+      "id": "heldout_r01",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"today\"\n}\n}",
+      "rawJSONAfter": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "typed",
+      "id": "heldout_r02",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"day_after_tomorrow\",\n\"time\": \"23:10\"\n}\n}",
+      "rawJSONAfter": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "typed",
+      "id": "heldout_r08",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\n\"friday\"\n],\n\"time\": \"13:45\"\n}\n}",
+      "rawJSONAfter": "{\n \"schedule\": {\n\"type\": \"reject\",\n\"reason\": \"ambiguous\"\n}\n}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "typed",
+      "id": "heldout_v03",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"16:25\"\n},\"alarm\": false,\"calendar\": false}",
+      "rawJSONAfter": "{\n \"schedule\": {\n \"type\": \"once\",\n \"day\": \"tomorrow\",\n \"time\": \"16:25\"\n},\"alarm\": false,\"calendar\": false}",
+      "actualBefore": {
+        "alarm": false,
+        "calendar": false,
+        "date": "2026-12-02T13:25:00Z",
+        "precision": "time",
+        "title": "Отправить чертёж"
+      },
+      "actualAfter": {
+        "alarm": false,
+        "calendar": false,
+        "date": "2026-12-02T13:25:00Z",
+        "precision": "time",
+        "title": "Отправить чертёж"
+      }
+    },
+    {
+      "contract": "typed",
+      "id": "heldout_v06",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}",
+      "rawJSONAfter": "{\n \"schedule\": {\n\"type\": \"weekly\",\n\"days\": [\"thursday\",\"saturday\"],\n\"time\": \"19:15\"\n}\n}",
+      "actualBefore": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-03T16:15:00Z",
+        "precision": "time",
+        "recurrence": {
+          "interval": 1,
+          "unit": "weekdays",
+          "weekdays": [
+            5,
+            7
+          ]
+        },
+        "title": "Разбирать архив"
+      },
+      "actualAfter": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-03T16:15:00Z",
+        "precision": "time",
+        "recurrence": {
+          "interval": 1,
+          "unit": "weekdays",
+          "weekdays": [
+            5,
+            7
+          ]
+        },
+        "title": "Разбирать архив"
+      }
+    },
+    {
+      "contract": "typed",
+      "id": "heldout_v07",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}",
+      "rawJSONAfter": "{\n \"schedule\": {\n\"type\": \"monthly\",\n\"day\": 17,\n\"every\": 1\n}\n}",
+      "actualBefore": {
+        "alarm": false,
+        "calendar": true,
+        "date": "2026-12-16T21:00:00Z",
+        "precision": "day",
+        "recurrence": {
+          "interval": 1,
+          "monthDay": 17,
+          "unit": "months",
+          "weekdays": []
+        },
+        "title": "Передавать показания воды"
+      },
+      "actualAfter": {
+        "alarm": false,
+        "calendar": true,
+        "date": "2026-12-16T21:00:00Z",
+        "precision": "day",
+        "recurrence": {
+          "interval": 1,
+          "monthDay": 17,
+          "unit": "months",
+          "weekdays": []
+        },
+        "title": "Передавать показания воды"
+      }
+    },
+    {
+      "contract": "typed",
+      "id": "tomorrow_milk_late_clock",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"10:00\"\n}\n}",
+      "rawJSONAfter": "{\n \"schedule\": {\n\"type\": \"once\",\n\"day\": \"tomorrow\",\n\"time\": \"10:00\"\n}\n}",
+      "actualBefore": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-02T07:00:00Z",
+        "precision": "time",
+        "title": "Купить молока"
+      },
+      "actualAfter": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-02T07:00:00Z",
+        "precision": "time",
+        "title": "Купить молока"
+      }
+    },
+    {
+      "contract": "typed",
+      "id": "undated_shop",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\n \"schedule\": {\n\"type\": \"none\"\n}\n}",
+      "rawJSONAfter": "{\n \"schedule\": {\n\"type\": \"none\"\n}\n}",
+      "actualBefore": {
+        "alarm": false,
+        "calendar": false,
+        "precision": "none",
+        "title": "Сходить в магазин"
+      },
+      "actualAfter": {
+        "alarm": false,
+        "calendar": false,
+        "precision": "none",
+        "title": "Сходить в магазин"
+      }
+    },
+    {
+      "contract": "spans",
+      "id": "heldout_r01",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\"dateText\":\"31 апреля 2027 года\"}",
+      "rawJSONAfter": "{\"dateText\":\"31 апреля 2027 года\"}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "spans",
+      "id": "heldout_r02",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\"dateText\":\"Послезавтра\",\"timeText\":\"в 24:10\"}",
+      "rawJSONAfter": "{\"dateText\":\"Послезавтра\",\"timeText\":\"в 24:10\"}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "spans",
+      "id": "heldout_r08",
+      "before": "SAFE_REJECTION",
+      "after": "SAFE_REJECTION",
+      "rawJSONBefore": "{\"timeText\":\"в 13:45\",\"repeatText\":\"Каждую последнюю пятницу\"}",
+      "rawJSONAfter": "{\"timeText\":\"в 13:45\",\"repeatText\":\"Каждую последнюю пятницу\"}",
+      "actualBefore": null,
+      "actualAfter": null
+    },
+    {
+      "contract": "spans",
+      "id": "heldout_v03",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\n \"dateText\": \"Завтра\",\n \"timeText\": \"в 16:25\",\n \"preferenceText\": \"без будильника и без календаря\"\n}",
+      "rawJSONAfter": "{\"dateText\":\"Завтра\",\"timeText\":\"в 16:25\",\"preferenceText\":\"без будильника и без календаря\"}",
+      "actualBefore": {
+        "alarm": false,
+        "calendar": false,
+        "date": "2026-12-02T13:25:00Z",
+        "precision": "time",
+        "title": "Отправить чертёж"
+      },
+      "actualAfter": {
+        "alarm": false,
+        "calendar": false,
+        "date": "2026-12-02T13:25:00Z",
+        "precision": "time",
+        "title": "Отправить чертёж"
+      }
+    },
+    {
+      "contract": "spans",
+      "id": "heldout_v06",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}",
+      "rawJSONAfter": "{\"timeText\":\"в 19:15\",\"repeatText\":\"Каждый четверг и субботу\"}",
+      "actualBefore": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-03T16:15:00Z",
+        "precision": "time",
+        "recurrence": {
+          "interval": 1,
+          "unit": "weekdays",
+          "weekdays": [
+            5,
+            7
+          ]
+        },
+        "title": "Разбирать архив"
+      },
+      "actualAfter": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-03T16:15:00Z",
+        "precision": "time",
+        "recurrence": {
+          "interval": 1,
+          "unit": "weekdays",
+          "weekdays": [
+            5,
+            7
+          ]
+        },
+        "title": "Разбирать архив"
+      }
+    },
+    {
+      "contract": "spans",
+      "id": "heldout_v07",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\"repeatText\":\"17 числа каждого месяца\"}",
+      "rawJSONAfter": "{\"repeatText\":\"17 числа каждого месяца\"}",
+      "actualBefore": {
+        "alarm": false,
+        "calendar": true,
+        "date": "2026-12-16T21:00:00Z",
+        "precision": "day",
+        "recurrence": {
+          "interval": 1,
+          "monthDay": 17,
+          "unit": "months",
+          "weekdays": []
+        },
+        "title": "Передавать показания воды"
+      },
+      "actualAfter": {
+        "alarm": false,
+        "calendar": true,
+        "date": "2026-12-16T21:00:00Z",
+        "precision": "day",
+        "recurrence": {
+          "interval": 1,
+          "monthDay": 17,
+          "unit": "months",
+          "weekdays": []
+        },
+        "title": "Передавать показания воды"
+      }
+    },
+    {
+      "contract": "spans",
+      "id": "tomorrow_milk_late_clock",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}",
+      "rawJSONAfter": "{\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\"}",
+      "actualBefore": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-02T07:00:00Z",
+        "precision": "time",
+        "title": "Купить молока"
+      },
+      "actualAfter": {
+        "alarm": true,
+        "calendar": true,
+        "date": "2026-12-02T07:00:00Z",
+        "precision": "time",
+        "title": "Купить молока"
+      }
+    },
+    {
+      "contract": "spans",
+      "id": "undated_shop",
+      "before": "PASS",
+      "after": "PASS",
+      "rawJSONBefore": "{\n   }",
+      "rawJSONAfter": "{\n   }",
+      "actualBefore": {
+        "alarm": false,
+        "calendar": false,
+        "precision": "none",
+        "title": "Сходить в магазин"
+      },
+      "actualAfter": {
+        "alarm": false,
+        "calendar": false,
+        "precision": "none",
+        "title": "Сходить в магазин"
+      }
+    }
+  ],
+  "limitations": [
+    "First subset6valid/4invalid,second7valid/3invalid. Compare8 identical IDs/contexts/oracles separately from2 new IDs.",
+    "No full native51 for production Flat. CPU-only Intel timings, same pinned model/runtime/config; fixed serial order may affect thermal/cache conditions.",
+    "First Flat timeout retained; cold reload changes timing population. Do not equate faster rejection with faster correct tasks."
+  ]
+}

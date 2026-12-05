@@ -1,0 +1,17 @@
+Building LLM Lab (native) with production sources...
+parse: error parsing grammar: expecting ')' at 
+
+root ::= (
+
+failed to parse grammar
+parse: error parsing grammar: Undefined rule identifier 'missing-rule'
+
+root ::= missing-rule
+
+failed to parse grammar
+PASS: pinned-engine grammar controls (valid=1 rejected=5)
+PASS: generated GBNF contract=flat parsed=51 preflightSkipped=0
+PASS: generated GBNF contract=flat-opt parsed=51 preflightSkipped=0
+PASS: generated GBNF contract=typed parsed=51 preflightSkipped=0
+PASS: generated GBNF contract=spans parsed=51 preflightSkipped=0
+PASS: grammar checks parsed=204 preflightSkipped=0 negativeTests=5; no model loaded

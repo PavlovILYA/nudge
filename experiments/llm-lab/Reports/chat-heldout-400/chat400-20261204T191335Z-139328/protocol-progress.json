@@ -1,0 +1,43 @@
+{
+  "activeContract": null,
+  "completed": [
+    {
+      "stage": "deterministic",
+      "contract": "deterministic-spans-v1",
+      "expectedCases": 400,
+      "completedCases": 400,
+      "exitCode": 1,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/deterministic/2026-12-04T19-14-36Z-64A6744A/results.jsonl"
+    },
+    {
+      "stage": "chat-heldout-400",
+      "contract": "spans",
+      "expectedCases": 400,
+      "completedCases": 400,
+      "exitCode": 1,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/chat-heldout-400/spans/2026-12-04T19-15-07Z-ADA8E464/results.jsonl",
+      "actualNativeCalls": 400,
+      "completedGenerations": 400
+    },
+    {
+      "stage": "chat-heldout-400",
+      "contract": "typed",
+      "expectedCases": 400,
+      "completedCases": 400,
+      "exitCode": 1,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/chat-heldout-400/typed/2026-12-04T20-09-37Z-2AC3B5DA/results.jsonl",
+      "actualNativeCalls": 400,
+      "completedGenerations": 400
+    },
+    {
+      "stage": "chat-heldout-400",
+      "contract": "flat-opt",
+      "expectedCases": 400,
+      "completedCases": 400,
+      "exitCode": 1,
+      "results": "/Users/pavlov/Projects/nudge/build/llm-lab/heldout/chat400-20261204T191335Z-139328/chat-heldout-400/flat-opt/2026-12-04T21-25-01Z-85A3E9E8/results.jsonl",
+      "actualNativeCalls": 400,
+      "completedGenerations": 399
+    }
+  ]
+}

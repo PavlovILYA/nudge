@@ -1,0 +1,38 @@
+{
+  "sourceCommit": "b6cf3e262f81a35d5c23677e1ba6c20211e64553",
+  "attemptRows": 207,
+  "mainRows": 201,
+  "extraRows": 6,
+  "actualRuntimeCalls": 207,
+  "completedGenerations": 192,
+  "runtimeFailures": 15,
+  "noDuplicateAttempts": true,
+  "exactCaseSets": true,
+  "expectedOraclesUnchanged": true,
+  "requestHashesVerified": true,
+  "compiledSourcesMatchPinnedGit": true,
+  "copiedArtifactsByteIdentical": true,
+  "strictProvenance": {
+    "policy": "strict",
+    "sameCode": true,
+    "allowedSourceDrift": {},
+    "notes": [],
+    "missingExactArtifacts": "Legacy exact prompt/grammar hashes remain unavailable where absent."
+  },
+  "fixedInferenceConfig": {
+    "cpu": true,
+    "sampling": "greedy",
+    "context": 2048,
+    "input": 1536,
+    "output": 512,
+    "batch": 64,
+    "microbatch": 64,
+    "threads": 4
+  },
+  "heldoutSealUnchanged": true,
+  "heldoutNotInProtocol": true,
+  "noInferenceOrTestsInReportingTask": true,
+  "oracleComparisonMethod": "Exact dataset snapshots; ExpectedResult optional null fields omitted by Swift Codable are treated as absent for equality only. Raw originals untouched.",
+  "allDiagnosticRetryCountZero": true,
+  "oldHistoryEntriesUnchanged": true
+}

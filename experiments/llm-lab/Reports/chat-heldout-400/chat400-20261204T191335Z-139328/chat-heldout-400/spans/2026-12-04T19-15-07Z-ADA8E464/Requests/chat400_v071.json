@@ -1,0 +1,5 @@
+{
+  "grammar" : "root ::= \"{\" ws ws \"}\"\nnonempty ::= \"\\\"\" ([^\"\\\\\\x00-\\x1F] | \"\\\\\" ([\"\\\\/bfnrt] | \"u\" [0-9a-fA-F]{4}))+ \"\\\"\"\nws ::= [ \\t\\n\\r]{0,2}",
+  "system" : "Copy COMPLETE temporal/control fragments from ONE Russian task into JSON: dateText, timeText, repeatText, preferenceText, in grammar order. No action/title, paraphrase, arithmetic, invented values or empty fields. Omit absent roles; {} for no schedule. Keep invalid dates/clocks, conflicts and unknown repetitions EXACTLY as spoken; Swift validates. Include the whole repetition and ALL weekdays; keep date/time prepositions and qualifiers. now is context, not source text. End after JSON.\nКупить завтра хлеб в 10 утра без будильника -> {\"dateText\":\"завтра\",\"timeText\":\"в 10 утра\",\"preferenceText\":\"без будильника\"}\nКаждую последнюю пятницу в 13:45 отправлять ведомость -> {\"timeText\":\"в 13:45\",\"repeatText\":\"Каждую последнюю пятницу\"}",
+  "user" : "{\"locale\":\"ru_RU\",\"now\":\"2026-12-01T09:00:00Z\",\"text\":\"Без четверти шесть вечера забрать печать\",\"timeZone\":\"Europe\\/Moscow\"}"
+}

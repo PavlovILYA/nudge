@@ -1,0 +1,42 @@
+{
+  "undated_shop": {
+    "provenance": "reported iPhone 0.6.0.4 zero placeholders",
+    "json": "{\"title\":\"Сходить в магазин\",\"dayOffset\":0,\"hour\":0,\"relativeMinutes\":0,\"issues\":[]}"
+  },
+  "relative_45": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить духовку\",\"relativeMinutes\":45}"
+  },
+  "tomorrow_milk_late_clock": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"dayOffset\":1,\"hour\":10}"
+  },
+  "heldout_v03": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправить чертёж\",\"dayOffset\":1,\"hour\":16,\"minute\":25,\"alarm\":false,\"calendar\":false}"
+  },
+  "heldout_v06": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Разбирать архив\",\"hour\":19,\"minute\":15,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[5,7]}"
+  },
+  "heldout_v07": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Передавать показания воды\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":17}"
+  },
+  "heldout_r01": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Оформить страховку\",\"year\":2027,\"month\":4,\"day\":31}"
+  },
+  "heldout_r02": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Встретить курьера\",\"dayOffset\":2,\"hour\":24,\"minute\":10}"
+  },
+  "heldout_r08": {
+    "provenance": "Hand-authored heldout-v3 source annotation; oracle independently computed before generation; never native fallback.",
+    "json": "{\"title\":\"Отправлять ведомость\",\"issues\":[\"unsupported_recurrence\"]}"
+  },
+  "dst_missing_wall_clock": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить хлеб\",\"year\":2027,\"month\":3,\"day\":14,\"hour\":2,\"minute\":30}"
+  }
+}

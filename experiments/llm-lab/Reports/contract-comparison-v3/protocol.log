@@ -1,0 +1,15 @@
+START smoke typed expected 8 (one process; no retry)
+FINISH smoke typed completed 8 exit 1
+START smoke spans expected 8 (one process; no retry)
+FINISH smoke spans completed 8 exit 1
+START heldout flat expected 16 (one process; no retry)
+FINISH heldout flat completed 16 exit 1
+START heldout typed expected 16 (one process; no retry)
+FINISH heldout typed completed 16 exit 1
+START heldout spans expected 16 (one process; no retry)
+FINISH heldout spans completed 16 exit 1
+START regression typed expected 51 (one process; no retry)
+FINISH regression typed completed 51 exit 1
+START regression spans expected 51 (one process; no retry)
+FINISH regression spans completed 51 exit 1
+Protocol finished. Quality failures remain in original JSONL; no tuning performed.
