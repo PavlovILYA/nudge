@@ -3,6 +3,7 @@ import CryptoKit
 
 struct Options {
     var command = "test", mode = "fixture", suite = "regression", contract = "flat"
+    var modelID: String?, artifacts = "standard", minimumFreeBytes: UInt64 = 0
     var caseID: String?, model: String?, output: String?, dataset: String?, fixtureOverlay: String?, fixtureCatalog: String?
     init(_ arguments: [String]) throws {
         var args = arguments
@@ -18,6 +19,11 @@ struct Options {
             case "--suite": suite = value
             case "--case": caseID = value
             case "--model": model = value
+            case "--model-id": modelID = value
+            case "--artifacts":
+                guard ["standard","compact"].contains(value) else { throw LabError("Invalid artifacts mode") };artifacts = value
+            case "--min-free-bytes":
+                guard let n = UInt64(value) else { throw LabError("Invalid disk reserve") };minimumFreeBytes = n
             case "--output": output = value
             case "--dataset": dataset = value
             case "--fixtures": fixtureOverlay = value
@@ -26,7 +32,7 @@ struct Options {
             }
         }
         _ = try labContract(contract)
-        guard ["test","self-test","grammar-check","help","fast-path"].contains(command), ["fixture","native"].contains(mode), ["regression","smoke"].contains(suite) else { throw LabError("Invalid command/mode/suite. Use ./lab --help") }
+        guard ["test","self-test","semantic-check","grammar-check","help","fast-path"].contains(command), ["fixture","native"].contains(mode), ["regression","smoke"].contains(suite) else { throw LabError("Invalid command/mode/suite. Use ./lab --help") }
     }
 }
 @main struct LLMLab {
@@ -34,12 +40,17 @@ struct Options {
         do {
             let options = try Options(Array(CommandLine.arguments.dropFirst()))
             if options.command == "help" {
-                print("./lab self-test\n./lab test --mode fixture\n./lab test --mode native --suite smoke [--model PATH] [--output DIRECTORY]\n./lab test --mode native --case weekly_sunday_noon\n--contract flat|flat-opt|typed|spans (default flat).\n./lab compare --mode native --suite smoke\n./lab compare --saved PATH/results.jsonl (repeat per contract)\n--catalog PATH supplies an independent fixture catalog for an alternate dataset (native validates references only).\n--dataset PATH validates an alternate version-1 oracle dataset.\n./lab grammar-check --mode native (pinned engine, no GGUF)")
+                print("./lab self-test\n./lab test --mode fixture\n./lab test --mode native --suite smoke [--model PATH] [--output DIRECTORY]\n./lab test --mode native --case weekly_sunday_noon\n--contract flat|flat-opt|flat-semantic|typed|spans (default flat). --model-id qwen-0.8b-q4km|qwen-2b-q4km --artifacts standard|compact --min-free-bytes N.\n./lab compare --mode native --suite smoke\n./lab compare --saved PATH/results.jsonl (repeat per contract)\n--catalog PATH supplies an independent fixture catalog for an alternate dataset (native validates references only).\n--dataset PATH validates an alternate version-1 oracle dataset.\n./lab grammar-check --mode native (pinned engine, no GGUF)")
                 return
             }
             guard let rootPath = ProcessInfo.processInfo.environment["LLM_LAB_ROOT"] else { throw LabError("Run through experiments/llm-lab/lab") }
             let root = URL(fileURLWithPath:rootPath)
             if options.command == "fast-path" { exit(try runFastPath(options,root:root)) }
+            if options.command == "semantic-check" {
+                try await runSemanticFlatTests(root:root)
+                if options.mode == "native" { try validateGBNF(SemanticFlatContract().gbnf);print("PASS: semantic GBNF pinned parser") }
+                return
+            }
             if options.command == "grammar-check" { try await runGrammarChecks(root:root); return }
             if options.command == "self-test" { try await runSelfTests(root:root); print("PASS: lab self-tests"); return }
             let status = try await execute(options,root:root)
@@ -75,7 +86,8 @@ struct Options {
             guard let item = cases.first(where: { $0.id == id }) else { throw LabError("Case not found in selected suite: \(id)") }
             cases = [item]
         }
-        let pin = try decoder.decode(RuntimePin.self,from:Data(contentsOf:root.appendingPathComponent("runtime.lock.json")))
+        let runtime = try decoder.decode(RuntimePin.self,from:Data(contentsOf:root.appendingPathComponent("runtime.lock.json")))
+        let pin = try selectedPin(options.modelID,root:root,runtime:runtime)
         let model = options.model.map { URL(fileURLWithPath:$0) } ?? root.deletingLastPathComponent().deletingLastPathComponent().appendingPathComponent("build/llm-research/\(pin.modelFile)")
         if options.mode == "native" { try verifyModel(model,expectedSHA:pin.modelSHA256) }
         let runID = Date().ISO8601Format().replacingOccurrences(of:":",with:"-") + "-" + UUID().uuidString.prefix(8)
@@ -100,14 +112,16 @@ struct Options {
         var results: [AttemptResult] = []
         print("Run \(runID) mode=\(options.mode) contract=\(contract.id) cases=\(cases.count) output=\(output.path)")
         for item in cases {
+            let available = (try FileManager.default.attributesOfFileSystem(forPath:output.path)[.systemFreeSize] as? NSNumber)?.uint64Value ?? 0
+            guard available >= options.minimumFreeBytes else { throw LabError("disk_reserve: stopping before next attempt") }
             let capture = DiagnosticCapture()
             let fixture = fixtures[item.fixture]!
             let native = options.mode == "native"
             let requestCapture = RequestCapture()
             guard item.id.range(of:"^[A-Za-z0-9_-]+$",options:.regularExpression) != nil else { throw LabError("Unsafe request artifact case ID") }
-            let requestURL = requests.appendingPathComponent(item.id + ".json")
+            let requestURL = options.artifacts == "compact" ? output.appendingPathComponent("requests.jsonl") : requests.appendingPathComponent(item.id + ".json")
             let interpreter = LocalLLMInterpreter(nativeRun:{system,user,grammar,id in
-                try await requestCapture.record(system:system,user:user,grammar:grammar,url:requestURL)
+                try await requestCapture.record(system:system,user:user,grammar:grammar,url:requestURL,compact:options.artifacts == "compact",caseID:item.id)
                 if native {
                     await requestCapture.started()
                     let generated = try await nativeGeneration(model:model,system:system,user:user,grammar:grammar,id:id)
@@ -130,13 +144,17 @@ struct Options {
                     report.captureSource(item.text)
                     let normalized = RuleBasedInterpreter.normalizedTranscript(item.text)
                     if normalized != item.text { report.normalizations.append("transcript_clock_spacing_normalized") }
-                    let input = ["now":context.now.ISO8601Format(), "timeZone":context.timeZone.identifier, "locale":context.locale.identifier, "text":normalized]
+                    var input = ["now":context.now.ISO8601Format(), "timeZone":context.timeZone.identifier, "locale":context.locale.identifier, "text":normalized]
+                    if options.contract == "flat-semantic" {
+                        let local = ISO8601DateFormatter();local.timeZone = context.timeZone
+                        input["localNow"] = local.string(from:context.now)
+                    }
                     let encoder = JSONEncoder(); encoder.outputFormatting = [.sortedKeys]
                     let user = String(decoding:try encoder.encode(input),as:UTF8.self)
                     let preparationStart = ContinuousClock.now
                     let grammar = try await contract.grammar(source:normalized,context:context)
                     preparationMS = contractMS(preparationStart)
-                    try await requestCapture.record(system:contract.system,user:user,grammar:grammar,url:requestURL)
+                    try await requestCapture.record(system:contract.system,user:user,grammar:grammar,url:requestURL,compact:options.artifacts == "compact",caseID:item.id)
                     report.grammarProfile = contract.id
                     do {
                         let generated: LLMGeneration

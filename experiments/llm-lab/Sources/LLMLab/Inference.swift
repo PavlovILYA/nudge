@@ -7,6 +7,22 @@ struct RuntimePin: Decodable {
     let modelRevision: String
     let modelFile: String
 }
+struct ModelPin: Decodable {
+    let id: String
+    let file: String
+    let revision: String
+    let sha256: String
+    let url: String
+    let size: Int64
+}
+struct ModelCatalog: Decodable { let schemaVersion: Int; let models: [ModelPin] }
+func selectedPin(_ id: String?, root: URL, runtime: RuntimePin) throws -> RuntimePin {
+    guard let id else { return runtime }
+    let catalog = try JSONDecoder().decode(ModelCatalog.self,from:Data(contentsOf:root.appendingPathComponent("models.lock.json")))
+    guard catalog.schemaVersion == 1, let model = catalog.models.first(where: { $0.id == id }),
+          model.sha256.count == 64, model.size > 0 else { throw LabError("Unknown pinned model: " + id) }
+    return RuntimePin(commit:runtime.commit,modelSHA256:model.sha256,modelRevision:model.revision,modelFile:model.file)
+}
 actor DiagnosticCapture {
     var last: LLMDiagnostic?
     var nativeCompleted = false

@@ -1,0 +1,206 @@
+{
+  "undated_shop": {
+    "provenance": "reported iPhone 0.6.0.4 zero placeholders",
+    "json": "{\"title\":\"Сходить в магазин\",\"dayOffset\":0,\"hour\":0,\"relativeMinutes\":0,\"issues\":[]}"
+  },
+  "undated_call": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\"}"
+  },
+  "undated_clean": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Убрать комнату\"}"
+  },
+  "tomorrow_milk_late_clock": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"dayOffset\":1,\"hour\":10}"
+  },
+  "tomorrow_bread_early_clock": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить хлеб\",\"dayOffset\":1,\"hour\":10}"
+  },
+  "speech_spaced_noon": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить Кире\",\"dayOffset\":1,\"hour\":12}"
+  },
+  "speech_clean_noon": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить Кире\",\"dayOffset\":1,\"hour\":12}"
+  },
+  "speech_spaced_nine_thirty": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\",\"dayOffset\":1,\"hour\":9,\"minute\":30}"
+  },
+  "speech_spaced_fourteen": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить почту\",\"dayOffset\":1,\"hour\":14,\"minute\":5}"
+  },
+  "day_after_tomorrow": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Забрать посылку\",\"dayOffset\":2,\"hour\":18}"
+  },
+  "today_future": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\",\"dayOffset\":0,\"hour\":18}"
+  },
+  "clock_evening_alarm": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Будильник\",\"hour\":20,\"alarm\":true}"
+  },
+  "clock_morning_rollover": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\",\"hour\":8}"
+  },
+  "midnight_rollover": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить прибор\",\"hour\":0,\"minute\":0}"
+  },
+  "midnight_tomorrow": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить прибор\",\"dayOffset\":1,\"hour\":0}"
+  },
+  "december_day": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"month\":12,\"day\":3}"
+  },
+  "december_exact": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить подарки\",\"month\":12,\"day\":25,\"hour\":14,\"minute\":30}"
+  },
+  "relative_45": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить духовку\",\"relativeMinutes\":45}"
+  },
+  "relative_ten_words": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\",\"relativeMinutes\":10}"
+  },
+  "relative_hour": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить почту\",\"relativeMinutes\":60}"
+  },
+  "weekly_monday": {
+    "provenance": "synthetic",
+    "json": "{\"title\":\"Надеть штаны\",\"hour\":8,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[2]}"
+  },
+  "weekly_tuesday": {
+    "provenance": "synthetic",
+    "json": "{\"title\":\"Поливать цветы\",\"hour\":14,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[3]}"
+  },
+  "weekly_wednesday": {
+    "provenance": "synthetic",
+    "json": "{\"title\":\"Поливать цветы\",\"hour\":20,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[4]}"
+  },
+  "weekly_thursday": {
+    "provenance": "synthetic",
+    "json": "{\"title\":\"Поливать цветы\",\"hour\":18,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[5]}"
+  },
+  "weekly_friday": {
+    "provenance": "reported wrong Friday numbering; corrected source",
+    "json": "{\"title\":\"Поливать цветы\",\"hour\":20,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[5],\"dayOffset\":0}"
+  },
+  "weekly_saturday": {
+    "provenance": "synthetic",
+    "json": "{\"title\":\"Поливать цветы\",\"hour\":9,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[7]}"
+  },
+  "weekly_sunday_noon": {
+    "provenance": "synthetic",
+    "json": "{\"title\":\"Позвонить маме\",\"hour\":12,\"repeatUnit\":\"weekdays\",\"interval\":1,\"weekdays\":[1]}"
+  },
+  "weekly_multiple": {
+    "provenance": "reported iPhone title/monthDay error with synthetic supplied clock; original missing-clock JSON is in reported.json",
+    "json": "{\"title\":\"Заносить спорт\",\"hour\":9,\"weekdays\":[2,6],\"monthDay\":1}"
+  },
+  "daily_nine": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Делать зарядку\",\"hour\":9,\"repeatUnit\":\"days\",\"interval\":1}"
+  },
+  "every_three_days": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Поливать цветы\",\"hour\":9,\"repeatUnit\":\"days\",\"interval\":3}"
+  },
+  "every_two_weeks": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить отчёт\",\"hour\":15,\"repeatUnit\":\"weeks\",\"interval\":2}"
+  },
+  "monthly_fifth": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Оплатить счёт\",\"repeatUnit\":\"months\",\"interval\":1,\"monthDay\":5}"
+  },
+  "every_two_hours": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверять прибор\",\"repeatUnit\":\"hours\",\"interval\":2}"
+  },
+  "every_five_minutes": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверять прибор\",\"repeatUnit\":\"minutes\",\"interval\":5}"
+  },
+  "tomorrow_alarm_off": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить хлеб\",\"dayOffset\":1,\"hour\":10,\"alarm\":false}"
+  },
+  "clock_calendar_off": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить духовку\",\"hour\":20,\"calendar\":false}"
+  },
+  "day_alarm_off": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить хлеб\",\"dayOffset\":1,\"alarm\":false}"
+  },
+  "day_no_calendar_available": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"month\":12,\"day\":3}"
+  },
+  "explicit_calendar_on": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"month\":12,\"day\":3,\"calendar\":true}"
+  },
+  "invalid_february": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить билеты\",\"month\":2,\"day\":30}"
+  },
+  "zero_relative": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Выключить плиту\",\"relativeMinutes\":0}"
+  },
+  "zero_repeat": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверять прибор\",\"repeatUnit\":\"minutes\",\"interval\":0}"
+  },
+  "unsupported_ordinal_weekday": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Проверить отчёт\",\"issues\":[\"unsupported_recurrence\"]}"
+  },
+  "two_clock_ambiguity": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить маме\",\"issues\":[\"ambiguous\"]}"
+  },
+  "today_past_clock": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить хлеб\",\"dayOffset\":0,\"hour\":10}"
+  },
+  "invalid_hour": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить хлеб\",\"dayOffset\":1,\"hour\":25}"
+  },
+  "absolute_relative_conflict": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Позвонить Кире\",\"dayOffset\":1,\"hour\":12,\"relativeMinutes\":45}"
+  },
+  "past_named_day": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"month\":11,\"day\":30}"
+  },
+  "dst_missing_wall_clock": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить хлеб\",\"year\":2027,\"month\":3,\"day\":14,\"hour\":2,\"minute\":30}"
+  },
+  "conversational_prefix": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Забрать посылку\",\"dayOffset\":1,\"hour\":18}"
+  },
+  "clock_middle_action": {
+    "provenance": "synthetic hand-authored response; oracle fixed independently",
+    "json": "{\"title\":\"Купить молока\",\"dayOffset\":1,\"hour\":10}"
+  }
+}

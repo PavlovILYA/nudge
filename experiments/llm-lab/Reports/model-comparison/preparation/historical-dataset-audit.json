@@ -1,0 +1,311 @@
+{
+  "datasets": {
+    "experiments/llm-lab/Reports/chat-heldout-400/chat400-20261204T191335Z-139328/chat-heldout-400/flat-opt/2026-12-04T21-25-01Z-85A3E9E8/dataset.json": {
+      "sha256": "7fdc711f72e46fe046538b33924818a4e1f6b6a5d920ee533759f7603c66bd39",
+      "cases": 400,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/chat-heldout-400/chat400-20261204T191335Z-139328/chat-heldout-400/spans/2026-12-04T19-15-07Z-ADA8E464/dataset.json": {
+      "sha256": "7fdc711f72e46fe046538b33924818a4e1f6b6a5d920ee533759f7603c66bd39",
+      "cases": 400,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/chat-heldout-400/chat400-20261204T191335Z-139328/chat-heldout-400/typed/2026-12-04T20-09-37Z-2AC3B5DA/dataset.json": {
+      "sha256": "7fdc711f72e46fe046538b33924818a4e1f6b6a5d920ee533759f7603c66bd39",
+      "cases": 400,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/chat-heldout-400/chat400-20261204T191335Z-139328/deterministic/2026-12-04T19-14-36Z-64A6744A/dataset.json": {
+      "sha256": "7fdc711f72e46fe046538b33924818a4e1f6b6a5d920ee533759f7603c66bd39",
+      "cases": 400,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v1-aborted/flat/2026-12-03T12-41-07Z-AE667623/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v1-aborted/typed/2026-12-03T12-44-24Z-9CBC5D2C/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v2-native-smoke/flat/2026-12-03T12-51-52Z-737FCE91/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v2-native-smoke/spans/2026-12-03T12-56-28Z-04BA544E/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v2-native-smoke/typed/2026-12-03T12-54-55Z-E3EEAF50/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/fixture/flat/2026-12-03T16-42-27Z-C00D008C/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/fixture/spans/2026-12-03T16-42-34Z-9CE026BE/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/fixture/typed/2026-12-03T16-42-32Z-B12524C9/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/heldout/flat/2026-12-03T16-47-57Z-6291BAFA/dataset.json": {
+      "sha256": "2c4eb4c6438279eec41ddab395d80e90ac2de71bc4fa4fabf54bbf48bddf37f3",
+      "cases": 16,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/heldout/spans/2026-12-03T17-01-13Z-B9D24644/dataset.json": {
+      "sha256": "2c4eb4c6438279eec41ddab395d80e90ac2de71bc4fa4fabf54bbf48bddf37f3",
+      "cases": 16,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/heldout/typed/2026-12-03T16-55-28Z-3B2E98E4/dataset.json": {
+      "sha256": "2c4eb4c6438279eec41ddab395d80e90ac2de71bc4fa4fabf54bbf48bddf37f3",
+      "cases": 16,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/heldout-fixture/flat/2026-12-03T17-39-37Z-0D694073/dataset.json": {
+      "sha256": "2c4eb4c6438279eec41ddab395d80e90ac2de71bc4fa4fabf54bbf48bddf37f3",
+      "cases": 16,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/heldout-fixture/spans/2026-12-03T17-39-41Z-391330B2/dataset.json": {
+      "sha256": "2c4eb4c6438279eec41ddab395d80e90ac2de71bc4fa4fabf54bbf48bddf37f3",
+      "cases": 16,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/heldout-fixture/typed/2026-12-03T17-39-39Z-25BD3EB0/dataset.json": {
+      "sha256": "2c4eb4c6438279eec41ddab395d80e90ac2de71bc4fa4fabf54bbf48bddf37f3",
+      "cases": 16,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/native-regression/spans/2026-12-03T17-23-50Z-6759BA63/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/native-regression/typed/2026-12-03T17-06-02Z-E5E74536/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/spans/2026-12-03T16-45-43Z-2ABCE849/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/contract-comparison-v3/native-smoke/typed/2026-12-03T16-42-43Z-83082E0C/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/flat-opt/2026-12-03T22-04-55Z-57D6349B/dataset.json": {
+      "sha256": "2d27167a9989b57007ce5ba3b0509cd703f1fd6665e5f6e3f0bd0054bae0ff84",
+      "cases": 67,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/spans/2026-12-03T23-05-48Z-1984B3ED/dataset.json": {
+      "sha256": "2d27167a9989b57007ce5ba3b0509cd703f1fd6665e5f6e3f0bd0054bae0ff84",
+      "cases": 67,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/full-regression/typed/2026-12-03T22-34-06Z-140E8138/dataset.json": {
+      "sha256": "2d27167a9989b57007ce5ba3b0509cd703f1fd6665e5f6e3f0bd0054bae0ff84",
+      "cases": 67,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/flat-opt/2026-12-03T23-15-19Z-CD96E459/dataset.json": {
+      "sha256": "243ab40e7138e294edf1f58615fef95125cb5934d1527042b6cf3a88f8cbc4fe",
+      "cases": 2,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/spans/2026-12-03T23-16-23Z-2A915105/dataset.json": {
+      "sha256": "243ab40e7138e294edf1f58615fef95125cb5934d1527042b6cf3a88f8cbc4fe",
+      "cases": 2,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/full-native-67/full67-20261203T215941Z-411024/optimization-extras/typed/2026-12-03T23-15-44Z-AF6BBE6B/dataset.json": {
+      "sha256": "243ab40e7138e294edf1f58615fef95125cb5934d1527042b6cf3a88f8cbc4fe",
+      "cases": 2,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-1/native/flat-opt/2026-12-03T18-50-45Z-3223FB4C/dataset.json": {
+      "sha256": "1980c8b0ca8b4a6f1e31041122271fac4b1bd3a86c775568712eefb24b4f9588",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-1/native/spans/2026-12-03T18-55-52Z-A4F2C708/dataset.json": {
+      "sha256": "1980c8b0ca8b4a6f1e31041122271fac4b1bd3a86c775568712eefb24b4f9588",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-1/native/typed/2026-12-03T18-53-43Z-D9F1CF37/dataset.json": {
+      "sha256": "1980c8b0ca8b4a6f1e31041122271fac4b1bd3a86c775568712eefb24b4f9588",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-2/native/flat-opt/2026-12-03T19-56-38Z-E0829FE2/dataset.json": {
+      "sha256": "94da385042080df1c174886a9a9f3c5dbaca5ba4826caff24533a4d9519da7e9",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-2/native/spans/2026-12-03T20-00-41Z-59536503/dataset.json": {
+      "sha256": "94da385042080df1c174886a9a9f3c5dbaca5ba4826caff24533a4d9519da7e9",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-2/native/typed/2026-12-03T19-58-03Z-63A064B1/dataset.json": {
+      "sha256": "94da385042080df1c174886a9a9f3c5dbaca5ba4826caff24533a4d9519da7e9",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-3/native/flat-opt/2026-12-03T20-36-08Z-7DC35C8F/dataset.json": {
+      "sha256": "4cd88daed92dd8930d1d9f9f71a20a68e43358e3313808d6f1fe06f738c83822",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-3/native/spans/2026-12-03T20-42-08Z-BCFB865B/dataset.json": {
+      "sha256": "4cd88daed92dd8930d1d9f9f71a20a68e43358e3313808d6f1fe06f738c83822",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/optimization-3/native/typed/2026-12-03T20-38-55Z-CF319885/dataset.json": {
+      "sha256": "4cd88daed92dd8930d1d9f9f71a20a68e43358e3313808d6f1fe06f738c83822",
+      "cases": 10,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-25-49Z-6B5E9A98/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-26-57Z-66057279/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-27-43Z-907E536E/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-27-45Z-5DCEFC5F/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-31-31Z-1797C4D5/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-31-34Z-DCF83BDD/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-31-36Z-CE13A3DE/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-31-39Z-1E2FE471/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-32-11Z-8316539C/dataset.json": {
+      "sha256": "6e056a7df2e4063be623831bcfc550d1882af22a6f6019d513d96d2d159677fa",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-36-33Z-2D8166E9/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-37-06Z-C0C703A8/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-37-37Z-03931DDB/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-37-38Z-AEE09028/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-39-16Z-4932D495/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-39-44Z-68B1359B/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-02T21-41-50Z-DD2ACCD6/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T11-30-28Z-53458CF4/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T11-30-32Z-2C1934C4/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T11-30-33Z-36C31CBF/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T11-35-36Z-323DC76F/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T11-35-40Z-D1A1A416/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T11-35-41Z-7989B000/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T12-36-35Z-89559497/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    },
+    "experiments/llm-lab/Reports/runs/2026-12-03T12-36-46Z-20296859/dataset.json": {
+      "sha256": "c85cb1bd07bc3b84c4b764bdb3b0d21efaca7dab43aec7e519be6356803366af",
+      "cases": 51,
+      "notCoveredByStrongerCurrentOracle": []
+    }
+  },
+  "additionalRecords": [],
+  "note": "Legacy missing normalizedText/requiredNormalizations are weaker assertions, not a distinct ReminderDraft golden. Current original oracle covers all old assertions without edits."
+}

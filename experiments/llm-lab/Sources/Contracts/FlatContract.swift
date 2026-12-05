@@ -15,6 +15,7 @@ struct FlatContract: LLMContract {
 }
 func labContract(_ name: String) throws -> any LLMContract {
     switch name {
+    case "flat-semantic": SemanticFlatContract()
     case "flat": FlatContract()
     case "flat-opt": OptimizedFlatContract()
     case "typed": TypedScheduleContract()

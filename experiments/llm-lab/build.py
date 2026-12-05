@@ -30,7 +30,7 @@ fcntl.flock(build_lock, fcntl.LOCK_EX)
 core = [repo / 'Nudge' / name for name in ['LLMReminderIntent.swift', 'ReminderInterpreter.swift', 'RecurrenceRule.swift', 'TaskDateRules.swift']]
 inputs = core + [repo / 'Nudge' / name for name in ['LLMDiagnostics.swift', 'AlarmSound.swift', 'LlamaRuntime.swift']]
 contracts = sorted((lab / 'Sources/Contracts').glob('*.swift'))
-inputs += contracts + sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift')) + [Path(__file__), lab / 'runtime.lock.json', lab / 'control.lock.json']
+inputs += contracts + sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift')) + [Path(__file__), lab / 'runtime.lock.json', lab / 'models.lock.json', lab / 'control.lock.json']
 compiler = subprocess.check_output(['swiftc', '--version'], text=True, stderr=subprocess.STDOUT).strip()
 manifest = {'mode': mode, 'compiler': compiler, 'architecture': platform.machine(), 'sources': {str(p.relative_to(repo)): hashlib.sha256(p.read_bytes()).hexdigest() for p in inputs}}
 # Git identity is recorded per invocation; only source/config inputs determine dirty.
@@ -46,7 +46,12 @@ runtime_source = (repo / 'Nudge/LlamaRuntime.swift').read_text()
 adapter_needle = '#if targetEnvironment(simulator)\n            parameters.n_gpu_layers = 0'
 if runtime_source.count(adapter_needle) != 1:
     fail('Runtime offload boundary changed; audit Mac CPU adapter.')
-manifest['runtimeAdapterSHA256'] = hashlib.sha256(runtime_source.replace(adapter_needle, '#if os(macOS)\n            parameters.n_gpu_layers = 0').encode()).hexdigest()
+def mac_runtime(source):
+    size_guard = '(attributes[.size] as? NSNumber)?.int64Value == 579_615_840'
+    if source.count(size_guard) != 1: fail('Production model-size boundary changed; audit lab adapter.')
+    sizes = [m['size'] for m in json.loads((lab/'models.lock.json').read_text())['models']]
+    return source.replace(adapter_needle, '#if os(macOS)\n            parameters.n_gpu_layers = 0').replace(size_guard, '[' + ','.join(map(str,sizes)) + '].contains((attributes[.size] as? NSNumber)?.int64Value ?? -1)')
+manifest['runtimeAdapterSHA256'] = hashlib.sha256(mac_runtime(runtime_source).encode()).hexdigest()
 
 flags = []
 if native:
@@ -83,7 +88,7 @@ if not executable.exists() or not marker.exists() or marker.read_text() != finge
         needle = '#if targetEnvironment(simulator)\n            parameters.n_gpu_layers = 0'
         if runtime.count(needle) != 1:
             fail('Runtime offload boundary changed; audit Mac CPU adapter.')
-        runtime = runtime.replace(needle, '#if os(macOS)\n            parameters.n_gpu_layers = 0')
+        runtime = mac_runtime(runtime)
         (build / 'MacCPURuntime.swift').write_text(runtime)
         sources.append(build / 'MacCPURuntime.swift')
     sources += contracts + sorted((lab / 'Sources/LLMLab').glob('*.swift')) + sorted((lab / 'Tests').glob('*.swift'))

@@ -1,0 +1,50 @@
+{
+  "schemaVersion": 1,
+  "contract": "flat-0.6.0.6",
+  "cases": [
+    {
+      "id": "undated_shop",
+      "category": "undated",
+      "text": "Сходить в магазин",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "undated_shop",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Сходить в магазин",
+          "date": null,
+          "precision": "none",
+          "alarm": false,
+          "calendar": false,
+          "recurrence": null
+        },
+        "normalizedText": "Сходить в магазин"
+      }
+    },
+    {
+      "id": "tomorrow_milk_late_clock",
+      "category": "word_order",
+      "text": "Напомни мне завтра купить молока в 10 утра",
+      "now": "2026-12-01T09:00:00Z",
+      "timeZone": "Europe/Moscow",
+      "locale": "ru_RU",
+      "calendarAvailable": true,
+      "fixture": "tomorrow_milk_late_clock",
+      "expected": {
+        "outcome": "draft",
+        "draft": {
+          "title": "Купить молока",
+          "date": "2026-12-02T07:00:00Z",
+          "precision": "time",
+          "alarm": true,
+          "calendar": true,
+          "recurrence": null
+        },
+        "normalizedText": "Напомни мне завтра купить молока в 10 утра"
+      }
+    }
+  ]
+}
